@@ -1,0 +1,43 @@
+"use client";
+
+import { Icons } from "@/components/icons";
+import { MobileDrawer } from "@/components/mobile-drawer";
+import { buttonVariants } from "@/components/ui/button";
+import { easeInOutCubic } from "@/lib/animation";
+import { siteConfig } from "@/lib/config";
+import { cn } from "@/lib/utils";
+import { AnimatePresence, motion, useAnimation } from "framer-motion";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+
+export function Header() {
+  return (
+    <header className="sticky top-0 h-[var(--header-height)] z-50 p-0 bg-background/60 backdrop-blur">
+      <div className="flex justify-between items-center container mx-auto p-2">
+        <Link
+          href="/"
+          title="servly-logo"
+          className="relative mr-6 flex items-center space-x-2 mt-2"
+        >
+        
+          <img src="https://studio.servly.app/servly-logo-blue.svg" alt="servly logo" className="h-7 w-auto" />
+        </Link>
+        <div className="hidden lg:block">
+          <Link
+            href="#"
+            className={cn(
+              buttonVariants({ variant: "default" }),
+              "h-8 text-primary-foreground rounded-xl group tracking-tight font-medium"
+            )}
+          >
+            {siteConfig.cta}
+          </Link>
+        </div>
+        <div className="mt-2 cursor-pointer block lg:hidden">
+          <MobileDrawer />
+        </div>
+      </div>
+      <hr className="absolute w-full bottom-0" />
+    </header>
+  );
+}
