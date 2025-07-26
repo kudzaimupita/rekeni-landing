@@ -61,7 +61,7 @@ export async function Examples() {
   );
 
   return (
-    <Section id="examples">
+    <Section id="examples" title="Features">
       <div className="border-x border-t">
         <FeatureSelector features={features} />
       </div>

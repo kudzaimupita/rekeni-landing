@@ -7,18 +7,18 @@ import Link from "next/link";
 
 const stats = [
   {
-    title: "10K+",
-    subtitle: "Stars on GitHub",
+    title: "<4 min",
+    subtitle: "Deployments",
     icon: <Icons.github className="h-5 w-5" />,
   },
   {
-    title: "50K+",
-    subtitle: "Discord Members",
+    title: "100+",
+    subtitle: "Components in library",
     icon: <Icons.discord className="h-5 w-5" />,
   },
   {
-    title: "1M+",
-    subtitle: "Downloads",
+    title: "50+",
+    subtitle: "Per application",
     icon: <Icons.npm className="h-5 w-5" />,
   },
 ];
@@ -59,7 +59,7 @@ export function Statistics() {
               <div className="text-center relative">
                 <BorderText text={stat.title} />
                 <div className="flex items-center justify-center gap-2 mt-2">
-                  {stat.icon}
+                  {/* {stat.icon} */}
                   <p className="text-sm text-muted-foreground">
                     {stat.subtitle}
                   </p>

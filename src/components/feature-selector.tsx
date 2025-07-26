@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import React, { useState } from "react";
 
 interface FeatureOption {
@@ -39,7 +40,15 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
         </div>
       </div>
       <div className="col-span-1 md:col-span-3">
-        <img className="w-full h-[408px] " src={features[selectedIndex].img.src || features[selectedIndex].img} alt="Selected feature" />
+        <Image
+          className="w-full h-[408px] "
+          src={features[selectedIndex].img.src || features[selectedIndex].img}
+          width={300}
+          height={408}
+          unoptimized={false}
+          style={{ objectFit: 'cover' }}
+          alt="Selected feature"
+        />
         {/* <div
           className="bg-background font-mono text-sm [&>pre]:!bg-transparent [&>pre]:p-4 [&_code]:break-all md:max-h-[45vh] overflow-scroll"
           dangerouslySetInnerHTML={{ __html: features[selectedIndex].code }}

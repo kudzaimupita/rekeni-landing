@@ -20,12 +20,12 @@ export default function Home() {
       {/* <Logos /> */}
       <Examples />
       <UseCases />
-      <Features />
-      <Statistics />
-      <Testimonials />
+      {/* <Features /> */}
+      {/* <Statistics /> */}
+      {/* <Testimonials /> */}
       <Pricing />
-      <Community />
-      <Blog />
+      {/* <Community /> */}
+      {/* <Blog /> */}
       <CTA />
       <Footer />
     </main>

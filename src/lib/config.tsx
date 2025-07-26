@@ -16,7 +16,7 @@ export const siteConfig = {
   cta: "Start Building",
   url: process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
   keywords: [
-    "servly",
+    "Servly",
     "AI web app builder",
     "Figma for apps",
     "Visual programming",
@@ -40,7 +40,7 @@ export const siteConfig = {
     instagram: "https://instagram.com/servlyapp",
   },
   hero: {
-    title: "Next-Gen AI App Builder",
+    title: "Continuous Iterations...",
     description:
       "Design, build, and deploy full-stack systems visually. Use AI to generate code, databases, and auth—or take full control.",
     cta: "Start Building",

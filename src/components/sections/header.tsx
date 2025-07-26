@@ -13,13 +13,13 @@ import { useEffect, useState } from "react";
 export function Header() {
   return (
     <header className="sticky top-0 h-[var(--header-height)] z-50 p-0 bg-background/60 backdrop-blur">
-      <div className="flex justify-between items-center container mx-auto p-2">
+      <div className="flex justify-between items-center container mx-auto p-2 px-6">
         <Link
           href="/"
           title="servly-logo"
           className="relative mr-6 flex items-center space-x-2 mt-2"
         >
-        
+
           <img src="https://studio.servly.app/servly-logo-blue.svg" alt="servly logo" className="h-7 w-auto" />
         </Link>
         <div className="hidden lg:block">

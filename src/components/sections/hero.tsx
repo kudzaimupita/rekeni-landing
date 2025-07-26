@@ -9,6 +9,9 @@ import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { lazy, Suspense, useEffect, useState } from "react";
+import { GiMineExplosion } from "react-icons/gi";
+import { TbCubePlus } from "react-icons/tb";
+import { RxArrowRight } from "react-icons/rx";
 
 const ease = [0.16, 1, 0.3, 1];
 
@@ -16,18 +19,21 @@ function HeroPill() {
   return (
     <motion.a
       href="/blog/introducing-dev-ai"
-      className="flex w-auto items-center space-x-2 rounded-full bg-primary/20 px-2 py-1 ring-1 ring-accent whitespace-pre"
+      className="flex w-auto items-center space-x-2 rounded-full bg-zinc-800/10 px-1 py-1 ring-1 ring-zinc-900 whitespace-pre"
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, ease }}
     >
-      <div className="w-fit rounded-full bg-accent px-2 py-0.5 text-left text-xs font-medium text-primary sm:text-sm">
-        🛠️ New
+      <div className="w-fit flex items-center gap-1 rounded-full bg-zinc-900 px-1.5 py-0.5 text-left text-[0.7rem] font-medium text-zinc-300 ">
+        {/* 🛠️  */}
+        <GiMineExplosion size={9} />
+        BETA
       </div>
-      <p className="text-xs font-medium text-primary sm:text-sm">
+      <p className="text-xs font-normal text-zinc-300 sm:text-sm">
         Introducing Servly
       </p>
-      <svg
+      <RxArrowRight className="w-4 h-4 mr-2" size={12} />
+      {/* <svg
         width="12"
         height="12"
         className="ml-1"
@@ -39,7 +45,7 @@ function HeroPill() {
           d="M8.78141 5.33312L5.20541 1.75712L6.14808 0.814453L11.3334 5.99979L6.14808 11.1851L5.20541 10.2425L8.78141 6.66645H0.666748V5.33312H8.78141Z"
           fill="hsl(var(--primary))"
         />
-      </svg>
+      </svg> */}
     </motion.a>
   );
 }
@@ -67,13 +73,13 @@ function HeroTitles() {
             ease,
           }}
         >
-          <AuroraText className="leading-normal font text-white">
+          <AuroraText className="leading-16 font text-white">
             {siteConfig.hero.title}
           </AuroraText>{" "}
         </motion.span>
       </motion.h1>
       <motion.p
-        className="text-left max-w-xl leading-normal text-muted-foreground sm:text-lg sm:leading-normal text-balance"
+        className="text-left max-w-xl sm:leading-3 leading-5 sm:text-sm sm:text-base text-muted-foreground sm:leading-normal text-balance mt-0 mb-2 sm:mt-4"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{
@@ -98,18 +104,19 @@ function HeroCTA() {
         transition={{ delay: 0.8, duration: 0.8, ease }}
       >
         <Link
-          href="/download"
+          href="https://studio.servly.app/"
           className={cn(
             buttonVariants({ variant: "default" }),
             "w-full sm:w-auto text-background flex gap-2 rounded-xl bg-white"
           )}
         >
-          <Icons.logo className="h-6 w-6" />
+          {/* <Icons.logo className="h-6 w-6" /> */}
+          <TbCubePlus className="h-4 w-4" />
           {siteConfig.hero.cta}
         </Link>
       </motion.div>
       <motion.p
-        className="mt-3 text-sm text-muted-foreground text-left"
+        className="mt-4 text-xs text-zinc-600 text-left"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.0, duration: 0.8 }}
