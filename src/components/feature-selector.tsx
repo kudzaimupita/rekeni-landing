@@ -4,6 +4,7 @@ import React, { useState } from "react";
 
 interface FeatureOption {
   id: number;
+  img: any;
   title: string;
   description: string;
   code: string;
@@ -26,23 +27,23 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
             <button
               key={option.id}
               onClick={() => setSelectedIndex(index)}
-              className={`flex-shrink-0 w-64 md:w-full text-left p-4 mb-2 mr-2 last:mr-0 md:mr-0 rounded border border-border ${
-                selectedIndex === index ? "bg-accent/70" : "hover:bg-muted/50"
-              }`}
+              className={`flex-shrink-0 w-64 md:w-full text-left p-4 mb-2 mr-2 last:mr-0 md:mr-0 rounded border border-border ${selectedIndex === index ? "bg-accent/70" : "hover:bg-muted/50"
+                }`}
             >
               <h3 className="font-medium tracking-tight">{option.title}</h3>
               <p className="text-sm text-muted-foreground">
-                {option.description}
+                {option.description}xx
               </p>
             </button>
           ))}
         </div>
       </div>
       <div className="col-span-1 md:col-span-3">
-        <div
+        <img className="w-full h-[408px] " src={features[selectedIndex].img.src || features[selectedIndex].img} alt="Selected feature" />
+        {/* <div
           className="bg-background font-mono text-sm [&>pre]:!bg-transparent [&>pre]:p-4 [&_code]:break-all md:max-h-[45vh] overflow-scroll"
           dangerouslySetInnerHTML={{ __html: features[selectedIndex].code }}
-        />
+        /> */}
       </div>
     </div>
   );

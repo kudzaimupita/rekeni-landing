@@ -164,10 +164,13 @@ export function Hero() {
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.8, delay: 1 }}
                 >
-                  <LazySpline
-                    scene="https://prod.spline.design/mZBrYNcnoESGlTUG/scene.splinecode"
-                    className="absolute inset-0 w-full h-full origin-top-left flex items-center justify-center"
-                  />
+                  <div className="">
+                    <LazySpline
+                      scene="https://prod.spline.design/PICh5NGK55qjG8LP/scene.splinecode"
+                      className="absolute inset-0 w-full h-full origin-top-left flex items-center justify-center rounded-lg"
+                    />
+                  </div>
+
                 </motion.div>
               )}
             </Suspense>
