@@ -295,7 +295,7 @@ const Card2 = () => {
             Orchestrate Complex Logic
           </h2>
           <p className="text-sm text-muted-foreground">
-            Wire internal workflows to external APIs with branching logic that handles edge cases your competitors can't.
+            Wire internal workflows to external APIs with branching logic that handles edge cases your competitors can&apos;t.
           </p>
         </div>
       </motion.div>
