@@ -6,11 +6,14 @@ export function Footer() {
   return (
     <footer className="flex flex-col gap-y-5 rounded-xl p-5  container max-w-[var(--container-max-width)] mx-auto">
       <div className="flex items-center justify-between">
+        {/* xxx */}
         <div className="flex items-center gap-x-2">
-          <Icons.logo className="h-5 w-5" />
-          <h2 className="text-lg font-bold text-foreground">
+          {/* <Icons.logo className="h-5 w-5" /> */}
+          <img src="https://studio.servly.app/servly-logo-blue.svg" alt="servly logo" className="h-5 w-auto" />
+
+          {/* <h2 className="text-lg font-bold text-foreground">
             {siteConfig.name}
-          </h2>
+          </h2> */}
         </div>
 
         <div className="flex gap-x-2">
@@ -36,7 +39,7 @@ export function Footer() {
             </li>
           ))}
         </ul>
-        <div className="flex items-center justify-between text-sm font-medium tracking-tight text-muted-foreground">
+        <div className="flex items-center justify-between text-sm font-normal tracking-tight text-muted-foreground">
           <p>{siteConfig.footer.bottomText}</p>
         </div>
       </div>

@@ -8,7 +8,6 @@ interface FeatureOption {
   img: any;
   title: string;
   description: string;
-  code: string;
 }
 
 interface FeatureSelectorProps {
@@ -32,27 +31,22 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
                 }`}
             >
               <h3 className="font-medium tracking-tight">{option.title}</h3>
-              <p className="text-sm text-muted-foreground">
-                {option.description}xx
+              <p className="text-xs text-muted-foreground">
+                {option.description}
               </p>
             </button>
           ))}
         </div>
       </div>
       <div className="col-span-1 md:col-span-3">
-        <Image
-          className="w-full h-[408px] "
+        <img
+          className="w-full h-[415px] "
           src={features[selectedIndex].img.src || features[selectedIndex].img}
           width={300}
           height={408}
-          unoptimized={false}
           style={{ objectFit: 'cover' }}
           alt="Selected feature"
         />
-        {/* <div
-          className="bg-background font-mono text-sm [&>pre]:!bg-transparent [&>pre]:p-4 [&_code]:break-all md:max-h-[45vh] overflow-scroll"
-          dangerouslySetInnerHTML={{ __html: features[selectedIndex].code }}
-        /> */}
       </div>
     </div>
   );

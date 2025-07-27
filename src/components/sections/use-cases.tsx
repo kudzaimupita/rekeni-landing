@@ -4,17 +4,19 @@ import { Section } from "@/components/section";
 import OrbitingCircles from "@/components/ui/orbiting-circles";
 import { cubicBezier, motion } from "framer-motion";
 import {
-  AlertTriangleIcon,
-  BrainCircuitIcon,
-  DatabaseIcon,
-  GitForkIcon,
-  HeadsetIcon,
-  InfoIcon,
-  MessageSquareIcon,
-  SearchIcon,
-  SquareTerminal,
-  UserSearch,
-  XCircleIcon,
+  ActivityIcon,
+  ZapIcon,
+  RefreshCwIcon,
+  GitBranchIcon,
+  WebhookIcon,
+  RouteIcon,
+  WorkflowIcon,
+  LayersIcon,
+  ServerIcon,
+  DatabaseZapIcon,
+  TestTubeIcon,
+  ShieldCheckIcon,
+  CloudUploadIcon,
 } from "lucide-react";
 
 const containerVariants = {
@@ -118,13 +120,13 @@ export function Card1() {
               className="z-[1] flex h-full w-full items-center justify-between gap-x-2 rounded-lg border bg-background p-5 px-2.5 "
             >
               <div className="h-8 w-8 rounded-full bg-blue-500 flex items-center justify-center">
-                <SearchIcon className="h-5 w-5 text-white" />
+                <ZapIcon className="h-5 w-5 text-white" />
               </div>
               <div className="flex flex-col gap-y-2">
                 <div className="h-2 w-32 rounded-full bg-neutral-800/50 dark:bg-neutral-200/80"></div>
                 <div className="h-2 w-48 rounded-full bg-slate-400/50"></div>
                 <div className="text-xs text-neutral-500">
-                  Google Search API integration
+                  WebSocket live connection active
                 </div>
               </div>
             </motion.div>
@@ -133,14 +135,14 @@ export function Card1() {
               className="z-[2] flex h-full w-full items-center justify-between gap-x-2 rounded-lg border bg-background p-5 px-2.5 "
             >
               <div className="h-8 w-8 rounded-full bg-green-500 flex items-center justify-center">
-                <DatabaseIcon className="h-5 w-5 text-white" />
+                <ActivityIcon className="h-5 w-5 text-white" />
               </div>
               <div className="flex flex-col gap-y-2">
                 <div className="h-2 w-32 rounded-full bg-neutral-800/50 dark:bg-neutral-200/80"></div>
                 <div className="h-2 w-48 rounded-full bg-slate-400/50"></div>
                 <div className="h-2 w-20 rounded-full bg-slate-400/50"></div>
                 <div className="text-xs text-neutral-500">
-                  PostgreSQL database connection
+                  Real-time data streaming
                 </div>
               </div>
             </motion.div>
@@ -149,7 +151,7 @@ export function Card1() {
               className="absolute bottom-0 z-[3] m-auto flex h-fit w-fit items-center justify-between gap-x-2 rounded-lg border bg-background p-5 px-2.5 "
             >
               <div className="h-8 w-8 rounded-full bg-purple-500 flex items-center justify-center">
-                <MessageSquareIcon className="h-5 w-5 text-white" />
+                <RefreshCwIcon className="h-5 w-5 text-white" />
               </div>
               <div className="flex flex-col gap-y-2">
                 <div className="h-2 w-32 rounded-full bg-neutral-800/50 dark:bg-neutral-200/80"></div>
@@ -157,7 +159,7 @@ export function Card1() {
                 <div className="h-2 w-20 rounded-full bg-slate-400/50"></div>
                 <div className="h-2 w-48 rounded-full bg-slate-400/50"></div>
                 <div className="text-xs text-neutral-500">
-                  OpenAI GPT-3.5 API integration
+                  Auto-sync UI components
                 </div>
               </div>
             </motion.div>
@@ -165,10 +167,10 @@ export function Card1() {
         </div>
         <div className="flex flex-col gap-y-1 px-5 pb-4 items-start w-full">
           <h2 className="font-semibold tracking-tight text-lg">
-            Visual App Design
+            Design Living Interfaces
           </h2>
           <p className="text-sm text-muted-foreground">
-            Design your app visually, generate code with AI, and take manual control whenever you want—all in servly.
+            Build dashboards that update instantly, chats that flow naturally, and experiences that feel alive with websockets.
           </p>
         </div>
       </motion.div>
@@ -180,56 +182,56 @@ const Card2 = () => {
   const logs = [
     {
       id: 1,
-      type: "info",
+      type: "trigger",
       timestamp: "2023-12-15 14:23:45",
-      message: "Agent initialized. Starting task execution.",
+      message: "Payment webhook received from Stripe",
       icon: (
         <div className="h-8 w-8 rounded-full bg-blue-500 flex items-center justify-center">
-          <InfoIcon className="h-5 w-5 text-white" />
+          <WebhookIcon className="h-5 w-5 text-white" />
         </div>
       ),
     },
     {
       id: 2,
-      type: "action",
+      type: "branch",
       timestamp: "2023-12-15 14:23:47",
-      message: "Retrieving data from external API...",
+      message: "If amount > $1000, route to approval flow",
       icon: (
         <div className="h-8 w-8 rounded-full bg-green-500 flex items-center justify-center">
-          <DatabaseIcon className="h-5 w-5 text-white" />
+          <GitBranchIcon className="h-5 w-5 text-white" />
         </div>
       ),
     },
     {
       id: 3,
-      type: "decision",
+      type: "api",
       timestamp: "2023-12-15 14:23:50",
-      message: "Analyzing data. Confidence: 85%",
+      message: "Call inventory API to check stock levels",
       icon: (
         <div className="h-8 w-8 rounded-full bg-purple-500 flex items-center justify-center">
-          <BrainCircuitIcon className="h-5 w-5 text-white" />
+          <RouteIcon className="h-5 w-5 text-white" />
         </div>
       ),
     },
     {
       id: 4,
-      type: "warning",
+      type: "workflow",
       timestamp: "2023-12-15 14:23:52",
-      message: "Potential anomaly detected in dataset.",
+      message: "Execute fulfillment workflow chain",
       icon: (
         <div className="h-8 w-8 rounded-full bg-yellow-500 flex items-center justify-center">
-          <AlertTriangleIcon className="h-5 w-5 text-white" />
+          <WorkflowIcon className="h-5 w-5 text-white" />
         </div>
       ),
     },
     {
       id: 5,
-      type: "error",
+      type: "complete",
       timestamp: "2023-12-15 14:23:55",
-      message: "Failed to connect to secondary database.",
+      message: "Multi-step process completed successfully",
       icon: (
-        <div className="h-8 w-8 rounded-full bg-red-500 flex items-center justify-center">
-          <XCircleIcon className="h-5 w-5 text-white" />
+        <div className="h-8 w-8 rounded-full bg-emerald-500 flex items-center justify-center">
+          <LayersIcon className="h-5 w-5 text-white" />
         </div>
       ),
     },
@@ -290,11 +292,10 @@ const Card2 = () => {
         </div>
         <div className="flex flex-col gap-y-1 px-5 pb-4 items-start w-full">
           <h2 className="font-semibold tracking-tight text-lg">
-            Monitor agent activity
+            Orchestrate Complex Logic
           </h2>
           <p className="text-sm text-muted-foreground">
-            Track and analyze your AI agent performance with detailed activity
-            logs.
+            Wire internal workflows to external APIs with branching logic that handles edge cases your competitors can't.
           </p>
         </div>
       </motion.div>
@@ -311,37 +312,37 @@ const Card3 = () => {
             <div className="absolute top-0 right-0 bottom-0 left-0 bg-[radial-gradient(circle,hsl(var(--accent)/0.3)_0%,transparent_100%)]"></div>
             <OrbitingCircles duration={15} delay={0} radius={40} reverse>
               <div className="h-8 w-8 rounded-full bg-blue-500 flex items-center justify-center">
-                <HeadsetIcon className="h-5 w-5 text-white" />
+                <ServerIcon className="h-5 w-5 text-white" />
               </div>
             </OrbitingCircles>
             <OrbitingCircles duration={15} delay={20} radius={80}>
               <div className="h-8 w-8 rounded-full bg-green-500 flex items-center justify-center">
-                <SquareTerminal className="h-5 w-5 text-white" />
+                <TestTubeIcon className="h-5 w-5 text-white" />
               </div>
             </OrbitingCircles>
             <OrbitingCircles radius={120} duration={20} delay={20}>
               <div className="h-8 w-8 rounded-full bg-purple-500 flex items-center justify-center">
-                <UserSearch className="h-5 w-5 text-white" />
+                <DatabaseZapIcon className="h-5 w-5 text-white" />
               </div>
             </OrbitingCircles>
             <OrbitingCircles radius={160} duration={40} delay={20}>
               <div className="h-8 w-8 rounded-full bg-yellow-500 flex items-center justify-center">
-                <MessageSquareIcon className="h-5 w-5 text-white" />
+                <ShieldCheckIcon className="h-5 w-5 text-white" />
               </div>
             </OrbitingCircles>
             <OrbitingCircles radius={200} duration={30}>
               <div className="h-8 w-8 rounded-full bg-red-500 flex items-center justify-center">
-                <GitForkIcon className="h-5 w-5 text-white" />
+                <CloudUploadIcon className="h-5 w-5 text-white" />
               </div>
             </OrbitingCircles>
           </div>
         </div>
         <div className="flex flex-col gap-y-1 px-5 pb-4 items-start w-full">
           <h2 className="font-semibold tracking-tight text-lg">
-            Build once, run anywhere
+            Shape Production Data
           </h2>
           <p className="text-sm text-muted-foreground">
-            Create AI agents that work seamlessly across different platforms.
+            Model your data architecture locally, test safely in sandboxes, then deploy to production with confidence.
           </p>
         </div>
       </div>

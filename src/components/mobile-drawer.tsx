@@ -27,8 +27,14 @@ export function MobileDrawer() {
             title="servly-logo"
             className="relative mr-6 flex items-center space-x-2"
           >
-            <Icons.logo className="w-auto h-[40px]" />
-            <DrawerTitle>{siteConfig.name}</DrawerTitle>
+            {/* <Icons.logo className="w-auto h-[40px]" />
+            <DrawerTitle>{siteConfig.name}</DrawerTitle> */}
+            <img
+              src="https://studio.servly.app/servly-logo-blue.svg"
+              alt="servly logo"
+              className="h-7 w-auto"
+              onClick={() => window.location.replace('/')}
+            />
           </Link>
           <DrawerDescription>{siteConfig.description}</DrawerDescription>
         </DrawerHeader>

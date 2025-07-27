@@ -11,8 +11,8 @@ import {
 export const BLUR_FADE_DELAY = 0.15;
 
 export const siteConfig = {
-  name: "servly",
-  description: "The visual, AI-powered web app builder. Design like Figma, build full-stack apps with AI or manual control—controllers, DBs, auth, and more.",
+  name: "Servly",
+  description: "The visual, AI-powered full-stack web app builder. Design like Figma, build full-stack apps with AI or manual control—controllers, DBs, auth, and more.",
   cta: "Start Building",
   url: process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
   keywords: [
@@ -40,11 +40,15 @@ export const siteConfig = {
     instagram: "https://instagram.com/servlyapp",
   },
   hero: {
-    title: "Continuous Iterations...",
+    title: "More than Vibe",
     description:
-      "Design, build, and deploy full-stack systems visually. Use AI to generate code, databases, and auth—or take full control.",
-    cta: "Start Building",
-    ctaDescription: "AI-powered, fully visual, always flexible.",
+      "Pretty interfaces are easy. We built the hard parts too. Real-time updates, business logic, data modeling... all in one platform.",
+    // description:"Design the vibe, deliver the experience. Full-stack apps that look gorgeous and actually work. No compromise required.",
+    // description:"Vibe gets attention. Functionality keeps it. Design stunning interfaces backed by serious infrastructure—WebSockets, APIs, databases included.",
+    cta: "Build the Full Stack",
+    // cta:"Ship Something Real",
+    // cta:"Get Beyond Vibe",
+    ctaDescription: "Vibe gets you started. We get you scaled.",
   },
   features: [
     {
@@ -89,45 +93,67 @@ export const siteConfig = {
       name: "Free",
       price: { monthly: "$0", yearly: "$0" },
       frequency: { monthly: "month", yearly: "year" },
-      description: "Get started with visual building and AI prompts. Perfect for makers and learners.",
+      description: "Try our visual builder risk-free. Build your first app with AI assistance.",
       features: [
-        "Unlimited visual editing",
-        "Basic AI code generation",
-        "Community support",
-        "Export code anytime"
+        "2 user accounts",
+        "1 application (10 pages)",
+        "20 components",
+        "1,000 monthly invocations",
+        "0.5GB storage",
+        "Community support"
       ],
       cta: "Start Free",
     },
     {
-      name: "Pro",
-      price: { monthly: "$29", yearly: "$290" },
+      name: "Basic",
+      price: { monthly: "$39", yearly: "$390" },
       frequency: { monthly: "month", yearly: "year" },
-      description: "For professionals and teams building production apps.",
+      description: "Perfect for small teams. Multiple apps, real-time features, collaboration.",
       features: [
-        "Advanced AI code generation",
-        "Team collaboration",
-        "Database & auth designer",
-        "Priority support",
-        "Manual code editing",
-        "Custom domains"
+        "5 user accounts",
+        "3 applications (20 pages each)",
+        "50 components + design systems",
+        "10,000 monthly invocations",
+        "2GB storage",
+        "Standard API integration",
+        "Basic task management"
       ],
-      cta: "Upgrade to Pro",
+      cta: "Get Basic",
     },
     {
-      name: "Enterprise",
-      price: { monthly: "Custom", yearly: "Custom" },
+      name: "Professional",
+      price: { monthly: "$149", yearly: "$1,490" },
       frequency: { monthly: "month", yearly: "year" },
-      description: "Custom solutions for large organizations and agencies.",
+      description: "Scale confidently. Custom domains, advanced components, priority support.",
       features: [
-        "Dedicated onboarding",
-        "Custom integrations",
-        "On-prem deployment",
-        "SLA & compliance",
-        "Advanced permissions",
-        "Premium support"
+        "10 user accounts",
+        "6 applications (25 pages each)",
+        "100 components + 75 HTML templates",
+        "100,000 monthly invocations",
+        "10GB storage",
+        "Custom domain & white labeling",
+        "Priority support",
+        "Automated backups"
       ],
       popular: true,
-      cta: "Contact Sales",
+      cta: "Go Professional",
+    },
+    {
+      name: "Business",
+      price: { monthly: "$299", yearly: "$2,990" },
+      frequency: { monthly: "month", yearly: "year" },
+      description: "Enterprise scale. Advanced security, unlimited builds, dedicated support team.",
+      features: [
+        "50 user accounts",
+        "30 applications (50 pages each)",
+        "250 components + custom libraries",
+        "250,000 monthly invocations",
+        "50GB storage",
+        "Full API integration",
+        "Priority support with SLA",
+        "Advanced security features"
+      ],
+      cta: "Get Business",
     },
   ],
   footer: {
@@ -146,27 +172,27 @@ export const siteConfig = {
       { text: "Docs", url: "#docs" },
       { text: "Contact", url: "#contact" },
     ],
-    bottomText: "© servly. All rights reserved.",
-    brandText: "servly",
+    bottomText: "© Servly. All rights reserved.",
+    brandText: "",
   },
   testimonials: [
     {
       id: 1,
-      text: "servly let us build a full-stack SaaS in days, not months. The Figma-like interface is a game changer!",
+      text: "Servly let us build a full-stack SaaS in days, not months. The Figma-like interface is a game changer!",
       name: "Alex Kim",
       company: "LaunchPad Apps",
       image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&auto=format&fit=crop&q=60",
     },
     {
       id: 2,
-      text: "We love the freedom to use AI or go manual. servly is the future of app development.",
+      text: "We love the freedom to use AI or go manual. Servly is the future of app development.",
       name: "Priya Singh",
       company: "NextGen Devs",
       image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500&auto=format&fit=crop&q=60",
     },
     {
       id: 3,
-      text: "No more handoff headaches—designers and engineers work together in servly.",
+      text: "No more handoff headaches—designers and engineers work together in Servly.",
       name: "Jordan Lee",
       company: "CollabWorks",
       image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&auto=format&fit=crop&q=60",

@@ -19,15 +19,19 @@ export function Header() {
           title="servly-logo"
           className="relative mr-6 flex items-center space-x-2 mt-2"
         >
-
-          <img src="https://studio.servly.app/servly-logo-blue.svg" alt="servly logo" className="h-7 w-auto" />
+          <img
+            src="https://studio.servly.app/servly-logo-blue.svg"
+            alt="servly logo"
+            className="h-7 w-auto"
+            onClick={() => window.location.replace('/')}
+          />
         </Link>
         <div className="hidden lg:block">
           <Link
-            href="#"
+            href="https://studio.servly.app/"
             className={cn(
               buttonVariants({ variant: "default" }),
-              "h-8 text-primary-foreground rounded-xl group tracking-tight font-medium"
+              "h-8 text-white rounded-xl group tracking-tight font-medium"
             )}
           >
             {siteConfig.cta}

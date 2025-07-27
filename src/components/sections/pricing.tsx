@@ -43,7 +43,7 @@ const Tabs = ({ activeTab, setActiveTab, className, children }: TabsProps) => {
 
 const TabsList = ({ children }: TabsListProps) => {
   return (
-    <div className="relative flex w-fit items-center rounded-full border p-1.5">
+    <div className="relative flex w-fit items-center rounded-full border p-1.5 cursor-pointer">
       {children}
     </div>
   );
@@ -58,12 +58,12 @@ const TabsTrigger = ({
   return (
     <button
       onClick={onClick}
-      className={cn("relative z-[1] px-4 py-2", { "z-0": isActive })}
+      className={cn("relative z-[1] px-4 py-2 cursor-pointer", { "z-0": isActive })}
     >
       {isActive && (
         <motion.div
           layoutId="active-tab"
-          className="absolute inset-0 rounded-full bg-accent"
+          className="absolute inset-0 rounded-full bg-zinc-900/50 text-zinc-500 cursor-pointer"
           transition={{
             duration: 0.2,
             type: "spring",
@@ -75,8 +75,8 @@ const TabsTrigger = ({
       )}
       <span
         className={cn(
-          "relative block text-sm font-medium duration-200",
-          isActive ? "delay-100 text-primary" : ""
+          "relative block text-sm font-medium duration-200 ",
+          isActive ? "delay-100 text-zinc-200" : ""
         )}
       >
         {children}
@@ -96,7 +96,7 @@ function PricingTier({
     <div
       className={cn(
         "outline-focus transition-transform-background relative z-10 box-border grid h-full w-full overflow-hidden text-foreground motion-reduce:transition-none lg:border-r border-t last:border-r-0",
-        tier.popular ? "bg-primary/5" : "text-foreground"
+        tier.popular ? "bg-zinc-300/5" : "text-zinc-500"
       )}
     >
       <div className="flex flex-col h-full">
@@ -108,7 +108,7 @@ function PricingTier({
             {tier.popular && (
               <Badge
                 variant="secondary"
-                className="bg-primary text-primary-foreground hover:bg-secondary-foreground"
+                className="bg-zinc-300 text-primary-foreground hover:bg-secondary-foreground"
               >
                 Most Popular
               </Badge>
@@ -134,7 +134,7 @@ function PricingTier({
               </span>
             </motion.div>
           </div>
-          <p className="text-[15px] font-medium text-muted-foreground">
+          <p className="text-sm font-light text-muted-foreground">
             {tier.description}
           </p>
         </CardHeader>
@@ -144,7 +144,7 @@ function PricingTier({
             {tier.features.map((feature, featureIndex) => (
               <li key={featureIndex} className="flex items-center">
                 <Check className="mr-2 size-4 text-green-500" />
-                <span className="font-medium">{feature}</span>
+                <span className="font-medium text-xs">{feature}</span>
               </li>
             ))}
           </ul>
@@ -153,11 +153,14 @@ function PricingTier({
         <Button
           size="lg"
           className={cn(
-            "w-full rounded-none shadow-none",
+            "w-full rounded-none shadow-none cursor-pointer",
             tier.popular
-              ? "bg-primary text-primary-foreground hover:bg-secondary-foreground"
-              : "bg-muted text-foreground hover:bg-muted/80"
+              ? "bg-blue-700 text-white hover:bg-gray-600"
+              : "bg-muted text-foreground hover:bg-zinc-800/80"
           )}
+          onClick={() => {
+            window.location.replace(`https://studio.servly.app/billing?selected-plan=${tier.name.toLocaleLowerCase()}`)
+          }}
         >
           {tier.cta}
         </Button>
@@ -184,16 +187,14 @@ export function Pricing() {
               Simple pricing for everyone.
             </h2>
 
-            <p className="mt-6 text-balance text-muted-foreground">
-              Choose an <strong>affordable plan</strong> that&apos;s packed with
-              the best features for engaging your audience, creating customer
-              loyalty, and driving sales.
+            <p className="mt-6 text-md text-balance text-muted-foreground">
+              Choose an affordable plan thats packed with the best features for rapid development, complex workflows, and production-grade infrastructure.
             </p>
           </div>
           <Tabs
             activeTab={billingCycle}
             setActiveTab={handleTabChange}
-            className="mx-auto w-full max-w-md"
+            className="mx-auto w-full max-w-md cursor-pointer"
           >
             {(activeTab) => (
               <TabsList>
@@ -206,8 +207,8 @@ export function Pricing() {
                   >
                     {tab.charAt(0).toUpperCase() + tab.slice(1)}
                     {tab === "yearly" && (
-                      <span className="ml-2 text-xs font-semibold text-green-500">
-                        Save 25%
+                      <span className="ml-2 text-xs font-medium text-green-400">
+                        (Save 25%)
                       </span>
                     )}
                   </TabsTrigger>
@@ -217,7 +218,7 @@ export function Pricing() {
           </Tabs>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3">
+        <div className="grid grid-cols-1 lg:grid-cols-4">
           {siteConfig.pricing.map((tier, index) => (
             <PricingTier key={index} tier={tier} billingCycle={billingCycle} />
           ))}

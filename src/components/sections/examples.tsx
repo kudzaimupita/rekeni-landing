@@ -12,51 +12,46 @@ interface FeatureOption {
   img: any;
   title: string;
   description: string;
-  code: string;
 }
 
 
 const featureOptions: FeatureOption[] = [
   {
     id: 1,
-    img: BuilderFeature,
+    img: AIFeature,
     title: "Visual Builder",
-    description: "Design a to-do app visually and let servly generate the backend, database, and auth.",
-    code: `// Drag and drop UI in servly\n// AI prompt: 'Add user authentication and a tasks database'\n// servly generates code...`,
+    description: "Drag and drop your UI while AI generates the backend, database schemas, and auth flows.",
   },
   {
     id: 2,
     img: StyleFeature,
     title: "Fine grain control",
     description:
-      "Set up multiple AI agents to work together on a complex task.",
-    code: `Image`,
+      "Jump from visual to code anytime. Override AI outputs. Perfect every detail manually."
   },
   {
     id: 3,
-    img: AIFeature,
-    title: "Use AI anywhere",
-    description: "AI shouldnt be an after thought",
-    code: `AI`,
+    img: BuilderFeature,
+    title: "Real-time Everything",
+    description: "WebSockets pre-configured. Build live dashboards and real-time chats without the setup."
   },
   {
     id: 4,
     img: DatabaseFeature,
     title: "Full Backend Tools",
     description:
-      "From databases to controllers",
-    code: `Backend`,
+      "Design schemas, write controllers, manage APIs. Professional backend made accessible."
   },
 ];
 
 export async function Examples() {
   const features = await Promise.all(
     featureOptions.map(async (feature) => ({
-      ...feature,
-      code: await codeToHtml(feature.code, {
-        lang: "typescript",
-        theme: "github-dark",
-      }),
+      ...feature
+      // code: await codeToHtml(feature.code, {
+      //   lang: "typescript",
+      //   theme: "github-dark",
+      // }),
     }))
   );
 
