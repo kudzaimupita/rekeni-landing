@@ -147,7 +147,7 @@ export function Hero() {
   const [isMobile, setIsMobile] = useState(false);
   const LazySpline = lazy(() => import("@splinetool/react-spline"));
   const splineRef = useRef();
-  const splineOnLoad = (splineApp) => {
+  const splineOnLoad = (splineApp: any) => {
     splineRef.current = splineApp;
 
     // Use findObjectByName to get the camera
