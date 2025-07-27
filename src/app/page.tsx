@@ -1,3 +1,4 @@
+import { Pointer } from "@/components/magic-ui/cursor";
 import { Blog } from "@/components/sections/blog";
 import { Community } from "@/components/sections/community";
 import { CTA } from "@/components/sections/cta";
@@ -28,6 +29,7 @@ export default function Home() {
       {/* <Blog /> */}
       <CTA />
       <Footer />
+      {/* <Pointer /> */}
     </main>
   );
 }

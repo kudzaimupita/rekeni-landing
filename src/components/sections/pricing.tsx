@@ -7,8 +7,108 @@ import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { siteConfig } from "@/lib/config";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
-import { Check } from "lucide-react";
+import {
+  Check,
+  Users,
+  Layout,
+  Box,
+  Zap,
+  Database,
+  Headphones,
+  Plug,
+  Globe,
+  Shield,
+  Archive,
+  Blocks,
+  Wrench
+} from "lucide-react";
 import { useState } from "react";
+
+// Icon mapping for features
+const featureIcons: { [key: string]: any } = {
+  users: Users,
+  applications: Layout,
+  components: Box,
+  invocations: Zap,
+  storage: Database,
+  support: Headphones,
+  api: Plug,
+  domain: Globe,
+  security: Shield,
+  backups: Archive,
+  templates: Blocks,
+  management: Wrench
+};
+
+// Updated pricing structure with icon types
+const pricingData = [
+  {
+    name: "Free",
+    price: { monthly: "$0", yearly: "$0" },
+    frequency: { monthly: "month", yearly: "year" },
+    description: "Try our visual builder risk-free. Build your first app with AI assistance.",
+    features: [
+      { text: "2 user accounts", icon: "users" },
+      { text: "1 application (10 pages)", icon: "applications" },
+      { text: "20 components", icon: "components" },
+      { text: "1,000 monthly invocations", icon: "invocations" },
+      { text: "0.5GB storage", icon: "storage" },
+      { text: "Community support", icon: "support" }
+    ],
+    cta: "Start Free",
+  },
+  {
+    name: "Basic",
+    price: { monthly: "$39", yearly: "$390" },
+    frequency: { monthly: "month", yearly: "year" },
+    description: "Perfect for small teams. Multiple apps, real-time features, collaboration.",
+    features: [
+      { text: "5 user accounts", icon: "users" },
+      { text: "3 applications (20 pages each)", icon: "applications" },
+      { text: "50 components + design systems", icon: "components" },
+      { text: "10,000 monthly invocations", icon: "invocations" },
+      { text: "2GB storage", icon: "storage" },
+      { text: "Standard API integration", icon: "api" },
+      { text: "Basic task management", icon: "management" }
+    ],
+    cta: "Get Basic",
+  },
+  {
+    name: "Professional",
+    price: { monthly: "$149", yearly: "$1,490" },
+    frequency: { monthly: "month", yearly: "year" },
+    description: "Scale confidently. Custom domains, advanced components, priority support.",
+    features: [
+      { text: "10 user accounts", icon: "users" },
+      { text: "6 applications (25 pages each)", icon: "applications" },
+      { text: "100 components + 75 HTML templates", icon: "components" },
+      { text: "100,000 monthly invocations", icon: "invocations" },
+      { text: "10GB storage", icon: "storage" },
+      { text: "Custom domain & white labeling", icon: "domain" },
+      { text: "Priority support", icon: "support" },
+      { text: "Automated backups", icon: "backups" }
+    ],
+    popular: true,
+    cta: "Go Professional",
+  },
+  {
+    name: "Business",
+    price: { monthly: "$299", yearly: "$2,990" },
+    frequency: { monthly: "month", yearly: "year" },
+    description: "Enterprise scale. Advanced security, unlimited builds, dedicated support team.",
+    features: [
+      { text: "50 user accounts", icon: "users" },
+      { text: "30 applications (50 pages each)", icon: "applications" },
+      { text: "250 components + custom libraries", icon: "components" },
+      { text: "250,000 monthly invocations", icon: "invocations" },
+      { text: "50GB storage", icon: "storage" },
+      { text: "Full API integration", icon: "api" },
+      { text: "Priority support with SLA", icon: "support" },
+      { text: "Advanced security features", icon: "security" }
+    ],
+    cta: "Get Business",
+  },
+];
 
 interface TabsProps {
   activeTab: string;
@@ -89,7 +189,7 @@ function PricingTier({
   tier,
   billingCycle,
 }: {
-  tier: (typeof siteConfig.pricing)[0];
+  tier: typeof pricingData[0];
   billingCycle: "monthly" | "yearly";
 }) {
   return (
@@ -140,13 +240,23 @@ function PricingTier({
         </CardHeader>
 
         <CardContent className="flex-grow p-4 pt-5">
-          <ul className="space-y-2">
-            {tier.features.map((feature, featureIndex) => (
-              <li key={featureIndex} className="flex items-center">
-                <Check className="mr-2 size-4 text-green-500" />
-                <span className="font-medium text-xs">{feature}</span>
-              </li>
-            ))}
+          <ul className="space-y-3">
+            {tier.features.map((feature, featureIndex) => {
+              const IconComponent = featureIcons[feature.icon] || Check;
+              return (
+                <li key={featureIndex} className="relative">
+                  <div className="flex items-center min-h-[24px]">
+                    <div className="mr-3 flex-shrink-0">
+                      <IconComponent className="size-4 text-green-500" />
+                    </div>
+                    <span className="font-medium text-xs">{feature.text}</span>
+                  </div>
+                  {featureIndex < tier.features.length - 1 && (
+                    <div className="absolute bottom-0 left-7 right-0 h-px bg-zinc-800/20 mt-3 mb-1.5" />
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </CardContent>
 
@@ -219,7 +329,7 @@ export function Pricing() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-4">
-          {siteConfig.pricing.map((tier, index) => (
+          {pricingData.map((tier, index) => (
             <PricingTier key={index} tier={tier} billingCycle={billingCycle} />
           ))}
         </div>

@@ -6,7 +6,6 @@ import BuilderFeature from '@/assets/img/features/builder.png';
 import DatabaseFeature from '@/assets/img/features/database.png';
 import StyleFeature from '@/assets/img/features/style.png';
 
-
 interface FeatureOption {
   id: number;
   img: any;

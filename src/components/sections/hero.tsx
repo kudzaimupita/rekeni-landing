@@ -8,10 +8,12 @@ import { siteConfig } from "@/lib/config";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { GiMineExplosion } from "react-icons/gi";
 import { TbCubePlus } from "react-icons/tb";
 import { RxArrowRight } from "react-icons/rx";
+import IntroucingServly from '@/assets/img/introducing.png';
+import { BorderBeam } from "../magic-ui/border-beam";
 
 const ease = [0.16, 1, 0.3, 1];
 
@@ -52,7 +54,7 @@ function HeroPill() {
 
 function HeroTitles() {
   return (
-    <div className="flex w-full max-w-3xl flex-col overflow-hidden pt-8">
+    <div className="flex w-full max-w-3xl flex-col overflow-hidden pt-4">
       <motion.h1
         className="text-left text-4xl font-semibold leading-tighter text-foreground sm:text-5xl md:text-6xl tracking-tighter"
         initial={{ filter: "blur(10px)", opacity: 0, y: 50 }}
@@ -96,7 +98,7 @@ function HeroTitles() {
 
 function HeroCTA() {
   return (
-    <div className="relative mt-6">
+    <div className="relative mt-4">
       <motion.div
         className="flex w-full max-w-2xl flex-col items-start justify-start space-y-4 sm:flex-row sm:space-x-4 sm:space-y-0"
         initial={{ opacity: 0, y: 20 }}
@@ -126,11 +128,72 @@ function HeroCTA() {
     </div>
   );
 }
-const LazySpline = lazy(() => import("@splinetool/react-spline"));
+
+const HeroImage = () => {
+  return (
+    <div className="">
+      <img
+        src={IntroucingServly.src}
+        className="mt-8 rounded-xl sm:hidden md:hidden lg:hidden xl:hidden border border-zinc-800"
+        alt="Intro Image"
+      />
+      <BorderBeam />
+    </div>
+  )
+}
 
 export function Hero() {
   const [showSpline, setShowSpline] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const LazySpline = lazy(() => import("@splinetool/react-spline"));
+  const splineRef = useRef();
+  const splineOnLoad = (splineApp) => {
+    splineRef.current = splineApp;
+
+    // Use findObjectByName to get the camera
+    setTimeout(() => {
+      try {
+        // Find camera by name - common names in Spline scenes
+        const cameraNames = ['Camera', 'Main Camera', 'Default Camera', 'Cam'];
+        let camera = null;
+
+        for (const name of cameraNames) {
+          camera = splineApp.findObjectByName(name);
+          if (camera) {
+            console.log(`Found camera: ${name}`, camera);
+            break;
+          }
+        }
+
+        if (camera) {
+          // Now modify the camera position
+          if (camera.position) {
+            camera.position.z = 300; // Adjust this value
+            console.log('Camera position updated to:', camera.position);
+          }
+
+          // If the camera has scale property (for orthographic cameras)
+          if (camera.scale) {
+            camera.scale.set(0.7, 0.7, 0.7); // Zoom in
+          }
+        } else {
+          console.log('No camera found with common names');
+        }
+
+        // Try emitting camera-related events
+        // These event names depend on how your Spline scene is set up
+        try {
+          splineApp.emitEvent('zoom', 'Camera');
+          splineApp.emitEvent('camera-zoom', 'Camera');
+        } catch (e) {
+          console.log('Event emission failed:', e);
+        }
+
+      } catch (error) {
+        console.error('Camera setup error:', error);
+      }
+    }, 500);
+  };
 
   useEffect(() => {
     const checkMobile = () => {
@@ -160,6 +223,7 @@ export function Hero() {
         {/* Add video */}
         <div className="flex flex-col justify-start items-start lg:col-span-1">
           <HeroPill />
+          <HeroImage />
           <HeroTitles />
           <HeroCTA />
         </div>
@@ -176,6 +240,7 @@ export function Hero() {
                     <LazySpline
                       scene="https://prod.spline.design/PICh5NGK55qjG8LP/scene.splinecode"
                       className="absolute inset-0 w-full h-full origin-top-left flex items-center justify-center rounded-lg"
+                      onLoad={splineOnLoad}
                     />
                   </div>
 
