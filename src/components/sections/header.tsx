@@ -23,12 +23,12 @@ export function Header() {
             src="https://studio.servly.app/servly-logo-blue.svg"
             alt="servly logo"
             className="h-7 w-auto"
-            onClick={() => window.location.replace('/')}
+            onClick={() => window.location.replace("/")}
           />
         </Link>
         <div className="hidden lg:block">
           <Link
-            href="https://studio.servly.app/"
+            href="https://studio.servly.app/sign-up"
             className={cn(
               buttonVariants({ variant: "default" }),
               "h-8 text-white rounded-xl group tracking-tight font-medium"

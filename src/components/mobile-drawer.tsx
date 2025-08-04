@@ -33,14 +33,14 @@ export function MobileDrawer() {
               src="https://studio.servly.app/servly-logo-blue.svg"
               alt="servly logo"
               className="h-7 w-auto"
-              onClick={() => window.location.replace('/')}
+              onClick={() => window.location.replace("/")}
             />
           </Link>
           <DrawerDescription>{siteConfig.description}</DrawerDescription>
         </DrawerHeader>
         <DrawerFooter>
           <Link
-            href="#"
+            href="https://studio.servly.app/sign-up"
             className={cn(
               buttonVariants({ variant: "default" }),
               "text-white rounded-full group"

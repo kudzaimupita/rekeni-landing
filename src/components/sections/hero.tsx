@@ -107,7 +107,7 @@ function HeroCTA() {
         transition={{ delay: 0.8, duration: 0.8, ease }}
       >
         <Link
-          href="https://studio.servly.app/"
+          href="https://studio.servly.app//sign-up"
           className={cn(
             buttonVariants({ variant: "default" }),
             "w-full sm:w-auto text-background flex gap-2 rounded-xl bg-white"
