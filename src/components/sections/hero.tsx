@@ -14,13 +14,14 @@ import { TbCubePlus } from "react-icons/tb";
 import { RxArrowRight } from "react-icons/rx";
 import IntroucingServly from "@/assets/img/introducing.png";
 import { BorderBeam } from "../magic-ui/border-beam";
+import { HandIcon, Zap } from "lucide-react";
 
 const ease = [0.16, 1, 0.3, 1];
 
 function HeroPill() {
   return (
     <motion.a
-      href="/blog/introducing-dev-ai"
+      href="/blog/introducing-servly"
       className="flex w-auto items-center space-x-2 rounded-full bg-zinc-800/10 px-1 py-1 ring-1 ring-zinc-900 whitespace-pre"
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
@@ -28,7 +29,7 @@ function HeroPill() {
     >
       <div className="w-fit flex items-center gap-1 rounded-full bg-zinc-900 px-1.5 py-0.5 text-left text-[0.7rem] font-medium text-zinc-300 ">
         {/* 🛠️  */}
-        <GiMineExplosion size={9} />
+        <Zap size={12} />
         BETA
       </div>
       <p className="text-xs font-normal text-zinc-300 sm:text-sm">
@@ -180,7 +181,7 @@ export function Hero() {
           // Method 1: Try to get all objects by iterating through scene
           if (splineApp.scene && splineApp.scene.children) {
             console.log("Scene children:", splineApp.scene.children);
-            splineApp.scene.children.forEach((obj, index) => {
+            splineApp.scene.children.forEach((obj: any, index: number) => {
               console.log(`Object ${index}:`, obj.name, obj.type, obj.position);
               if (
                 obj.position &&
@@ -200,7 +201,7 @@ export function Hero() {
           if (typeof splineApp.getAllObjects === "function") {
             const allObjects = splineApp.getAllObjects();
             console.log("All objects from getAllObjects:", allObjects);
-            allObjects.forEach((obj) => {
+            allObjects.forEach((obj: any) => {
               if (obj.position && !obj.name?.includes("Camera")) {
                 obj.position.y += 120; // Higher
                 obj.position.x -= 35; // Move more to the left
@@ -261,7 +262,15 @@ export function Hero() {
 
   return (
     <Section id="hero" className="relative">
-      <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-x-8 w-full p-6 lg:p-12 border-x overflow-hidden min-h-[300px] sm:min-h-[350px] lg:min-h-[400px]">
+      <div
+        className="relative grid grid-cols-1 lg:grid-cols-2 gap-x-8 w-full p-6 lg:p-12 border-x overflow-hidden min-h-[300px] sm:min-h-[350px] lg:min-h-[400px] select-none"
+        onContextMenu={(e) => e.preventDefault()}
+        style={{
+          userSelect: "none",
+          WebkitUserSelect: "none",
+          WebkitTouchCallout: "none",
+        }}
+      >
         {/* Add video */}
         <div className="flex flex-col justify-start items-start lg:col-span-1">
           <HeroPill />
@@ -277,15 +286,38 @@ export function Hero() {
                 animate={{ opacity: isSplineReady ? 1 : 0 }}
                 transition={{ duration: 1.5 }}
                 className="absolute inset-0 lg:left-1/2 w-full lg:w-1/2 h-full flex items-center justify-center"
+                onContextMenu={(e) => e.preventDefault()}
+                onWheel={(e) => e.preventDefault()}
+                onTouchStart={(e) => {
+                  if (e.touches.length > 1) e.preventDefault();
+                }}
+                onTouchMove={(e) => {
+                  if (e.touches.length > 1) e.preventDefault();
+                }}
+                style={{
+                  touchAction: "pan-x pan-y",
+                  userSelect: "none",
+                  WebkitUserSelect: "none",
+                  WebkitTouchCallout: "none",
+                  WebkitTapHighlightColor: "transparent",
+                }}
               >
                 <LazySpline
                   enterKeyHint="enter"
                   scene="https://prod.spline.design/PICh5NGK55qjG8LP/scene.splinecode"
-                  className="w-full h-full"
+                  className="w-full h-full pointer-events-auto select-none"
                   onLoad={splineOnLoad}
+                  style={{
+                    touchAction: "none",
+                    userSelect: "none",
+                    WebkitUserSelect: "none",
+                    WebkitTouchCallout: "none",
+                  }}
+                  onContextMenu={(e: any) => e.preventDefault()}
+                  onWheel={(e: any) => e.preventDefault()}
                 />
                 {/* Overlay to cover Spline watermark */}
-                <div className="absolute bottom-1 right-1 w-40 h-15 bg-background z-10 rounded-lg" />
+                <div className="absolute bottom-1 right-1 w-40 h-15 bg-background z-10 rounded-lg pointer-events-none select-none" />
               </motion.div>
             )}
           </Suspense>

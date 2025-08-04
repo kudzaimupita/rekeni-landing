@@ -1,6 +1,7 @@
 import { TailwindIndicator } from "@/components/tailwind-indicator";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { GlobalProtection } from "@/components/global-protection";
 import { siteConfig } from "@/lib/config";
 import { cn, constructMetadata } from "@/lib/utils";
 import { GeistMono } from "geist/font/mono";
@@ -41,6 +42,7 @@ export default function RootLayout({
           defaultTheme="dark"
           enableSystem={false}
         >
+          <GlobalProtection />
           {children}
           <ThemeToggle />
           <TailwindIndicator />

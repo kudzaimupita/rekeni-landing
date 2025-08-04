@@ -22,7 +22,7 @@ import {
   Blocks,
   Wrench,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 // Icon mapping for features
 const featureIcons: { [key: string]: any } = {
@@ -240,9 +240,74 @@ function PricingCarousel({
     setIsDragging(false);
   };
 
+  // Mouse drag handlers for desktop
+  const handleMouseDown = (e: React.MouseEvent) => {
+    setDragStart(e.clientX);
+    setIsDragging(true);
+    setDragOffset(0);
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isDragging) return;
+
+    const currentX = e.clientX;
+    const diff = currentX - dragStart;
+    setDragOffset(diff);
+  };
+
+  const handleMouseUp = () => {
+    if (!isDragging) return;
+
+    if (Math.abs(dragOffset) > 50) {
+      if (dragOffset > 0) {
+        prevSlide();
+      } else {
+        nextSlide();
+      }
+    }
+
+    setIsDragging(false);
+    setDragOffset(0);
+  };
+
   const goToSlide = (index: number) => {
     setCurrentIndex(index);
   };
+
+  // Handle mouse events outside container
+  useEffect(() => {
+    const handleGlobalMouseUp = () => {
+      if (isDragging) {
+        if (Math.abs(dragOffset) > 50) {
+          if (dragOffset > 0) {
+            prevSlide();
+          } else {
+            nextSlide();
+          }
+        }
+
+        setIsDragging(false);
+        setDragOffset(0);
+      }
+    };
+
+    const handleGlobalMouseMove = (e: MouseEvent) => {
+      if (isDragging) {
+        const diff = e.clientX - dragStart;
+        setDragOffset(diff);
+      }
+    };
+
+    if (isDragging) {
+      document.addEventListener("mouseup", handleGlobalMouseUp);
+      document.addEventListener("mousemove", handleGlobalMouseMove);
+    }
+
+    return () => {
+      document.removeEventListener("mouseup", handleGlobalMouseUp);
+      document.removeEventListener("mousemove", handleGlobalMouseMove);
+    };
+  }, [isDragging, dragStart, dragOffset]);
 
   return (
     <div className="relative w-full max-w-full">
@@ -280,6 +345,8 @@ function PricingCarousel({
       <div className="w-full overflow-hidden border">
         <div
           className={`flex ${
+            isDragging ? "cursor-grabbing select-none" : "cursor-grab"
+          } ${
             isDragging ? "" : "transition-transform duration-500 ease-in-out"
           }`}
           style={{
@@ -290,6 +357,10 @@ function PricingCarousel({
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
+          onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseUp={handleMouseUp}
+          onMouseLeave={handleMouseUp}
         >
           {pricingData.map((tier, index) => (
             <div key={index} className="w-[80%] flex-shrink-0 border-r">

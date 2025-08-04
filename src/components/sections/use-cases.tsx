@@ -3,7 +3,7 @@
 import { Section } from "@/components/section";
 import OrbitingCircles from "@/components/ui/orbiting-circles";
 import { cubicBezier, motion } from "framer-motion";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   ActivityIcon,
   ZapIcon,
@@ -406,6 +406,71 @@ function UseCasesCarousel() {
     setIsDragging(false);
   };
 
+  // Mouse drag handlers for desktop
+  const handleMouseDown = (e: React.MouseEvent) => {
+    setDragStart(e.clientX);
+    setIsDragging(true);
+    setDragOffset(0);
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isDragging) return;
+
+    const currentX = e.clientX;
+    const diff = currentX - dragStart;
+    setDragOffset(diff);
+  };
+
+  const handleMouseUp = () => {
+    if (!isDragging) return;
+
+    if (Math.abs(dragOffset) > 50) {
+      if (dragOffset > 0) {
+        prevSlide();
+      } else {
+        nextSlide();
+      }
+    }
+
+    setIsDragging(false);
+    setDragOffset(0);
+  };
+
+  // Handle mouse events outside container
+  useEffect(() => {
+    const handleGlobalMouseUp = () => {
+      if (isDragging) {
+        if (Math.abs(dragOffset) > 50) {
+          if (dragOffset > 0) {
+            prevSlide();
+          } else {
+            nextSlide();
+          }
+        }
+
+        setIsDragging(false);
+        setDragOffset(0);
+      }
+    };
+
+    const handleGlobalMouseMove = (e: MouseEvent) => {
+      if (isDragging) {
+        const diff = e.clientX - dragStart;
+        setDragOffset(diff);
+      }
+    };
+
+    if (isDragging) {
+      document.addEventListener("mouseup", handleGlobalMouseUp);
+      document.addEventListener("mousemove", handleGlobalMouseMove);
+    }
+
+    return () => {
+      document.removeEventListener("mouseup", handleGlobalMouseUp);
+      document.removeEventListener("mousemove", handleGlobalMouseMove);
+    };
+  }, [isDragging, dragStart, dragOffset, nextSlide, prevSlide]);
+
   return (
     <div className="relative w-full">
       {/* Navigation Dots and Arrows - Same line */}
@@ -441,6 +506,8 @@ function UseCasesCarousel() {
       <div className="w-full overflow-hidden border border-b-0 min-h-[500px]">
         <div
           className={`flex ${
+            isDragging ? "cursor-grabbing select-none" : "cursor-grab"
+          } ${
             isDragging ? "" : "transition-transform duration-500 ease-in-out"
           }`}
           style={{
@@ -451,6 +518,10 @@ function UseCasesCarousel() {
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
+          onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseUp={handleMouseUp}
+          onMouseLeave={handleMouseUp}
         >
           {cards.map((card, index) => (
             <div key={index} className="w-[80%] flex-shrink-0 border-r">
