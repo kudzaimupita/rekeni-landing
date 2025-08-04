@@ -3,7 +3,7 @@
 import { Section } from "@/components/section";
 import OrbitingCircles from "@/components/ui/orbiting-circles";
 import { cubicBezier, motion } from "framer-motion";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import {
   ActivityIcon,
   ZapIcon,
@@ -310,32 +310,32 @@ const Card3 = () => {
   return (
     <div className="p-0 min-h-[500px] lg:min-h-fit overflow-hidden border-b lg:border-b-0">
       <div className="relative flex flex-col gap-y-5 items-center justify-between h-full w-full">
-        <div className="border-b items-center justify-center overflow-visible rounded-t-xl h-4/5 w-full flex">
-          <div className="relative flex items-center justify-center h-full w-full min-h-[300px]">
+        <div className="border-b items-center justify-center overflow-hidden rounded-t-xl h-4/5 w-full flex">
+          <div className="relative flex items-center justify-center h-full w-full min-h-[300px] overflow-hidden">
             <div className="absolute inset-0 bg-[radial-gradient(circle,hsl(var(--accent)/0.3)_0%,transparent_100%)]"></div>
-            <OrbitingCircles duration={15} delay={0} radius={40} reverse>
-              <div className="h-8 w-8 rounded-full bg-blue-500 flex items-center justify-center">
-                <ServerIcon className="h-5 w-5 text-white" />
+            <OrbitingCircles duration={15} delay={0} radius={30} reverse>
+              <div className="h-6 w-6 rounded-full bg-blue-500 flex items-center justify-center">
+                <ServerIcon className="h-3 w-3 text-white" />
               </div>
             </OrbitingCircles>
-            <OrbitingCircles duration={15} delay={20} radius={80}>
-              <div className="h-8 w-8 rounded-full bg-green-500 flex items-center justify-center">
-                <TestTubeIcon className="h-5 w-5 text-white" />
+            <OrbitingCircles duration={15} delay={20} radius={60}>
+              <div className="h-6 w-6 rounded-full bg-green-500 flex items-center justify-center">
+                <TestTubeIcon className="h-3 w-3 text-white" />
               </div>
             </OrbitingCircles>
-            <OrbitingCircles radius={120} duration={20} delay={20}>
-              <div className="h-8 w-8 rounded-full bg-purple-500 flex items-center justify-center">
-                <DatabaseZapIcon className="h-5 w-5 text-white" />
+            <OrbitingCircles radius={90} duration={20} delay={20}>
+              <div className="h-6 w-6 rounded-full bg-purple-500 flex items-center justify-center">
+                <DatabaseZapIcon className="h-3 w-3 text-white" />
               </div>
             </OrbitingCircles>
-            <OrbitingCircles radius={160} duration={40} delay={20}>
-              <div className="h-8 w-8 rounded-full bg-yellow-500 flex items-center justify-center">
-                <ShieldCheckIcon className="h-5 w-5 text-white" />
+            <OrbitingCircles radius={120} duration={40} delay={20}>
+              <div className="h-6 w-6 rounded-full bg-yellow-500 flex items-center justify-center">
+                <ShieldCheckIcon className="h-3 w-3 text-white" />
               </div>
             </OrbitingCircles>
-            <OrbitingCircles radius={200} duration={30}>
-              <div className="h-8 w-8 rounded-full bg-red-500 flex items-center justify-center">
-                <CloudUploadIcon className="h-5 w-5 text-white" />
+            <OrbitingCircles radius={150} duration={30}>
+              <div className="h-6 w-6 rounded-full bg-red-500 flex items-center justify-center">
+                <CloudUploadIcon className="h-3 w-3 text-white" />
               </div>
             </OrbitingCircles>
           </div>
@@ -359,6 +359,8 @@ function UseCasesCarousel() {
   const [dragStart, setDragStart] = useState(0);
   const [dragOffset, setDragOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
+  const [dragStartTime, setDragStartTime] = useState(0);
+  const [initialTouchPos, setInitialTouchPos] = useState({ x: 0, y: 0 });
 
   const cards = [
     <Card1 key="card1" />,
@@ -366,22 +368,44 @@ function UseCasesCarousel() {
     <Card3 key="card3" />,
   ];
 
-  const nextSlide = () => {
+  const nextSlide = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % cards.length);
-  };
+  }, [cards.length]);
 
-  const prevSlide = () => {
+  const prevSlide = useCallback(() => {
     setCurrentIndex((prev) => (prev - 1 + cards.length) % cards.length);
-  };
+  }, [cards.length]);
 
   const goToSlide = (index: number) => {
     setCurrentIndex(index);
   };
 
-  // Touch/drag handlers
+  // Helper function to detect which card was clicked
+  const getClickedCardIndex = (
+    clientX: number,
+    containerElement: HTMLElement
+  ) => {
+    const containerRect = containerElement.getBoundingClientRect();
+    const containerWidth = containerRect.width;
+    const cardWidth = containerWidth * 0.8; // Each card is 80% width
+    const clickPosition = clientX - containerRect.left;
+
+    // Account for current translation
+    const translateOffset = currentIndex * cardWidth;
+    const adjustedClickPosition = clickPosition + translateOffset;
+
+    // Calculate which card was clicked
+    const clickedIndex = Math.floor(adjustedClickPosition / cardWidth);
+    return Math.max(0, Math.min(clickedIndex, cards.length - 1));
+  };
+
+  // Touch/drag handlers with click detection
   const handleTouchStart = (e: React.TouchEvent) => {
     setDragStart(e.touches[0].clientX);
+    setDragStartTime(Date.now());
+    setInitialTouchPos({ x: e.touches[0].clientX, y: e.touches[0].clientY });
     setIsDragging(true);
+    setDragOffset(0);
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
@@ -391,10 +415,23 @@ function UseCasesCarousel() {
     setDragOffset(diff);
   };
 
-  const handleTouchEnd = () => {
+  const handleTouchEnd = (e: React.TouchEvent) => {
     if (!isDragging) return;
 
-    if (Math.abs(dragOffset) > 50) {
+    const touchDuration = Date.now() - dragStartTime;
+    const isQuickTap = touchDuration < 300; // Quick tap under 300ms
+    const isMinimalMovement = Math.abs(dragOffset) < 10; // Less than 10px movement
+
+    // If it's a quick tap with minimal movement, treat as click
+    if (isQuickTap && isMinimalMovement) {
+      const containerElement = e.currentTarget as HTMLElement;
+      const clickedIndex = getClickedCardIndex(
+        initialTouchPos.x,
+        containerElement
+      );
+      goToSlide(clickedIndex);
+    } else if (Math.abs(dragOffset) > 50) {
+      // Regular drag/swipe logic
       if (dragOffset > 0) {
         prevSlide(); // Swiped right, go to previous
       } else {
@@ -404,11 +441,14 @@ function UseCasesCarousel() {
 
     setDragOffset(0);
     setIsDragging(false);
+    setDragStartTime(0);
   };
 
-  // Mouse drag handlers for desktop
+  // Mouse drag handlers for desktop with click detection
   const handleMouseDown = (e: React.MouseEvent) => {
     setDragStart(e.clientX);
+    setDragStartTime(Date.now());
+    setInitialTouchPos({ x: e.clientX, y: e.clientY });
     setIsDragging(true);
     setDragOffset(0);
   };
@@ -421,10 +461,23 @@ function UseCasesCarousel() {
     setDragOffset(diff);
   };
 
-  const handleMouseUp = () => {
+  const handleMouseUp = (e: React.MouseEvent) => {
     if (!isDragging) return;
 
-    if (Math.abs(dragOffset) > 50) {
+    const clickDuration = Date.now() - dragStartTime;
+    const isQuickClick = clickDuration < 200; // Quick click under 200ms
+    const isMinimalMovement = Math.abs(dragOffset) < 5; // Less than 5px movement for mouse
+
+    // If it's a quick click with minimal movement, treat as click
+    if (isQuickClick && isMinimalMovement) {
+      const containerElement = e.currentTarget as HTMLElement;
+      const clickedIndex = getClickedCardIndex(
+        initialTouchPos.x,
+        containerElement
+      );
+      goToSlide(clickedIndex);
+    } else if (Math.abs(dragOffset) > 50) {
+      // Regular drag logic
       if (dragOffset > 0) {
         prevSlide();
       } else {
@@ -434,12 +487,15 @@ function UseCasesCarousel() {
 
     setIsDragging(false);
     setDragOffset(0);
+    setDragStartTime(0);
   };
 
   // Handle mouse events outside container
   useEffect(() => {
     const handleGlobalMouseUp = () => {
       if (isDragging) {
+        // For global mouse up, we can't reliably detect which card was clicked
+        // so we fall back to simple next/prev logic for drags
         if (Math.abs(dragOffset) > 50) {
           if (dragOffset > 0) {
             prevSlide();
@@ -450,6 +506,7 @@ function UseCasesCarousel() {
 
         setIsDragging(false);
         setDragOffset(0);
+        setDragStartTime(0);
       }
     };
 
@@ -469,7 +526,7 @@ function UseCasesCarousel() {
       document.removeEventListener("mouseup", handleGlobalMouseUp);
       document.removeEventListener("mousemove", handleGlobalMouseMove);
     };
-  }, [isDragging, dragStart, dragOffset, nextSlide, prevSlide]);
+  }, [isDragging, dragStart, dragOffset, dragStartTime, nextSlide, prevSlide]);
 
   return (
     <div className="relative w-full">
@@ -503,10 +560,12 @@ function UseCasesCarousel() {
       </div>
 
       {/* Carousel Container */}
-      <div className="w-full overflow-hidden border border-b-0 min-h-[500px]">
+      <div className="w-full overflow-hidden border border-b-0 min-h-[500px] relative">
         <div
           className={`flex ${
-            isDragging ? "cursor-grabbing select-none" : "cursor-grab"
+            isDragging
+              ? "cursor-grabbing select-none"
+              : "cursor-grab lg:cursor-auto"
           } ${
             isDragging ? "" : "transition-transform duration-500 ease-in-out"
           }`}
@@ -534,6 +593,14 @@ function UseCasesCarousel() {
             <Card1 />
           </div>
         </div>
+      </div>
+
+      {/* Mobile hint text */}
+      <div className="lg:hidden text-center mt-4">
+        <p className="text-xs text-muted-foreground">
+          Tap any card to view it • Drag to navigate • Use arrows or dots to
+          jump to specific cards
+        </p>
       </div>
     </div>
   );
