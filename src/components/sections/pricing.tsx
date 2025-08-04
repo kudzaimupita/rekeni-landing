@@ -20,7 +20,7 @@ import {
   Shield,
   Archive,
   Blocks,
-  Wrench
+  Wrench,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -37,7 +37,7 @@ const featureIcons: { [key: string]: any } = {
   security: Shield,
   backups: Archive,
   templates: Blocks,
-  management: Wrench
+  management: Wrench,
 };
 
 // Updated pricing structure with icon types
@@ -46,14 +46,15 @@ const pricingData = [
     name: "Free",
     price: { monthly: "$0", yearly: "$0" },
     frequency: { monthly: "month", yearly: "year" },
-    description: "Try our visual builder risk-free. Build your first app with AI assistance.",
+    description:
+      "Try our visual builder risk-free. Build your first app with AI assistance.",
     features: [
       { text: "2 user accounts", icon: "users" },
       { text: "1 application (10 pages)", icon: "applications" },
       { text: "20 components", icon: "components" },
       { text: "1,000 monthly invocations", icon: "invocations" },
       { text: "0.5GB storage", icon: "storage" },
-      { text: "Community support", icon: "support" }
+      { text: "Community support", icon: "support" },
     ],
     cta: "Start Free",
   },
@@ -61,7 +62,8 @@ const pricingData = [
     name: "Basic",
     price: { monthly: "$39", yearly: "$390" },
     frequency: { monthly: "month", yearly: "year" },
-    description: "Perfect for small teams. Multiple apps, real-time features, collaboration.",
+    description:
+      "Perfect for small teams. Multiple apps, real-time features, collaboration.",
     features: [
       { text: "5 user accounts", icon: "users" },
       { text: "3 applications (20 pages each)", icon: "applications" },
@@ -69,15 +71,17 @@ const pricingData = [
       { text: "10,000 monthly invocations", icon: "invocations" },
       { text: "2GB storage", icon: "storage" },
       { text: "Standard API integration", icon: "api" },
-      { text: "Basic task management", icon: "management" }
+      { text: "Basic task management", icon: "management" },
     ],
+    popular: true,
     cta: "Get Basic",
   },
   {
     name: "Professional",
     price: { monthly: "$149", yearly: "$1,490" },
     frequency: { monthly: "month", yearly: "year" },
-    description: "Scale confidently. Custom domains, advanced components, priority support.",
+    description:
+      "Scale confidently. Custom domains, advanced components, priority support.",
     features: [
       { text: "10 user accounts", icon: "users" },
       { text: "6 applications (25 pages each)", icon: "applications" },
@@ -86,16 +90,17 @@ const pricingData = [
       { text: "10GB storage", icon: "storage" },
       { text: "Custom domain & white labeling", icon: "domain" },
       { text: "Priority support", icon: "support" },
-      { text: "Automated backups", icon: "backups" }
+      { text: "Automated backups", icon: "backups" },
     ],
-    popular: true,
+
     cta: "Go Professional",
   },
   {
     name: "Business",
     price: { monthly: "$299", yearly: "$2,990" },
     frequency: { monthly: "month", yearly: "year" },
-    description: "Enterprise scale. Advanced security, unlimited builds, dedicated support team.",
+    description:
+      "Enterprise scale. Advanced security, unlimited builds, dedicated support team.",
     features: [
       { text: "50 user accounts", icon: "users" },
       { text: "30 applications (50 pages each)", icon: "applications" },
@@ -104,7 +109,7 @@ const pricingData = [
       { text: "50GB storage", icon: "storage" },
       { text: "Full API integration", icon: "api" },
       { text: "Priority support with SLA", icon: "support" },
-      { text: "Advanced security features", icon: "security" }
+      { text: "Advanced security features", icon: "security" },
     ],
     cta: "Get Business",
   },
@@ -158,12 +163,14 @@ const TabsTrigger = ({
   return (
     <button
       onClick={onClick}
-      className={cn("relative z-[1] px-4 py-2 cursor-pointer", { "z-0": isActive })}
+      className={cn("relative z-[1] px-4 py-2 cursor-pointer", {
+        "z-0": isActive,
+      })}
     >
       {isActive && (
         <motion.div
           layoutId="active-tab"
-          className="absolute inset-0 rounded-full bg-zinc-900/50 text-zinc-500 cursor-pointer"
+          className="absolute inset-0 rounded-full bg-zinc-900 text-zinc-500 cursor-pointer"
           transition={{
             duration: 0.2,
             type: "spring",
@@ -185,11 +192,126 @@ const TabsTrigger = ({
   );
 };
 
+function PricingCarousel({
+  billingCycle,
+}: {
+  billingCycle: "monthly" | "yearly";
+}) {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [dragStart, setDragStart] = useState(0);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const nextSlide = () => {
+    setCurrentIndex((prev) => (prev + 1) % pricingData.length);
+  };
+
+  const prevSlide = () => {
+    setCurrentIndex(
+      (prev) => (prev - 1 + pricingData.length) % pricingData.length
+    );
+  };
+
+  // Touch/drag handlers
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setDragStart(e.touches[0].clientX);
+    setIsDragging(true);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (!isDragging) return;
+    const currentX = e.touches[0].clientX;
+    const diff = currentX - dragStart;
+    setDragOffset(diff);
+  };
+
+  const handleTouchEnd = () => {
+    if (!isDragging) return;
+
+    if (Math.abs(dragOffset) > 50) {
+      if (dragOffset > 0) {
+        prevSlide(); // Swiped right, go to previous
+      } else {
+        nextSlide(); // Swiped left, go to next
+      }
+    }
+
+    setDragOffset(0);
+    setIsDragging(false);
+  };
+
+  const goToSlide = (index: number) => {
+    setCurrentIndex(index);
+  };
+
+  return (
+    <div className="relative w-full max-w-full">
+      {/* Navigation Dots and Arrows - Same line */}
+      <div className="flex justify-center items-center space-x-4 mb-6">
+        <button
+          onClick={prevSlide}
+          className="w-8 h-8 rounded-full bg-background/80 flex items-center justify-center text-foreground hover:bg-background transition-colors"
+        >
+          ‹
+        </button>
+
+        <div className="flex space-x-2">
+          {pricingData.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => goToSlide(index)}
+              className={cn(
+                "w-2 h-2 rounded-full transition-colors duration-200",
+                currentIndex === index ? "bg-blue-600" : "bg-gray-400"
+              )}
+            />
+          ))}
+        </div>
+
+        <button
+          onClick={nextSlide}
+          className="w-8 h-8 rounded-full bg-background/80 flex items-center justify-center text-foreground hover:bg-background transition-colors"
+        >
+          ›
+        </button>
+      </div>
+
+      {/* Carousel Container - Constrained width */}
+      <div className="w-full overflow-hidden border">
+        <div
+          className={`flex ${
+            isDragging ? "" : "transition-transform duration-500 ease-in-out"
+          }`}
+          style={{
+            transform: `translateX(calc(-${currentIndex * 80}% + ${
+              isDragging ? dragOffset : 0
+            }px))`,
+          }}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+        >
+          {pricingData.map((tier, index) => (
+            <div key={index} className="w-[80%] flex-shrink-0 border-r">
+              <PricingTier tier={tier} billingCycle={billingCycle} />
+            </div>
+          ))}
+
+          {/* Duplicate first card for seamless loop preview */}
+          <div className="w-[80%] flex-shrink-0 border-r-0">
+            <PricingTier tier={pricingData[0]} billingCycle={billingCycle} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function PricingTier({
   tier,
   billingCycle,
 }: {
-  tier: typeof pricingData[0];
+  tier: (typeof pricingData)[0];
   billingCycle: "monthly" | "yearly";
 }) {
   return (
@@ -269,7 +391,9 @@ function PricingTier({
               : "bg-muted text-foreground hover:bg-zinc-800/80"
           )}
           onClick={() => {
-            window.location.replace(`https://studio.servly.app/billing?selected-plan=${tier.name.toLocaleLowerCase()}`)
+            window.location.replace(
+              `https://studio.servly.app/billing?selected-plan=${tier.name.toLocaleLowerCase()}`
+            );
           }}
         >
           {tier.cta}
@@ -281,7 +405,7 @@ function PricingTier({
 
 export function Pricing() {
   const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">(
-    "yearly"
+    "monthly"
   );
 
   const handleTabChange = (tab: "yearly" | "monthly") => {
@@ -290,7 +414,7 @@ export function Pricing() {
 
   return (
     <Section id="pricing" title="Pricing">
-      <div className="border border-b-0 grid grid-rows-1">
+      <div className="border border-b-0 grid grid-rows-1 lg:pb-0 pb-2">
         <div className="grid grid-rows-1 gap-y-10 p-10">
           <div className="text-center">
             <h2 className="text-3xl md:text-5xl font-bold tracking-tighter text-balance">
@@ -298,7 +422,9 @@ export function Pricing() {
             </h2>
 
             <p className="mt-6 text-md text-balance text-muted-foreground">
-              Choose an affordable plan thats packed with the best features for rapid development, complex workflows, and production-grade infrastructure.
+              Choose an affordable plan thats packed with the best features for
+              rapid development, complex workflows, and production-grade
+              infrastructure.
             </p>
           </div>
           <Tabs
@@ -328,10 +454,16 @@ export function Pricing() {
           </Tabs>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-4">
+        {/* Desktop Grid */}
+        <div className="hidden lg:grid grid-cols-4">
           {pricingData.map((tier, index) => (
             <PricingTier key={index} tier={tier} billingCycle={billingCycle} />
           ))}
+        </div>
+
+        {/* Mobile/Tablet Carousel */}
+        <div className="lg:hidden w-full px-4 lg:px-0 pb-2 lg:pb-0 overflow-hidden">
+          <PricingCarousel billingCycle={billingCycle} />
         </div>
       </div>
     </Section>

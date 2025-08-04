@@ -3,6 +3,7 @@
 import { Section } from "@/components/section";
 import OrbitingCircles from "@/components/ui/orbiting-circles";
 import { cubicBezier, motion } from "framer-motion";
+import { useState } from "react";
 import {
   ActivityIcon,
   ZapIcon,
@@ -106,7 +107,7 @@ export function Card1() {
   };
 
   return (
-    <div className="p-0 h-full overflow-hidden border-b lg:border-b-0 lg:border-r">
+    <div className="p-0 pb-2 h-full overflow-hidden border-b lg:border-b-0 lg:border-r">
       <motion.div
         variants={containerVariants}
         initial="initial"
@@ -170,7 +171,8 @@ export function Card1() {
             Design Living Interfaces
           </h2>
           <p className="text-sm text-muted-foreground">
-            Build dashboards that update instantly, chats that flow naturally, and experiences that feel alive with websockets.
+            Build dashboards that update instantly, chats that flow naturally,
+            and experiences that feel alive with websockets.
           </p>
         </div>
       </motion.div>
@@ -295,7 +297,8 @@ const Card2 = () => {
             Orchestrate Complex Logic
           </h2>
           <p className="text-sm text-muted-foreground">
-            Wire internal workflows to external APIs with branching logic that handles edge cases your competitors can&apos;t.
+            Wire internal workflows to external APIs with branching logic that
+            handles edge cases your competitors can&apos;t.
           </p>
         </div>
       </motion.div>
@@ -305,11 +308,11 @@ const Card2 = () => {
 
 const Card3 = () => {
   return (
-    <div className="p-0 min-h-[500px] lg:min-h-fit overflow-hidden border-b lg:border-b-0 -z-0">
+    <div className="p-0 min-h-[500px] lg:min-h-fit overflow-hidden border-b lg:border-b-0">
       <div className="relative flex flex-col gap-y-5 items-center justify-between h-full w-full">
-        <div className="border-b items-center justify-center overflow-hidden rounded-t-xl h-4/5 w-full flex">
-          <div className="relative flex items-center justify-center h-full w-full">
-            <div className="absolute top-0 right-0 bottom-0 left-0 bg-[radial-gradient(circle,hsl(var(--accent)/0.3)_0%,transparent_100%)]"></div>
+        <div className="border-b items-center justify-center overflow-visible rounded-t-xl h-4/5 w-full flex">
+          <div className="relative flex items-center justify-center h-full w-full min-h-[300px]">
+            <div className="absolute inset-0 bg-[radial-gradient(circle,hsl(var(--accent)/0.3)_0%,transparent_100%)]"></div>
             <OrbitingCircles duration={15} delay={0} radius={40} reverse>
               <div className="h-8 w-8 rounded-full bg-blue-500 flex items-center justify-center">
                 <ServerIcon className="h-5 w-5 text-white" />
@@ -342,7 +345,8 @@ const Card3 = () => {
             Shape Production Data
           </h2>
           <p className="text-sm text-muted-foreground">
-            Model your data architecture locally, test safely in sandboxes, then deploy to production with confidence.
+            Model your data architecture locally, test safely in sandboxes, then
+            deploy to production with confidence.
           </p>
         </div>
       </div>
@@ -350,13 +354,133 @@ const Card3 = () => {
   );
 };
 
+function UseCasesCarousel() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [dragStart, setDragStart] = useState(0);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const cards = [
+    <Card1 key="card1" />,
+    <Card2 key="card2" />,
+    <Card3 key="card3" />,
+  ];
+
+  const nextSlide = () => {
+    setCurrentIndex((prev) => (prev + 1) % cards.length);
+  };
+
+  const prevSlide = () => {
+    setCurrentIndex((prev) => (prev - 1 + cards.length) % cards.length);
+  };
+
+  const goToSlide = (index: number) => {
+    setCurrentIndex(index);
+  };
+
+  // Touch/drag handlers
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setDragStart(e.touches[0].clientX);
+    setIsDragging(true);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (!isDragging) return;
+    const currentX = e.touches[0].clientX;
+    const diff = currentX - dragStart;
+    setDragOffset(diff);
+  };
+
+  const handleTouchEnd = () => {
+    if (!isDragging) return;
+
+    if (Math.abs(dragOffset) > 50) {
+      if (dragOffset > 0) {
+        prevSlide(); // Swiped right, go to previous
+      } else {
+        nextSlide(); // Swiped left, go to next
+      }
+    }
+
+    setDragOffset(0);
+    setIsDragging(false);
+  };
+
+  return (
+    <div className="relative w-full">
+      {/* Navigation Dots and Arrows - Same line */}
+      <div className="flex justify-center items-center space-x-4 mb-6">
+        <button
+          onClick={prevSlide}
+          className="w-8 h-8 rounded-full bg-background/80 flex items-center justify-center text-foreground hover:bg-background transition-colors"
+        >
+          ‹
+        </button>
+
+        <div className="flex space-x-2">
+          {cards.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => goToSlide(index)}
+              className={`w-2 h-2 rounded-full transition-colors duration-200 ${
+                currentIndex === index ? "bg-blue-600" : "bg-gray-400"
+              }`}
+            />
+          ))}
+        </div>
+
+        <button
+          onClick={nextSlide}
+          className="w-8 h-8 rounded-full bg-background/80 flex items-center justify-center text-foreground hover:bg-background transition-colors"
+        >
+          ›
+        </button>
+      </div>
+
+      {/* Carousel Container */}
+      <div className="w-full overflow-hidden border border-b-0 min-h-[500px]">
+        <div
+          className={`flex ${
+            isDragging ? "" : "transition-transform duration-500 ease-in-out"
+          }`}
+          style={{
+            transform: `translateX(calc(-${currentIndex * 80}% + ${
+              isDragging ? dragOffset : 0
+            }px))`,
+          }}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+        >
+          {cards.map((card, index) => (
+            <div key={index} className="w-[80%] flex-shrink-0 border-r">
+              {card}
+            </div>
+          ))}
+
+          {/* Duplicate first card for seamless loop preview */}
+          <div className="w-[80%] flex-shrink-0 border-r-0">
+            <Card1 />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function UseCases() {
   return (
     <Section id="use-cases" title="Use Cases">
-      <div className="grid lg:grid-cols-3 h-full border border-b-0">
+      {/* Desktop Grid */}
+      <div className="hidden lg:grid lg:grid-cols-3 h-full border border-b-0">
         <Card1 />
         <Card2 />
         <Card3 />
+      </div>
+
+      {/* Mobile/Tablet Carousel */}
+      <div className="lg:hidden w-full px-4 lg:px-0 pb-4 lg:pb-0 overflow-hidden">
+        <UseCasesCarousel />
       </div>
     </Section>
   );

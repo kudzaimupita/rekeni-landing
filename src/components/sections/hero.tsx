@@ -12,7 +12,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { GiMineExplosion } from "react-icons/gi";
 import { TbCubePlus } from "react-icons/tb";
 import { RxArrowRight } from "react-icons/rx";
-import IntroucingServly from '@/assets/img/introducing.png';
+import IntroucingServly from "@/assets/img/introducing.png";
 import { BorderBeam } from "../magic-ui/border-beam";
 
 const ease = [0.16, 1, 0.3, 1];
@@ -54,7 +54,7 @@ function HeroPill() {
 
 function HeroTitles() {
   return (
-    <div className="flex w-full max-w-3xl flex-col overflow-hidden pt-4">
+    <div className="flex w-full max-w-3xl flex-col overflow-hidden sm:pt-10 pt-6">
       <motion.h1
         className="text-left text-4xl font-semibold leading-tighter text-foreground sm:text-5xl md:text-6xl tracking-tighter"
         initial={{ filter: "blur(10px)", opacity: 0, y: 50 }}
@@ -81,7 +81,7 @@ function HeroTitles() {
         </motion.span>
       </motion.h1>
       <motion.p
-        className="text-left max-w-xl sm:leading-3 leading-5 sm:text-sm sm:text-base text-muted-foreground sm:leading-normal text-balance mt-0 mb-2 sm:mt-4"
+        className="text-left max-w-xl sm:leading-3 leading-5 sm:text-base sm:text-base text-muted-foreground sm:leading-normal text-balance mt-0 mb-2 sm:mt-4"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{
@@ -98,7 +98,7 @@ function HeroTitles() {
 
 function HeroCTA() {
   return (
-    <div className="relative mt-4">
+    <div className="relative mt-8">
       <motion.div
         className="flex w-full max-w-2xl flex-col items-start justify-start space-y-4 sm:flex-row sm:space-x-4 sm:space-y-0"
         initial={{ opacity: 0, y: 20 }}
@@ -139,65 +139,107 @@ const HeroImage = () => {
       />
       <BorderBeam />
     </div>
-  )
-}
+  );
+};
 
 export function Hero() {
   const [showSpline, setShowSpline] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [isSplineReady, setIsSplineReady] = useState(false);
   const LazySpline = lazy(() => import("@splinetool/react-spline"));
   const splineRef = useRef();
   const splineOnLoad = (splineApp: any) => {
     splineRef.current = splineApp;
 
-    // Use findObjectByName to get the camera
+    // A brief delay to ensure the scene is fully ready for manipulation
     setTimeout(() => {
       try {
-        // Find camera by name - common names in Spline scenes
-        const cameraNames = ['Camera', 'Main Camera', 'Default Camera', 'Cam'];
-        let camera = null;
+        const camera =
+          splineApp.findObjectByName("Camera") ||
+          splineApp.findObjectByName("Main Camera");
 
-        for (const name of cameraNames) {
-          camera = splineApp.findObjectByName(name);
-          if (camera) {
-            console.log(`Found camera: ${name}`, camera);
-            break;
-          }
-        }
-
+        // --- Adjust Camera (for both Perspective and Orthographic) ---
         if (camera) {
-          // Now modify the camera position
-          if (camera.position) {
-            camera.position.z = 300; // Adjust this value
-            console.log('Camera position updated to:', camera.position);
+          // For Perspective cameras, moving it back makes the object smaller.
+          camera.position.z = 800; // Increased value for a more noticeable effect
+
+          // For Orthographic cameras, you adjust the 'zoom'. A smaller value zooms out.
+          if (camera.orthographic) {
+            camera.zoom = 0.5;
           }
 
-          // If the camera has scale property (for orthographic cameras)
-          if (camera.scale) {
-            camera.scale.set(0.7, 0.7, 0.7); // Zoom in
-          }
+          // Reset camera's position before we move the object
+          camera.position.x = 0;
+          camera.position.y = 120;
         } else {
-          console.log('No camera found with common names');
+          console.warn("Could not find a camera to adjust.");
         }
 
-        // Try emitting camera-related events
-        // These event names depend on how your Spline scene is set up
+        // Try different approaches to find objects
         try {
-          splineApp.emitEvent('zoom', 'Camera');
-          splineApp.emitEvent('camera-zoom', 'Camera');
-        } catch (e) {
-          console.log('Event emission failed:', e);
-        }
+          // Method 1: Try to get all objects by iterating through scene
+          if (splineApp.scene && splineApp.scene.children) {
+            console.log("Scene children:", splineApp.scene.children);
+            splineApp.scene.children.forEach((obj, index) => {
+              console.log(`Object ${index}:`, obj.name, obj.type, obj.position);
+              if (
+                obj.position &&
+                obj.type !== "PerspectiveCamera" &&
+                obj.type !== "OrthographicCamera"
+              ) {
+                obj.position.y += 120; // Higher
+                obj.position.x -= 35; // Move more to the left
+                if (obj.scale) {
+                  obj.scale.multiplyScalar(0.85); // Reduce scale by 15%
+                }
+              }
+            });
+          }
 
+          // Method 2: Try using splineApp's built-in methods
+          if (typeof splineApp.getAllObjects === "function") {
+            const allObjects = splineApp.getAllObjects();
+            console.log("All objects from getAllObjects:", allObjects);
+            allObjects.forEach((obj) => {
+              if (obj.position && !obj.name?.includes("Camera")) {
+                obj.position.y += 120; // Higher
+                obj.position.x -= 35; // Move more to the left
+                if (obj.scale) {
+                  obj.scale.multiplyScalar(0.85); // Reduce scale by 15%
+                }
+              }
+            });
+          }
+
+          // Method 3: Try accessing the root/main object directly
+          const rootObjects = ["Scene", "Root", "Group", "Main", "Object"];
+          rootObjects.forEach((name) => {
+            const obj = splineApp.findObjectByName(name);
+            if (obj && obj.position) {
+              console.log(`Found object by name ${name}:`, obj);
+              obj.position.y += 120; // Higher
+              obj.position.x -= 35; // Move more to the left
+              if (obj.scale) {
+                obj.scale.multiplyScalar(0.8); // Reduce scale by 15%
+              }
+              // console.log(
+              //   `Moved ${name} up by 130, left by 35, scaled by 0.85`
+              // );
+            }
+          });
+        } catch (debugError) {
+          console.error("Debug error:", debugError);
+        }
       } catch (error) {
-        console.error('Camera setup error:', error);
+        console.error("Error manipulating Spline scene:", error);
       }
+      setIsSplineReady(true);
     }, 500);
   };
 
   useEffect(() => {
     const checkMobile = () => {
-      setIsMobile(window.innerWidth < 1024); // Assuming 1024px is the breakpoint for lg
+      setIsMobile(window.innerWidth < 600); // Assuming 1024px is the breakpoint for lg
     };
 
     checkMobile();
@@ -218,8 +260,8 @@ export function Hero() {
   }, [isMobile]);
 
   return (
-    <Section id="hero">
-      <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-x-8 w-full p-6 lg:p-12 border-x overflow-hidden">
+    <Section id="hero" className="relative">
+      <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-x-8 w-full p-6 lg:p-12 border-x overflow-hidden min-h-[300px] sm:min-h-[350px] lg:min-h-[400px]">
         {/* Add video */}
         <div className="flex flex-col justify-start items-start lg:col-span-1">
           <HeroPill />
@@ -228,26 +270,25 @@ export function Hero() {
           <HeroCTA />
         </div>
         {!isMobile && (
-          <div className="relative lg:h-full lg:col-span-1">
-            <Suspense>
-              {showSpline && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.8, delay: 1 }}
-                >
-                  <div className="">
-                    <LazySpline
-                      scene="https://prod.spline.design/PICh5NGK55qjG8LP/scene.splinecode"
-                      className="absolute inset-0 w-full h-full origin-top-left flex items-center justify-center rounded-lg"
-                      onLoad={splineOnLoad}
-                    />
-                  </div>
-
-                </motion.div>
-              )}
-            </Suspense>
-          </div>
+          <Suspense>
+            {showSpline && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: isSplineReady ? 1 : 0 }}
+                transition={{ duration: 1.5 }}
+                className="absolute inset-0 lg:left-1/2 w-full lg:w-1/2 h-full flex items-center justify-center"
+              >
+                <LazySpline
+                  enterKeyHint="enter"
+                  scene="https://prod.spline.design/PICh5NGK55qjG8LP/scene.splinecode"
+                  className="w-full h-full"
+                  onLoad={splineOnLoad}
+                />
+                {/* Overlay to cover Spline watermark */}
+                <div className="absolute bottom-1 right-1 w-40 h-15 bg-background z-10 rounded-lg" />
+              </motion.div>
+            )}
+          </Suspense>
         )}
       </div>
     </Section>

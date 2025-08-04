@@ -12,7 +12,8 @@ export const BLUR_FADE_DELAY = 0.15;
 
 export const siteConfig = {
   name: "Servly",
-  description: "The visual, AI-powered full-stack web app builder. Design like Figma, build full-stack apps with AI or manual control—controllers, DBs, auth, and more.",
+  description:
+    "The visual, AI-powered full-stack web app builder. Design like Figma, build full-stack apps with AI or manual control—controllers, DBs, auth, and more.",
   cta: "Start Building",
   url: process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
   keywords: [
@@ -30,19 +31,20 @@ export const siteConfig = {
     "Controller builder",
     "App builder",
     "Prompt to code",
-    "Manual override"
+    "Manual override",
   ],
   links: {
-    email: "support@servly.com",
-    twitter: "https://twitter.com/servlyapp",
+    email: "support@servly.app",
+    twitter: "https://x.com/servly_app",
     discord: "https://discord.gg/servly",
-    github: "https://github.com/servly",
-    instagram: "https://instagram.com/servlyapp",
+    github: "https://github.com/servlyapp",
+    instagram: "https://instagram.com/servly_app",
+    linkedin: "https://www.linkedin.com/company/servlyapp",
   },
   hero: {
     title: "More than Vibe",
     description:
-      "Pretty interfaces are easy. We built the hard parts too. Real-time updates, business logic, data modeling... all in one platform.",
+      "Pretty interfaces are easy. Servly builds the hard parts too. Real-time updates, business logic, data modeling... all in one platform.",
     // description:"Design the vibe, deliver the experience. Full-stack apps that look gorgeous and actually work. No compromise required.",
     // description:"Vibe gets attention. Functionality keeps it. Design stunning interfaces backed by serious infrastructure—WebSockets, APIs, databases included.",
     cta: "Build the Full Stack",
@@ -93,14 +95,15 @@ export const siteConfig = {
       name: "Free",
       price: { monthly: "$0", yearly: "$0" },
       frequency: { monthly: "month", yearly: "year" },
-      description: "Try our visual builder risk-free. Build your first app with AI assistance.",
+      description:
+        "Try our visual builder risk-free. Build your first app with AI assistance.",
       features: [
         "2 user accounts",
         "1 application (10 pages)",
         "20 components",
         "1,000 monthly invocations",
         "0.5GB storage",
-        "Community support"
+        "Community support",
       ],
       cta: "Start Free",
     },
@@ -108,7 +111,8 @@ export const siteConfig = {
       name: "Basic",
       price: { monthly: "$39", yearly: "$390" },
       frequency: { monthly: "month", yearly: "year" },
-      description: "Perfect for small teams. Multiple apps, real-time features, collaboration.",
+      description:
+        "Perfect for small teams. Multiple apps, real-time features, collaboration.",
       features: [
         "5 user accounts",
         "3 applications (20 pages each)",
@@ -116,7 +120,7 @@ export const siteConfig = {
         "10,000 monthly invocations",
         "2GB storage",
         "Standard API integration",
-        "Basic task management"
+        "Basic task management",
       ],
       cta: "Get Basic",
     },
@@ -124,7 +128,8 @@ export const siteConfig = {
       name: "Professional",
       price: { monthly: "$149", yearly: "$1,490" },
       frequency: { monthly: "month", yearly: "year" },
-      description: "Scale confidently. Custom domains, advanced components, priority support.",
+      description:
+        "Scale confidently. Custom domains, advanced components, priority support.",
       features: [
         "10 user accounts",
         "6 applications (25 pages each)",
@@ -133,7 +138,7 @@ export const siteConfig = {
         "10GB storage",
         "Custom domain & white labeling",
         "Priority support",
-        "Automated backups"
+        "Automated backups",
       ],
       popular: true,
       cta: "Go Professional",
@@ -142,7 +147,8 @@ export const siteConfig = {
       name: "Business",
       price: { monthly: "$299", yearly: "$2,990" },
       frequency: { monthly: "month", yearly: "year" },
-      description: "Enterprise scale. Advanced security, unlimited builds, dedicated support team.",
+      description:
+        "Enterprise scale. Advanced security, unlimited builds, dedicated support team.",
       features: [
         "50 user accounts",
         "30 applications (50 pages each)",
@@ -151,7 +157,7 @@ export const siteConfig = {
         "50GB storage",
         "Full API integration",
         "Priority support with SLA",
-        "Advanced security features"
+        "Advanced security features",
       ],
       cta: "Get Business",
     },
@@ -160,17 +166,30 @@ export const siteConfig = {
     socialLinks: [
       {
         icon: <Icons.github className="h-5 w-5" />,
-        url: "https://github.com/servly",
+        url: "https://github.com/servlyapp",
       },
       {
         icon: <Icons.twitter className="h-5 w-5" />,
-        url: "https://twitter.com/servlyapp",
+        url: "https://x.com/servly_app",
+      },
+      {
+        icon: <Icons.instagram className="h-5 w-5" />,
+        url: "https://instagram.com/servly_app",
+      },
+      {
+        icon: <Icons.linkedin className="h-5 w-5" />,
+        url: "https://www.linkedin.com/company/servlyapp",
       },
     ],
     links: [
-      { text: "Pricing", url: "#pricing" },
-      { text: "Docs", url: "#docs" },
-      { text: "Contact", url: "#contact" },
+      // { text: "Pricing", url: "#pricing" },
+      // { text: "Docs", url: "#docs" },
+      { text: "Our Studio", url: "https://studio.servly.app" },
+      { text: "Legal", url: "https://legal.servly.app/terms" },
+      {
+        text: "Contact",
+        url: `https://mail.google.com/mail/?view=cm&fs=1&to=support@servly.app&su=Product%20Inquiry%20-%20Request%20for%20Information&body=Hi%20Servly%20Team%2C%0A%0AI%20hope%20this%20email%20finds%20you%20well.%20I%20am%20reaching%20out%20to%20inquire%20about%20your%20product%20and%20would%20appreciate%20more%20information%20regarding%3A%0A%0A-%20Features%20and%20capabilities%0A-%20Pricing%20options%0A-%20Implementation%20process%0A%0AI%20would%20be%20happy%20to%20schedule%20a%20call%20to%20discuss%20how%20your%20solution%20might%20fit%20our%20needs.%0A%0AThank%20you%20for%20your%20time%20and%20I%20look%20forward%20to%20hearing%20from%20you.%0A%0ABest%20regards`,
+      },
     ],
     bottomText: "© Servly. All rights reserved.",
     brandText: "",
@@ -181,28 +200,32 @@ export const siteConfig = {
       text: "Servly let us build a full-stack SaaS in days, not months. The Figma-like interface is a game changer!",
       name: "Alex Kim",
       company: "LaunchPad Apps",
-      image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&auto=format&fit=crop&q=60",
+      image:
+        "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&auto=format&fit=crop&q=60",
     },
     {
       id: 2,
       text: "We love the freedom to use AI or go manual. Servly is the future of app development.",
       name: "Priya Singh",
       company: "NextGen Devs",
-      image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500&auto=format&fit=crop&q=60",
+      image:
+        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500&auto=format&fit=crop&q=60",
     },
     {
       id: 3,
       text: "No more handoff headaches—designers and engineers work together in Servly.",
       name: "Jordan Lee",
       company: "CollabWorks",
-      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&auto=format&fit=crop&q=60",
+      image:
+        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&auto=format&fit=crop&q=60",
     },
     {
       id: 4,
       text: "The AI prompt-to-code is magic, but I love that I can always tweak the code myself.",
       name: "Morgan Chen",
       company: "IndieApps",
-      image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=500&auto=format&fit=crop&q=60",
+      image:
+        "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=500&auto=format&fit=crop&q=60",
     },
   ],
 };
