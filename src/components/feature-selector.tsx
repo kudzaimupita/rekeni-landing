@@ -23,6 +23,8 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
   const [dragOffset, setDragOffset] = useState(0);
   const [hasAutoAdvanced, setHasAutoAdvanced] = useState(false);
   const [showInteractiveHint, setShowInteractiveHint] = useState(false);
+  const [dragStartTime, setDragStartTime] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -47,11 +49,15 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
     }
   };
 
-  // Touch/drag handlers
+  // Touch/drag handlers with improved mobile sensitivity
   const handleTouchStart = (e: React.TouchEvent) => {
     setDragStart(e.touches[0].clientX);
+    setDragStartTime(Date.now());
     setIsDragging(true);
     setDragOffset(0);
+
+    // Prevent any conflicting interactions
+    e.stopPropagation();
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
@@ -61,18 +67,40 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
     const diff = currentX - dragStart;
     setDragOffset(diff);
 
-    // Prevent page scroll during horizontal drag
-    if (Math.abs(diff) > 10) {
+    // Prevent page scroll during horizontal drag with better detection
+    if (Math.abs(diff) > 5) {
       e.preventDefault();
+      e.stopPropagation();
+    }
+
+    // Add visual feedback during drag
+    if (Math.abs(diff) > 10 && containerRef.current) {
+      containerRef.current.style.filter = `brightness(${
+        1 + Math.abs(diff) * 0.001
+      })`;
     }
   };
 
   const handleTouchEnd = () => {
     if (!isDragging) return;
 
-    const threshold = 50; // Minimum drag distance to change feature
+    const dragDuration = Date.now() - dragStartTime;
+    const velocity = Math.abs(dragOffset) / dragDuration; // pixels per ms
 
-    if (Math.abs(dragOffset) > threshold) {
+    // Dynamic threshold based on device and drag characteristics
+    const baseThreshold = isMobile ? 25 : 40; // Lower threshold for mobile
+    const velocityThreshold = 0.3; // Fast swipe threshold
+
+    // Consider it a valid swipe if:
+    // 1. Distance exceeds threshold, OR
+    // 2. Velocity is high (quick swipe), OR
+    // 3. Distance > 15px and duration < 200ms (quick short swipe)
+    const isValidSwipe =
+      Math.abs(dragOffset) > baseThreshold ||
+      velocity > velocityThreshold ||
+      (Math.abs(dragOffset) > 15 && dragDuration < 200);
+
+    if (isValidSwipe) {
       if (dragOffset > 0 && selectedIndex > 0) {
         // Dragged right, go to previous feature
         setSelectedIndex(selectedIndex - 1);
@@ -84,11 +112,18 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
 
     setIsDragging(false);
     setDragOffset(0);
+    setDragStartTime(0);
+
+    // Reset visual feedback
+    if (containerRef.current) {
+      containerRef.current.style.filter = "";
+    }
   };
 
-  // Mouse drag handlers for desktop
+  // Mouse drag handlers for desktop (simplified, less sensitive)
   const handleMouseDown = (e: React.MouseEvent) => {
     setDragStart(e.clientX);
+    setDragStartTime(Date.now());
     setIsDragging(true);
     setDragOffset(0);
   };
@@ -104,9 +139,18 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
   const handleMouseUp = () => {
     if (!isDragging) return;
 
-    const threshold = 50;
+    const dragDuration = Date.now() - dragStartTime;
+    const velocity = Math.abs(dragOffset) / dragDuration;
 
-    if (Math.abs(dragOffset) > threshold) {
+    // Desktop requires more deliberate action
+    const threshold = 60;
+    const velocityThreshold = 0.4;
+
+    const isValidSwipe =
+      Math.abs(dragOffset) > threshold ||
+      (velocity > velocityThreshold && Math.abs(dragOffset) > 30);
+
+    if (isValidSwipe) {
       if (dragOffset > 0 && selectedIndex > 0) {
         setSelectedIndex(selectedIndex - 1);
       } else if (dragOffset < 0 && selectedIndex < features.length - 1) {
@@ -116,6 +160,12 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
 
     setIsDragging(false);
     setDragOffset(0);
+    setDragStartTime(0);
+
+    // Reset visual feedback
+    if (containerRef.current) {
+      containerRef.current.style.filter = "";
+    }
   };
 
   const handleButtonClick = (index: number) => {
@@ -127,6 +177,17 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
     }
   };
 
+  // Mobile detection
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
   // Auto-center when selectedIndex changes
   useEffect(() => {
     centerSelectedButton(selectedIndex);
@@ -136,10 +197,18 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
   useEffect(() => {
     const handleGlobalMouseUp = () => {
       if (isDragging) {
-        // Apply the same logic as handleMouseUp
-        const threshold = 50;
+        // Apply the same improved logic as handleMouseUp
+        const dragDuration = Date.now() - dragStartTime;
+        const velocity = Math.abs(dragOffset) / dragDuration;
 
-        if (Math.abs(dragOffset) > threshold) {
+        const threshold = 60;
+        const velocityThreshold = 0.4;
+
+        const isValidSwipe =
+          Math.abs(dragOffset) > threshold ||
+          (velocity > velocityThreshold && Math.abs(dragOffset) > 30);
+
+        if (isValidSwipe) {
           if (dragOffset > 0 && selectedIndex > 0) {
             setSelectedIndex(selectedIndex - 1);
           } else if (dragOffset < 0 && selectedIndex < features.length - 1) {
@@ -149,6 +218,12 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
 
         setIsDragging(false);
         setDragOffset(0);
+        setDragStartTime(0);
+
+        // Reset visual feedback
+        if (containerRef.current) {
+          containerRef.current.style.filter = "";
+        }
       }
     };
 
@@ -168,7 +243,14 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
       document.removeEventListener("mouseup", handleGlobalMouseUp);
       document.removeEventListener("mousemove", handleGlobalMouseMove);
     };
-  }, [isDragging, dragStart, dragOffset, selectedIndex, features.length]);
+  }, [
+    isDragging,
+    dragStart,
+    dragOffset,
+    dragStartTime,
+    selectedIndex,
+    features.length,
+  ]);
 
   // Auto-advance and interactive hint on scroll
   useEffect(() => {
@@ -243,6 +325,19 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
             👈 👉 Swipe to explore features
           </div>
         )}
+
+        {/* Drag Progress Indicator for Mobile */}
+        {isDragging && isMobile && Math.abs(dragOffset) > 10 && (
+          <div className="absolute -top-6 left-1/2 transform -translate-x-1/2 z-10 md:hidden">
+            <div
+              className={`w-2 h-2 rounded-full transition-all duration-100 ${
+                Math.abs(dragOffset) > 25
+                  ? "bg-green-500 scale-150"
+                  : "bg-yellow-500 scale-125"
+              }`}
+            />
+          </div>
+        )}
         <div
           ref={containerRef}
           className={`flex md:flex-col feature-btn-container overflow-x-auto p-4 pb-2 scroll-smooth ${
@@ -251,7 +346,7 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
             showInteractiveHint
               ? "ring-2 ring-slate-400/30 ring-offset-2 ring-offset-background"
               : ""
-          }`}
+          } ${isMobile ? "touch-pan-x" : ""}`}
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
@@ -261,28 +356,45 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
           onMouseLeave={handleMouseUp}
           style={{
             transform: isDragging
-              ? `translateX(${dragOffset * 0.1}px)`
+              ? `translateX(${dragOffset * (isMobile ? 0.2 : 0.1)}px)`
               : "none",
-            transition: isDragging ? "none" : "transform 0.2s ease",
+            transition: isDragging
+              ? "none"
+              : "transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+            WebkitOverflowScrolling: "touch",
+            touchAction: isMobile ? "pan-x" : "auto",
           }}
         >
-          {features.map((option, index) => (
-            <button
-              key={option.id}
-              ref={(el) => {
-                buttonRefs.current[index] = el;
-              }}
-              onClick={() => handleButtonClick(index)}
-              className={`flex-shrink-0 w-64 md:w-full text-left p-4 mb-2 mr-2 last:mr-0 md:mr-0 rounded border border-border transition-colors ${
-                selectedIndex === index ? "bg-accent/70" : "hover:bg-muted/50"
-              }`}
-            >
-              <h3 className="font-medium tracking-tight">{option.title}</h3>
-              <p className="text-xs text-muted-foreground">
-                {option.description}
-              </p>
-            </button>
-          ))}
+          {features.map((option, index) => {
+            // Calculate if this button would be next/previous during drag
+            const isNextTarget =
+              isDragging && dragOffset < -15 && index === selectedIndex + 1;
+            const isPrevTarget =
+              isDragging && dragOffset > 15 && index === selectedIndex - 1;
+            const isCurrentlySelected = selectedIndex === index;
+
+            return (
+              <button
+                key={option.id}
+                ref={(el) => {
+                  buttonRefs.current[index] = el;
+                }}
+                onClick={() => handleButtonClick(index)}
+                className={`flex-shrink-0 w-64 md:w-full text-left p-4 mb-2 mr-2 last:mr-0 md:mr-0 rounded border border-border transition-all duration-200 ${
+                  isCurrentlySelected
+                    ? "bg-accent/70 border-accent/50"
+                    : isNextTarget || isPrevTarget
+                    ? "bg-accent/30 border-accent/30 scale-[0.98]"
+                    : "hover:bg-muted/50"
+                } ${isDragging ? "pointer-events-none" : ""}`}
+              >
+                <h3 className="font-medium tracking-tight">{option.title}</h3>
+                <p className="text-xs text-muted-foreground">
+                  {option.description}
+                </p>
+              </button>
+            );
+          })}
         </div>
       </div>
 

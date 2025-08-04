@@ -1,5 +1,6 @@
 import { Icons } from "@/components/icons";
 import { BorderText } from "@/components/ui/border-number";
+import { ContactButton } from "@/components/contact-button";
 import { siteConfig } from "@/lib/config";
 
 export function Footer() {
@@ -9,7 +10,11 @@ export function Footer() {
         {/* xxx */}
         <div className="flex items-center gap-x-2">
           {/* <Icons.logo className="h-5 w-5" /> */}
-          <img src="https://studio.servly.app/servly-logo-blue.svg" alt="servly logo" className="h-5 w-auto" />
+          <img
+            src="https://studio.servly.app/servly-logo-blue.svg"
+            alt="servly logo"
+            className="h-5 w-auto"
+          />
 
           {/* <h2 className="text-lg font-bold text-foreground">
             {siteConfig.name}
@@ -35,7 +40,13 @@ export function Footer() {
               key={index}
               className="text-[15px]/normal font-medium text-muted-foreground transition-all duration-100 ease-linear hover:text-foreground hover:underline hover:underline-offset-4"
             >
-              <a href={link.url}>{link.text}</a>
+              {link.text === "Contact" ? (
+                <ContactButton className="text-[15px]/normal font-medium text-muted-foreground transition-all duration-100 ease-linear hover:text-foreground hover:underline hover:underline-offset-4">
+                  {link.text}
+                </ContactButton>
+              ) : (
+                <a href={link.url}>{link.text}</a>
+              )}
             </li>
           ))}
         </ul>

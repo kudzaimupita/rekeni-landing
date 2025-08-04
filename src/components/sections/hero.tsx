@@ -20,23 +20,24 @@ const ease = [0.16, 1, 0.3, 1];
 
 function HeroPill() {
   return (
-    <motion.a
-      href="/blog/introducing-servly"
-      className="flex w-auto items-center space-x-2 rounded-full bg-zinc-800/10 px-1 py-1 ring-1 ring-zinc-900 whitespace-pre"
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, ease }}
-    >
-      <div className="w-fit flex items-center gap-1 rounded-full bg-zinc-900 px-1.5 py-0.5 text-left text-[0.7rem] font-medium text-zinc-300 ">
-        {/* 🛠️  */}
-        <Zap size={12} />
-        BETA
-      </div>
-      <p className="text-xs font-normal text-zinc-300 sm:text-sm">
-        Introducing Servly
-      </p>
-      <RxArrowRight className="w-4 h-4 mr-2" size={12} />
-      {/* <svg
+    <div className="w-full flex justify-center lg:justify-start mb-4">
+      <motion.a
+        href="/blog/introducing-servly"
+        className="flex w-auto items-center space-x-2 rounded-full bg-zinc-800/10 px-1 py-1 ring-1 ring-zinc-900 whitespace-pre"
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease }}
+      >
+        <div className="w-fit flex items-center gap-1 rounded-full bg-zinc-900 px-1.5 py-0.5 text-left text-xs sm:text-sm md:text-sm lg:text-[0.7rem] font-medium text-zinc-300 ">
+          {/* 🛠️  */}
+          <Zap size={12} />
+          BETA
+        </div>
+        <p className="text-sm font-normal text-zinc-300 sm:text-base md:text-base lg:text-sm">
+          Introducing Servly
+        </p>
+        <RxArrowRight className="w-4 h-4 mr-2" size={12} />
+        {/* <svg
         width="12"
         height="12"
         className="ml-1"
@@ -49,15 +50,16 @@ function HeroPill() {
           fill="hsl(var(--primary))"
         />
       </svg> */}
-    </motion.a>
+      </motion.a>
+    </div>
   );
 }
 
 function HeroTitles() {
   return (
-    <div className="flex w-full max-w-3xl flex-col overflow-hidden sm:pt-10 pt-6">
+    <div className="flex w-full max-w-3xl flex-col overflow-hidden sm:pt-10 pt-6 items-center lg:items-start">
       <motion.h1
-        className="text-left text-4xl font-semibold leading-tighter text-foreground sm:text-5xl md:text-6xl tracking-tighter"
+        className="text-center lg:text-left text-5xl font-semibold leading-tighter text-foreground sm:text-6xl md:text-7xl lg:text-6xl tracking-tighter w-full"
         initial={{ filter: "blur(10px)", opacity: 0, y: 50 }}
         animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
         transition={{
@@ -82,7 +84,7 @@ function HeroTitles() {
         </motion.span>
       </motion.h1>
       <motion.p
-        className="text-left max-w-xl sm:leading-3 leading-5 sm:text-base sm:text-base text-muted-foreground sm:leading-normal text-balance mt-0 mb-2 sm:mt-4"
+        className="text-center lg:text-left max-w-xl leading-6 text-lg sm:text-xl md:text-xl lg:text-base text-muted-foreground text-balance mt-0 mb-2 sm:mt-4 w-full"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{
@@ -99,9 +101,9 @@ function HeroTitles() {
 
 function HeroCTA() {
   return (
-    <div className="relative mt-8">
+    <div className="relative mt-8 w-full flex flex-col items-center lg:items-start">
       <motion.div
-        className="flex w-full max-w-2xl flex-col items-start justify-start space-y-4 sm:flex-row sm:space-x-4 sm:space-y-0"
+        className="flex w-full max-w-2xl flex-col items-center lg:items-start justify-center lg:justify-start space-y-4"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.8, duration: 0.8, ease }}
@@ -110,7 +112,7 @@ function HeroCTA() {
           href="https://studio.servly.app//sign-up"
           className={cn(
             buttonVariants({ variant: "default" }),
-            "w-full sm:w-auto text-background flex gap-2 rounded-xl bg-white"
+            "w-full lg:w-auto text-background flex gap-2 rounded-xl bg-white justify-center px-8 py-3"
           )}
         >
           {/* <Icons.logo className="h-6 w-6" /> */}
@@ -119,7 +121,7 @@ function HeroCTA() {
         </Link>
       </motion.div>
       <motion.p
-        className="mt-4 text-xs text-zinc-600 text-left"
+        className="mt-4 text-sm sm:text-base md:text-base lg:text-xs text-zinc-600 text-center lg:text-left w-full"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.0, duration: 0.8 }}
@@ -132,13 +134,22 @@ function HeroCTA() {
 
 const HeroImage = () => {
   return (
-    <div className="">
-      <img
-        src={IntroucingServly.src}
-        className="mt-8 rounded-xl sm:hidden md:hidden lg:hidden xl:hidden border border-zinc-800"
-        alt="Intro Image"
-      />
-      <BorderBeam />
+    <div className="w-full flex justify-center lg:justify-start mb-6">
+      <div className="relative mt-8 lg:hidden rounded-xl">
+        <img
+          src={IntroucingServly.src}
+          className="rounded-xl border border-zinc-800 block"
+          alt="Intro Image"
+        />
+        {/* BorderBeam for image only on mobile/tablet - matches image exactly */}
+        <BorderBeam
+          size={60}
+          duration={8}
+          colorFrom="#ffaa40"
+          colorTo="#9c40ff"
+          borderWidth={2}
+        />
+      </div>
     </div>
   );
 };
@@ -171,7 +182,7 @@ export function Hero() {
 
           // Reset camera's position before we move the object
           camera.position.x = 0;
-          camera.position.y = 120;
+          camera.position.y = 80;
         } else {
           console.warn("Could not find a camera to adjust.");
         }
@@ -188,8 +199,8 @@ export function Hero() {
                 obj.type !== "PerspectiveCamera" &&
                 obj.type !== "OrthographicCamera"
               ) {
-                obj.position.y += 120; // Higher
-                obj.position.x -= 35; // Move more to the left
+                obj.position.y += 80; // Higher
+                obj.position.x -= 45; // Move more to the left
                 if (obj.scale) {
                   obj.scale.multiplyScalar(0.85); // Reduce scale by 15%
                 }
@@ -203,8 +214,8 @@ export function Hero() {
             console.log("All objects from getAllObjects:", allObjects);
             allObjects.forEach((obj: any) => {
               if (obj.position && !obj.name?.includes("Camera")) {
-                obj.position.y += 120; // Higher
-                obj.position.x -= 35; // Move more to the left
+                obj.position.y += 100; // Higher
+                obj.position.x -= 45; // Move more to the left
                 if (obj.scale) {
                   obj.scale.multiplyScalar(0.85); // Reduce scale by 15%
                 }
@@ -218,8 +229,8 @@ export function Hero() {
             const obj = splineApp.findObjectByName(name);
             if (obj && obj.position) {
               console.log(`Found object by name ${name}:`, obj);
-              obj.position.y += 120; // Higher
-              obj.position.x -= 35; // Move more to the left
+              obj.position.y += 100; // Higher
+              obj.position.x -= 45; // Move more to the left
               if (obj.scale) {
                 obj.scale.multiplyScalar(0.8); // Reduce scale by 15%
               }
@@ -240,7 +251,7 @@ export function Hero() {
 
   useEffect(() => {
     const checkMobile = () => {
-      setIsMobile(window.innerWidth < 600); // Assuming 1024px is the breakpoint for lg
+      setIsMobile(window.innerWidth < 1024); // Hide Spline on tablet and below (below lg breakpoint)
     };
 
     checkMobile();
@@ -250,7 +261,7 @@ export function Hero() {
   }, []);
 
   useEffect(() => {
-    // Don't show on mobile
+    // Don't show on tablet and below
     if (!isMobile) {
       const timer = setTimeout(() => {
         setShowSpline(true);
@@ -271,57 +282,65 @@ export function Hero() {
           WebkitTouchCallout: "none",
         }}
       >
-        {/* Add video */}
-        <div className="flex flex-col justify-start items-start lg:col-span-1">
+        {/* Content section */}
+        <div className="flex flex-col justify-start items-center lg:items-start lg:col-span-1 w-full">
           <HeroPill />
           <HeroImage />
           <HeroTitles />
           <HeroCTA />
         </div>
-        {!isMobile && (
-          <Suspense>
-            {showSpline && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: isSplineReady ? 1 : 0 }}
-                transition={{ duration: 1.5 }}
-                className="absolute inset-0 lg:left-1/2 w-full lg:w-1/2 h-full flex items-center justify-center"
-                onContextMenu={(e) => e.preventDefault()}
-                onWheel={(e) => e.preventDefault()}
-                onTouchStart={(e) => {
-                  if (e.touches.length > 1) e.preventDefault();
-                }}
-                onTouchMove={(e) => {
-                  if (e.touches.length > 1) e.preventDefault();
-                }}
-                style={{
-                  touchAction: "pan-x pan-y",
-                  userSelect: "none",
-                  WebkitUserSelect: "none",
-                  WebkitTouchCallout: "none",
-                  WebkitTapHighlightColor: "transparent",
-                }}
-              >
-                <LazySpline
-                  enterKeyHint="enter"
-                  scene="https://prod.spline.design/PICh5NGK55qjG8LP/scene.splinecode"
-                  className="w-full h-full pointer-events-auto select-none"
-                  onLoad={splineOnLoad}
+        {/* Spline and overlay - only show on desktop (lg+) */}
+        <div className="hidden lg:block">
+          {!isMobile && (
+            <Suspense>
+              {showSpline && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: isSplineReady ? 1 : 0 }}
+                  transition={{ duration: 1.5 }}
+                  className="absolute inset-0 lg:left-1/2 w-full lg:w-1/2 h-full flex items-center justify-center"
+                  onContextMenu={(e) => e.preventDefault()}
+                  onWheel={(e) => e.preventDefault()}
+                  onTouchStart={(e) => {
+                    if (e.touches.length > 1) e.preventDefault();
+                  }}
+                  onTouchMove={(e) => {
+                    if (e.touches.length > 1) e.preventDefault();
+                  }}
                   style={{
-                    touchAction: "none",
+                    touchAction: "pan-x pan-y",
                     userSelect: "none",
                     WebkitUserSelect: "none",
                     WebkitTouchCallout: "none",
+                    WebkitTapHighlightColor: "transparent",
                   }}
-                  onContextMenu={(e: any) => e.preventDefault()}
-                  onWheel={(e: any) => e.preventDefault()}
-                />
-                {/* Overlay to cover Spline watermark */}
-                <div className="absolute bottom-1 right-1 w-40 h-15 bg-background z-10 rounded-lg pointer-events-none select-none" />
-              </motion.div>
-            )}
-          </Suspense>
-        )}
+                >
+                  <LazySpline
+                    enterKeyHint="enter"
+                    scene="https://prod.spline.design/PICh5NGK55qjG8LP/scene.splinecode"
+                    className="w-full h-full pointer-events-auto select-none"
+                    onLoad={splineOnLoad}
+                    style={{
+                      touchAction: "none",
+                      userSelect: "none",
+                      WebkitUserSelect: "none",
+                      WebkitTouchCallout: "none",
+                    }}
+                    onContextMenu={(e: any) => e.preventDefault()}
+                    onWheel={(e: any) => e.preventDefault()}
+                  />
+                  {/* Overlay to cover Spline watermark */}
+                  <div className="absolute bottom-1 right-1 w-40 h-15 bg-background z-10 rounded-lg pointer-events-none select-none" />
+                </motion.div>
+              )}
+            </Suspense>
+          )}
+        </div>
+
+        {/* BorderBeam for whole section on desktop */}
+        <div className="hidden lg:block">
+          <BorderBeam />
+        </div>
       </div>
     </Section>
   );
