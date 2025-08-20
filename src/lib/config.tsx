@@ -42,7 +42,7 @@ export const siteConfig = {
     linkedin: "https://www.linkedin.com/company/servlyapp",
   },
   hero: {
-    title: "More than Vibe",
+    title: "Just Build",
     description:
       "Pretty interfaces are easy. Servly builds the hard parts too. Real-time updates, business logic, data modeling... all in one platform.",
     // description:"Design the vibe, deliver the experience. Full-stack apps that look gorgeous and actually work. No compromise required.",
@@ -50,7 +50,7 @@ export const siteConfig = {
     cta: "Build the Full Stack",
     // cta:"Ship Something Real",
     // cta:"Get Beyond Vibe",
-    ctaDescription: "Vibe gets you started. We get you scaled.",
+    ctaDescription: "The shortest path to production.",
   },
   features: [
     {
