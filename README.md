@@ -9,7 +9,7 @@ yarn dev
 # or
 pnpm dev
 # or
-bun devvc   
+bun dev 
 ```
 
 
