@@ -42,15 +42,20 @@ export const siteConfig = {
     linkedin: "https://www.linkedin.com/company/servlyapp",
   },
   hero: {
-    title: "Just Build",
+    title: "Imagination",
+    titleExt: "without Limits.",
     description:
-      "Pretty interfaces are easy. Servly builds the hard parts too. Real-time updates, business logic, data modeling... all in one platform.",
+      "Whether prototyping with AI or building the next unicorn, Servly gives you control over the full stack. Total control over AI, visual design, backend logic, and data modeling ",
+    // description:
+    //   "Whether you're prototyping with AI or building the next unicorn, Servly is the unified environment where your entire stack comes together. Total control over AI generation, visual design, backend logic, and data modeling ",
+    // description:
+    //   "Pretty interfaces are easy. Servly builds the hard parts too. Real-time updates, business logic, data modeling... all in one platform.",
     // description:"Design the vibe, deliver the experience. Full-stack apps that look gorgeous and actually work. No compromise required.",
     // description:"Vibe gets attention. Functionality keeps it. Design stunning interfaces backed by serious infrastructure—WebSockets, APIs, databases included.",
-    cta: "Build the Full Stack",
+    cta: "Build Something Great",
     // cta:"Ship Something Real",
     // cta:"Get Beyond Vibe",
-    ctaDescription: "The shortest path to production.",
+    ctaDescription: "The unified path to production.",
   },
   features: [
     {

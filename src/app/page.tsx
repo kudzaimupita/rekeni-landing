@@ -18,7 +18,7 @@ export default function Home() {
     <main>
       <Header />
       <Hero />
-      {/* <Logos /> */}
+      <Logos />
       <Examples />
       <UseCases />
       {/* <Features /> */}

@@ -69,7 +69,7 @@ function HeroTitles() {
         }}
       >
         <motion.span
-          className="inline-block text-balance"
+          className="inline-block text-balance text-zinc-200"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{
@@ -81,10 +81,11 @@ function HeroTitles() {
           <AuroraText className="leading-16 font text-white">
             {siteConfig.hero.title}
           </AuroraText>{" "}
+          {siteConfig.hero.titleExt}
         </motion.span>
       </motion.h1>
       <motion.p
-        className="text-center lg:text-left max-w-xl leading-6 text-lg sm:text-xl md:text-xl lg:text-base text-muted-foreground text-balance mt-0 mb-2 sm:mt-4 w-full"
+        className="text-center lg:text-left max-w-xl leading-5 text-lg sm:text-lg md:text-xl lg:text-base text-zinc-500 text-sm mt-4 mb-2 sm:mt-4 w-full"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{
@@ -112,21 +113,22 @@ function HeroCTA() {
           href="https://studio.servly.app//sign-up"
           className={cn(
             buttonVariants({ variant: "default" }),
-            "w-full lg:w-auto text-background flex gap-2 rounded-xl bg-white justify-center px-8 py-3"
+            "w-full lg:w-auto text-background flex gap-2 rounded-xl bg-white justify-center px-8 py-3 font-semibold"
           )}
         >
           {/* <Icons.logo className="h-6 w-6" /> */}
-          <TbCubePlus className="h-4 w-4" />
+          {/* <TbCubePlus className="h-4 w-4" /> */}
           {siteConfig.hero.cta}
+          <RxArrowRight className="w-4 h-4 mr-2" size={12} />
         </Link>
       </motion.div>
       <motion.p
-        className="mt-4 text-sm sm:text-base md:text-base lg:text-xs text-zinc-600 text-center lg:text-left w-full"
+        className="mt-4 text-sm sm:text-base md:text-base lg:text-xs text-zinc-500 text-center lg:text-left w-full"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.0, duration: 0.8 }}
       >
-        {siteConfig.hero.ctaDescription}
+        {/* {siteConfig.hero.ctaDescription} */}
       </motion.p>
     </div>
   );
