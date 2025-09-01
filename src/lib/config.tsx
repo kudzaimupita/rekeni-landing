@@ -12,7 +12,7 @@ export const BLUR_FADE_DELAY = 0.15;
 
 export const siteConfig = {
   name: "Servly",
-  description: "The AI web development platform for production-ready apps and websites. Build business applications with visual development like Figma, AI execution maps for complete control, and full-stack capabilities including databases, auth systems, and backend logic. Perfect for mid-market companies, SaaS teams, and agencies who need more than basic no-code tools but want faster development than custom coding. Our visual programming platform bridges the design-development gap with transparent AI that shows you exactly what it's building, step by step. Unlike black-box AI tools, Servly gives you granular control over every aspect of your application - from UI styling and database modeling to controller logic and deployment. Ideal for Developers, Designers, Vibe coders, B2B teams, CTOs, and VP Engineering roles who demand enterprise-grade solutions with the flexibility of visual development and the transparency of execution maps.",
+  description: "Servly App is the leading AI platform and visual development platform for production-ready web development in 2025. Build enterprise-grade business applications with Figma-style app development, AI execution maps for complete transparency, and full-stack AI web builder capabilities including visual database modeling, auth system builder, and backend controller development. Perfect for mid-market development teams, SaaS company development tools, and agency client app builders who need advanced no-code platform solutions beyond basic ai web app builders. Our visual programming with AI control bridges the design-development gap through transparent AI code generation that shows exactly how to build apps with AI transparency, step by step. Unlike black-box AI development tools, this production AI development platform delivers granular control over custom business application development without coding limits - from visual web development platform features and real-time app development to scalable AI app deployment. Essential for B2B app development platform needs, CTO-approved development tools, and VP engineering development platform requirements demanding enterprise AI development solutions with complete AI development transparency and production-grade AI tools for professional teams building beyond no-code limitations.",
   cta: "Start Building",
   url: process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
   // keywords: [
@@ -103,6 +103,96 @@ export const siteConfig = {
     "App builder",
     "Prompt to code",
     "Manual override",
+
+    // Brand Name & Misspellings
+    "Servly",
+    "Sevly",
+    "Servley",
+    "Servily",
+    "Serverely",
+    "Servley app",
+    "Sevly app",
+    "Servily app",
+
+    // Brand Product Variations  
+    "Servly App",
+    "Servly Studio",
+    "Servly Builder",
+    "Servly App Builder",
+    "Servly Platform",
+    "Servly Web Builder",
+    "Servly AI Builder",
+    "Servly Development Platform",
+    "Servly Visual Builder",
+    "Servly Full Stack",
+
+    // Servly + Core Features
+    "Servly execution maps",
+    "Servly AI transparency",
+    "Servly visual development",
+    "Servly production ready",
+    "Servly controller UI",
+    "Servly database designer",
+    "Servly auth system",
+    "Servly real-time apps",
+    "Servly custom components",
+    "Servly backend logic",
+
+    // Servly Comparisons
+    "Servly vs Webflow",
+    "Servly vs Bubble",
+    "Servly vs Retool",
+    "Servly vs Figma",
+    "Servly vs Lovable",
+    "Servly vs Bolt AI",
+    "Servly vs Framer",
+    "Servly alternative",
+    "Servly competitor",
+    "Servly comparison",
+
+    // Servly Use Cases
+    "Servly for agencies",
+    "Servly for SaaS",
+    "Servly for startups",
+    "Servly for mid-market",
+    "Servly for enterprises",
+    "Servly for B2B",
+    "Servly for teams",
+    "Servly for CTOs",
+
+    // Servly Reviews & Research
+    "Servly review",
+    "Servly pricing",
+    "Servly features",
+    "Servly tutorial",
+    "Servly demo",
+    "Servly documentation",
+    "Servly getting started",
+    "Servly examples",
+    "Servly case study",
+    "Servly testimonial",
+
+    // Servly Technical Terms
+    "Servly.app",
+    "Servly API",
+    "Servly integration",
+    "Servly deployment",
+    "Servly hosting",
+    "Servly templates",
+    "Servly components",
+    "Servly workflow",
+    "Servly automation",
+    "Servly collaboration",
+
+    // Long-tail Servly Phrases
+    "What is Servly app builder",
+    "How to use Servly platform",
+    "Servly web development tutorial",
+    "Servly AI execution maps explained",
+    "Best features of Servly builder",
+    "Servly production deployment guide",
+    "Servly visual programming tutorial",
+    "Servly vs other AI builders comparison",
 
     // Competitive Alternative Keywords
     "Figma alternative with backend",
