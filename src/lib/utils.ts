@@ -45,7 +45,15 @@ export function constructMetadata({
       type: "website",
       locale: "en_US",
     },
-    icons: "/favicon.ico",
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "any" },
+        { url: "/favicon.png", type: "image/png", sizes: "32x32" }
+      ],
+      shortcut: "/favicon.ico",
+      apple: "/favicon.png",
+    },
+    manifest: "/site.webmanifest",
     metadataBase: new URL(siteConfig.url),
     authors: [
       {
