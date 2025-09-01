@@ -16,9 +16,11 @@ import {
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/lib/config";
 import { RxArrowRight } from "react-icons/rx";
-import { Zap, CheckCircle, Loader2 } from "lucide-react";
+import { Zap, CheckCircle, Loader2, ArrowLeft } from "lucide-react";
 import { BorderBeam } from "@/components/magic-ui/border-beam";
 import { AuroraText } from "@/components/aurora-text";
+import Link from "next/link";
+import Image from "next/image";
 
 const ease = [0.16, 1, 0.3, 1];
 
@@ -114,8 +116,29 @@ export default function EarlyAccess() {
   };
 
   return (
-    <Section className="relative min-h-screen flex items-center justify-center">
-      <div className="w-full max-w-2xl mx-auto px-6 py-24">
+    <Section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Background image */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/og.png"
+          alt="Background"
+          fill
+          className="object-cover opacity-5"
+          priority
+        />
+      </div>
+      
+      {/* Back navigation */}
+      <Link
+        href="/"
+        className="absolute top-8 left-8 z-20 flex items-center gap-2 text-zinc-400 hover:text-zinc-200 transition-colors group p-2 -ml-2 rounded-lg hover:bg-zinc-900/50"
+        style={{ pointerEvents: "auto" }}
+      >
+        <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+        <span className="text-sm">Back to Home</span>
+      </Link>
+
+      <div className="w-full max-w-2xl mx-auto px-6 py-24 relative z-10">
         <motion.div
           className="text-center mb-12"
           initial={{ opacity: 0, y: 20 }}
@@ -285,7 +308,7 @@ export default function EarlyAccess() {
               Welcome to the Waitlist!
             </h2>
             <p className="text-zinc-400 mb-6">
-              We'll be in touch soon with your early access invitation.
+              We&apos;ll be in touch soon with your early access invitation.
             </p>
             <button
               onClick={() => setIsSuccess(false)}

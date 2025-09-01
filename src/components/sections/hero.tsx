@@ -113,13 +113,14 @@ function HeroCTA() {
           href="/early-access"
           className={cn(
             buttonVariants({ variant: "default" }),
-            "w-full lg:w-auto text-background flex gap-2 rounded-xl bg-white justify-center px-8 py-3 font-semibold"
+            "w-full lg:w-auto text-background flex gap-2 rounded-xl bg-white hover:bg-zinc-100 justify-center px-8 py-3 font-semibold transition-colors relative z-10"
           )}
+          style={{ pointerEvents: "auto" }}
         >
           {/* <Icons.logo className="h-6 w-6" /> */}
           {/* <TbCubePlus className="h-4 w-4" /> */}
           {siteConfig.internalBeta.cta}
-          <RxArrowRight className="w-4 h-4 mr-2" size={12} />
+          <RxArrowRight className="w-4 h-4" />
         </Link>
       </motion.div>
       <motion.p

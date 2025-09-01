@@ -462,9 +462,7 @@ function PricingTier({
               : "bg-muted text-foreground hover:bg-zinc-800/80"
           )}
           onClick={() => {
-            window.location.replace(
-              `https://studio.servly.app/billing?selected-plan=${tier.name.toLocaleLowerCase()}`
-            );
+            window.location.href = "/early-access";
           }}
         >
           {tier.cta}

@@ -28,11 +28,12 @@ export function Header() {
         </Link>
         <div className="hidden lg:block">
           <Link
-            href="https://studio.servly.app/sign-up"
+            href="/early-access"
             className={cn(
               buttonVariants({ variant: "default" }),
-              "h-8 text-white rounded-xl group tracking-tight font-medium"
+              "h-8 text-white rounded-xl group tracking-tight font-medium hover:bg-zinc-800 transition-colors"
             )}
+            style={{ pointerEvents: "auto" }}
           >
             {siteConfig.cta}
           </Link>

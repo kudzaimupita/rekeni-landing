@@ -40,7 +40,7 @@ export function MobileDrawer() {
         </DrawerHeader>
         <DrawerFooter>
           <Link
-            href="https://studio.servly.app/sign-up"
+            href="/early-access"
             className={cn(
               buttonVariants({ variant: "default" }),
               "text-white rounded-full group"

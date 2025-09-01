@@ -25,6 +25,7 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
   const [showInteractiveHint, setShowInteractiveHint] = useState(false);
   const [dragStartTime, setDragStartTime] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
+  const [hasDraggedMinDistance, setHasDraggedMinDistance] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -55,6 +56,7 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
     setDragStartTime(Date.now());
     setIsDragging(true);
     setDragOffset(0);
+    setHasDraggedMinDistance(false);
 
     // Prevent any conflicting interactions
     e.stopPropagation();
@@ -67,8 +69,9 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
     const diff = currentX - dragStart;
     setDragOffset(diff);
 
-    // Prevent page scroll during horizontal drag with better detection
+    // Mark as actual drag if moved more than 5 pixels
     if (Math.abs(diff) > 5) {
+      setHasDraggedMinDistance(true);
       e.preventDefault();
       e.stopPropagation();
     }
@@ -100,7 +103,7 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
       velocity > velocityThreshold ||
       (Math.abs(dragOffset) > 15 && dragDuration < 200);
 
-    if (isValidSwipe) {
+    if (isValidSwipe && hasDraggedMinDistance) {
       if (dragOffset > 0 && selectedIndex > 0) {
         // Dragged right, go to previous feature
         setSelectedIndex(selectedIndex - 1);
@@ -113,6 +116,7 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
     setIsDragging(false);
     setDragOffset(0);
     setDragStartTime(0);
+    setHasDraggedMinDistance(false);
 
     // Reset visual feedback
     if (containerRef.current) {
@@ -126,6 +130,7 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
     setDragStartTime(Date.now());
     setIsDragging(true);
     setDragOffset(0);
+    setHasDraggedMinDistance(false);
   };
 
   const handleMouseMove = (e: React.MouseEvent) => {
@@ -134,6 +139,11 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
     const currentX = e.clientX;
     const diff = currentX - dragStart;
     setDragOffset(diff);
+    
+    // Mark as actual drag if moved more than 5 pixels
+    if (Math.abs(diff) > 5) {
+      setHasDraggedMinDistance(true);
+    }
   };
 
   const handleMouseUp = () => {
@@ -150,7 +160,7 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
       Math.abs(dragOffset) > threshold ||
       (velocity > velocityThreshold && Math.abs(dragOffset) > 30);
 
-    if (isValidSwipe) {
+    if (isValidSwipe && hasDraggedMinDistance) {
       if (dragOffset > 0 && selectedIndex > 0) {
         setSelectedIndex(selectedIndex - 1);
       } else if (dragOffset < 0 && selectedIndex < features.length - 1) {
@@ -161,6 +171,7 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
     setIsDragging(false);
     setDragOffset(0);
     setDragStartTime(0);
+    setHasDraggedMinDistance(false);
 
     // Reset visual feedback
     if (containerRef.current) {
@@ -169,8 +180,8 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
   };
 
   const handleButtonClick = (index: number) => {
-    if (!isDragging) {
-      // Only respond to clicks if not dragging
+    // Only respond to clicks if not actually dragging (min distance check)
+    if (!hasDraggedMinDistance) {
       setSelectedIndex(index);
       setHasAutoAdvanced(true); // Prevent auto-advance after manual click
       setShowInteractiveHint(false);
@@ -208,7 +219,7 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
           Math.abs(dragOffset) > threshold ||
           (velocity > velocityThreshold && Math.abs(dragOffset) > 30);
 
-        if (isValidSwipe) {
+        if (isValidSwipe && hasDraggedMinDistance) {
           if (dragOffset > 0 && selectedIndex > 0) {
             setSelectedIndex(selectedIndex - 1);
           } else if (dragOffset < 0 && selectedIndex < features.length - 1) {
@@ -219,6 +230,7 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
         setIsDragging(false);
         setDragOffset(0);
         setDragStartTime(0);
+        setHasDraggedMinDistance(false);
 
         // Reset visual feedback
         if (containerRef.current) {
@@ -250,6 +262,7 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
     dragStartTime,
     selectedIndex,
     features.length,
+    hasDraggedMinDistance,
   ]);
 
   // Auto-advance and interactive hint on scroll

@@ -12,11 +12,82 @@ export const BLUR_FADE_DELAY = 0.15;
 
 export const siteConfig = {
   name: "Servly",
-  description:
-    "The visual, AI-powered full-stack web app builder. Design like Figma, build full-stack apps with AI or manual control—controllers, DBs, auth, and more.",
+  description: "The AI web development platform for production-ready apps and websites. Build business applications with visual development like Figma, AI execution maps for complete control, and full-stack capabilities including databases, auth systems, and backend logic. Perfect for mid-market companies, SaaS teams, and agencies who need more than basic no-code tools but want faster development than custom coding. Our visual programming platform bridges the design-development gap with transparent AI that shows you exactly what it's building, step by step. Unlike black-box AI tools, Servly gives you granular control over every aspect of your application - from UI styling and database modeling to controller logic and deployment. Ideal for Developers, Designers, Vibe coders, B2B teams, CTOs, and VP Engineering roles who demand enterprise-grade solutions with the flexibility of visual development and the transparency of execution maps.",
   cta: "Start Building",
   url: process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
+  // keywords: [
+  //   "Servly",
+  //   "AI web app builder",
+  //   "Figma for apps",
+  //   "Visual programming",
+  //   "Full-stack automation",
+  //   "No-code",
+  //   "Low-code",
+  //   "Manual coding",
+  //   "AI code generation",
+  //   "Database designer",
+  //   "Auth system",
+  //   "Controller builder",
+  //   "App builder",
+  //   "Prompt to code",
+  //   "Manual override",
+  // ],
   keywords: [
+    // Primary AI Transparency Keywords (Unique Market Position)
+    "AI transparency platform",
+    "AI development transparency",
+    "Transparent AI web development",
+    "AI execution maps",
+    "Controllable AI development",
+    "AI with complete control",
+    "Production AI transparency",
+    "Transparent AI app builder",
+
+    // Production-Ready Differentiators (vs Competitors)
+    "Production-ready AI web builder",
+    "Production AI development platform",
+    "Enterprise AI web development",
+    "Scalable AI app development",
+    "Production-grade AI tools",
+    "Business-ready AI platform",
+    "Production web app builder",
+
+    // Visual Development Trending (220% Growth)
+    "Visual development platform",
+    "Visual AI development",
+    "Visual web development platform",
+    "Visual programming with AI",
+    "Figma-style app builder",
+    "Visual full-stack development",
+    "Design-to-code platform",
+    "Visual app development tool",
+
+    // Voice Search Optimized Phrases (50% Daily Usage)
+    "How to build apps with AI transparency",
+    "Best visual AI development platform",
+    "What is AI execution mapping",
+    "How to control AI code generation",
+    "Visual web builder with AI",
+    "AI app builder with transparency",
+
+    // Zero-Click Optimization Keywords (60% of Searches)
+    "AI web development tutorial",
+    "Visual app builder comparison 2025",
+    "Full-stack AI platform features",
+    "Enterprise AI development solution",
+    "B2B application builder with AI",
+    "AI development platform guide",
+
+    // Long-Tail High-Intent (1.76x More Clicks)
+    "Visual web development platform for mid-market companies",
+    "AI-powered full-stack builder with execution transparency",
+    "Figma-style app development with production deployment",
+    "B2B team collaboration web application builder",
+    "Enterprise-grade visual programming with AI assistance",
+    "Custom business application development without coding limits",
+    "Professional AI web development with complete control",
+
+    // Servly specific
     "Servly",
     "AI web app builder",
     "Figma for apps",
@@ -32,6 +103,61 @@ export const siteConfig = {
     "App builder",
     "Prompt to code",
     "Manual override",
+
+    // Competitive Alternative Keywords
+    "Figma alternative with backend",
+    "Webflow for complex applications",
+    "Retool alternative visual builder",
+    "Better than Bubble for production",
+    "Lovable alternative with control",
+    "Professional Framer alternative",
+    "Advanced no-code platform",
+    "Beyond Bolt AI limitations",
+
+    // Target Market Specific
+    "Mid-market development platform",
+    "SaaS company development tools",
+    "Agency client app builder",
+    "B2B app development platform",
+    "Team collaboration app builder",
+    "Enterprise app development control",
+    "CTO-approved development tools",
+    "VP engineering development platform",
+
+    // Technical Feature Keywords
+    "Full-stack AI web builder",
+    "Database designer with AI",
+    "Auth system builder",
+    "Controller builder platform",
+    "Real-time app development",
+    "Custom component AI generation",
+    "Visual data modeling",
+    "Backend logic builder",
+
+    // Problem-Solution Keywords
+    "Eliminate design-code handoffs",
+    "Design developer collaboration tool",
+    "Bridge design development gap",
+    "Visual design to working app",
+    "No-code with manual override",
+    "Low-code with full control",
+    "AI code generation with transparency",
+
+    // Search Intent Optimization
+    "AI overview optimization platform",
+    "Search everywhere development tool",
+    "AI answer engine builder",
+    "Generative AI web development",
+    "AI search visibility tool",
+    "Search intent AI builder",
+
+    // Trending 2025 Keywords
+    "AI web app builder 2025",
+    "Visual development trends 2025",
+    "Production AI tools 2025",
+    "Enterprise AI builder 2025",
+    "Full-stack AI development 2025",
+    "Web development AI transparency 2025"
   ],
   links: {
     email: "support@servly.app",
