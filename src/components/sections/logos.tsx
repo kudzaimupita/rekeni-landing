@@ -71,10 +71,10 @@ export function Logos() {
                       ease: "easeInOut",
                       delay: Math.random() * 0.5,
                     }}
-                    className="flex flex-col items-center gap-2 opacity-60 hover:opacity-100 transition-opacity duration-200 text-slate-300"
+                    className="flex flex-row items-center gap-2 opacity-60 hover:opacity-100 transition-opacity duration-200 text-slate-300"
                   >
-                    <IconComponent className="h-6 w-6" />
-                    <span className="text-xs font-medium text-center">{item.text}</span>
+                    <IconComponent className="h-5 w-5" />
+                    <span className="text-sm font-medium text-center">{item.text}</span>
                   </motion.div>
                 </AnimatePresence>
               </div>

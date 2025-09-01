@@ -233,6 +233,10 @@ export const siteConfig = {
         "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=500&auto=format&fit=crop&q=60",
     },
   ],
+  internalBeta: {
+    cta: 'Get Exclusive Access',
+    ctaDescription: 'We are Choosing Our First 100 Users.Apply Now.'
+  }
 };
 
 export type SiteConfig = typeof siteConfig;

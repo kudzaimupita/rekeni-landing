@@ -110,7 +110,7 @@ function HeroCTA() {
         transition={{ delay: 0.8, duration: 0.8, ease }}
       >
         <Link
-          href="https://studio.servly.app//sign-up"
+          href="/early-access"
           className={cn(
             buttonVariants({ variant: "default" }),
             "w-full lg:w-auto text-background flex gap-2 rounded-xl bg-white justify-center px-8 py-3 font-semibold"
@@ -118,7 +118,7 @@ function HeroCTA() {
         >
           {/* <Icons.logo className="h-6 w-6" /> */}
           {/* <TbCubePlus className="h-4 w-4" /> */}
-          {siteConfig.hero.cta}
+          {siteConfig.internalBeta.cta}
           <RxArrowRight className="w-4 h-4 mr-2" size={12} />
         </Link>
       </motion.div>
