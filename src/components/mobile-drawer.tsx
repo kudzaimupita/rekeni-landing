@@ -36,7 +36,7 @@ export function MobileDrawer() {
               onClick={() => window.location.replace("/")}
             />
           </Link>
-          <DrawerDescription>{siteConfig.description}</DrawerDescription>
+          <DrawerDescription>Build great things. Imagination without Limits.</DrawerDescription>
         </DrawerHeader>
         <DrawerFooter>
           <Link
