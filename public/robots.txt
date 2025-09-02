@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://servly.app/sitemap.xml
+
+# Favicon locations (helps search engines find them)
+# Google will automatically check /favicon.ico
+# Additional icon locations are in the HTML head

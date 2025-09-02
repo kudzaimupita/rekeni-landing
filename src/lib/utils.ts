@@ -47,11 +47,26 @@ export function constructMetadata({
     },
     icons: {
       icon: [
-        { url: "/favicon.ico?v=2", sizes: "any" },
-        { url: "/favicon.png?v=2", type: "image/png", sizes: "32x32" }
+        { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+        { url: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+        { url: "/favicon.ico", sizes: "any" }
       ],
-      shortcut: "/favicon.ico?v=2",
-      apple: "/favicon.png?v=2",
+      shortcut: "/favicon.ico",
+      apple: "/apple-touch-icon.png",
+      other: [
+        {
+          rel: "icon",
+          type: "image/png",
+          sizes: "192x192",
+          url: "/android-chrome-192x192.png",
+        },
+        {
+          rel: "icon",
+          type: "image/png",
+          sizes: "512x512",
+          url: "/android-chrome-512x512.png",
+        },
+      ],
     },
     manifest: "/site.webmanifest",
     metadataBase: new URL(siteConfig.url),
