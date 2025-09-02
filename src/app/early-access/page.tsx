@@ -127,7 +127,7 @@ export default function EarlyAccess() {
           priority
         />
       </div>
-      
+
       {/* Back navigation */}
       <Link
         href="/"
@@ -157,7 +157,7 @@ export default function EarlyAccess() {
             <AuroraText className="inline-block">Waitlist</AuroraText>
           </h1>
           <p className="text-base text-zinc-500 max-w-lg mx-auto">
-            Be among the first to experience the future of API infrastructure.
+            Be among the first to experience the future of AI Web development.
             Get early access to Servly and shape the product with us.
           </p>
         </motion.div>
