@@ -45,28 +45,12 @@ export function constructMetadata({
       type: "website",
       locale: "en_US",
     },
+    // Next.js 13+ will automatically use icon.ico, icon.png, and apple-icon.png from app directory
+    // We still specify these for backwards compatibility and explicit control
     icons: {
-      icon: [
-        { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
-        { url: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
-        { url: "/favicon.ico", sizes: "any" }
-      ],
+      icon: "/favicon.ico",
       shortcut: "/favicon.ico",
       apple: "/apple-touch-icon.png",
-      other: [
-        {
-          rel: "icon",
-          type: "image/png",
-          sizes: "192x192",
-          url: "/android-chrome-192x192.png",
-        },
-        {
-          rel: "icon",
-          type: "image/png",
-          sizes: "512x512",
-          url: "/android-chrome-512x512.png",
-        },
-      ],
     },
     manifest: "/site.webmanifest",
     metadataBase: new URL(siteConfig.url),
