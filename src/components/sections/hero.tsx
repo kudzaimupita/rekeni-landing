@@ -14,7 +14,7 @@ import { TbCubePlus } from "react-icons/tb";
 import { RxArrowRight } from "react-icons/rx";
 import IntroucingServly from "@/assets/img/introducing.png";
 import { BorderBeam } from "../magic-ui/border-beam";
-import { HandIcon, Zap } from "lucide-react";
+import { HandIcon, Zap, Play, X } from "lucide-react";
 
 const ease = [0.16, 1, 0.3, 1];
 
@@ -135,15 +135,21 @@ function HeroCTA() {
   );
 }
 
-const HeroImage = () => {
+const HeroImage = ({ onPlayClick }: { onPlayClick: () => void }) => {
   return (
     <div className="w-full flex justify-center lg:justify-start mb-6">
-      <div className="relative mt-8 lg:hidden rounded-xl">
+      <div className="relative mt-8 lg:hidden rounded-xl group cursor-pointer" onClick={onPlayClick}>
         <img
           src={IntroucingServly.src}
           className="rounded-xl border border-zinc-800 block"
           alt="Intro Image"
         />
+        {/* Play button overlay */}
+        <div className="absolute inset-0 flex items-center justify-center bg-black/30 rounded-xl transition-opacity group-hover:bg-black/40">
+          <div className="w-16 h-16 bg-white/90 rounded-full flex items-center justify-center shadow-lg transform transition-transform group-hover:scale-110">
+            <Play className="w-8 h-8 text-zinc-900 ml-1" fill="currentColor" />
+          </div>
+        </div>
         {/* BorderBeam for image only on mobile/tablet - matches image exactly */}
         <BorderBeam
           size={60}
@@ -161,8 +167,12 @@ export function Hero() {
   const [showSpline, setShowSpline] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [isSplineReady, setIsSplineReady] = useState(false);
+  const [showVideoModal, setShowVideoModal] = useState(false);
   const LazySpline = lazy(() => import("@splinetool/react-spline"));
   const splineRef = useRef();
+  
+  // Extract video ID from YouTube URL
+  const videoId = "rasCV6WnyBg";
   const splineOnLoad = (splineApp: any) => {
     splineRef.current = splineApp;
 
@@ -288,7 +298,7 @@ export function Hero() {
         {/* Content section */}
         <div className="flex flex-col justify-start items-center lg:items-start lg:col-span-1 w-full">
           <HeroPill />
-          <HeroImage />
+          <HeroImage onPlayClick={() => setShowVideoModal(true)} />
           <HeroTitles />
           <HeroCTA />
         </div>
@@ -332,6 +342,21 @@ export function Hero() {
                     onContextMenu={(e: any) => e.preventDefault()}
                     onWheel={(e: any) => e.preventDefault()}
                   />
+                  
+                  {/* YouTube Video Player on top of Spline for desktop */}
+                  <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[400px] h-[225px] z-20 rounded-xl overflow-hidden shadow-2xl border border-zinc-800">
+                    <iframe
+                      width="100%"
+                      height="100%"
+                      src={`https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&autohide=1&showinfo=0`}
+                      title="Servly Demo Video"
+                      frameBorder="0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="w-full h-full"
+                    />
+                  </div>
+                  
                   {/* Overlay to cover Spline watermark */}
                   <div className="absolute bottom-1 right-1 w-40 h-15 bg-background z-10 rounded-lg pointer-events-none select-none" />
                 </motion.div>
@@ -345,6 +370,43 @@ export function Hero() {
           <BorderBeam />
         </div>
       </div>
+      
+      {/* Video Modal for Mobile */}
+      {showVideoModal && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+          onClick={() => setShowVideoModal(false)}
+        >
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.9, opacity: 0 }}
+            transition={{ type: "spring", damping: 25, stiffness: 300 }}
+            className="relative w-full max-w-3xl aspect-video bg-zinc-900 rounded-xl overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setShowVideoModal(false)}
+              className="absolute top-4 right-4 z-10 w-10 h-10 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <iframe
+              width="100%"
+              height="100%"
+              src={`https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&autohide=1&showinfo=0`}
+              title="Servly Demo Video"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="w-full h-full"
+            />
+          </motion.div>
+        </motion.div>
+      )}
     </Section>
   );
 }
