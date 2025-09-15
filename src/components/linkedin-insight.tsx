@@ -1,4 +1,5 @@
 import Script from "next/script";
+import Image from "next/image";
 
 export function LinkedInInsight() {
   return (
@@ -24,9 +25,9 @@ export function LinkedInInsight() {
         `}
       </Script>
       <noscript>
-        <img
-          height="1"
-          width="1"
+        <Image
+          height={1}
+          width={1}
           style={{ display: "none" }}
           alt=""
           src="https://px.ads.linkedin.com/collect/?pid=8700641&fmt=gif"
