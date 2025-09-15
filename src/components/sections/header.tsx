@@ -8,6 +8,7 @@ import { siteConfig } from "@/lib/config";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion, useAnimation } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 export function Header() {
@@ -19,10 +20,12 @@ export function Header() {
           title="servly-logo"
           className="relative mr-6 flex items-center space-x-2 mt-2"
         >
-          <img
+          <Image
             src="https://studio.servly.app/servly-logo-blue.svg"
             alt="servly logo"
             className="h-7 w-auto"
+            width={100}
+            height={28}
             onClick={() => window.location.replace("/")}
           />
         </Link>

@@ -2,6 +2,7 @@ import { Icons } from "@/components/icons";
 import { BorderText } from "@/components/ui/border-number";
 import { ContactButton } from "@/components/contact-button";
 import { siteConfig } from "@/lib/config";
+import Image from "next/image";
 
 export function Footer() {
   return (
@@ -10,10 +11,12 @@ export function Footer() {
         {/* xxx */}
         <div className="flex items-center gap-x-2">
           {/* <Icons.logo className="h-5 w-5" /> */}
-          <img
+          <Image
             src="https://studio.servly.app/servly-logo-blue.svg"
             alt="servly logo"
             className="h-5 w-auto"
+            width={80}
+            height={20}
           />
 
           {/* <h2 className="text-lg font-bold text-foreground">

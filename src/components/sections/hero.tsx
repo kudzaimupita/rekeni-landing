@@ -8,6 +8,7 @@ import { siteConfig } from "@/lib/config";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { GiMineExplosion } from "react-icons/gi";
 import { TbCubePlus } from "react-icons/tb";
@@ -139,10 +140,12 @@ const HeroImage = ({ onPlayClick }: { onPlayClick: () => void }) => {
   return (
     <div className="w-full flex justify-center lg:justify-start mb-6">
       <div className="relative mt-8 lg:hidden rounded-xl group cursor-pointer" onClick={onPlayClick}>
-        <img
-          src={IntroucingServly.src}
+        <Image
+          src={IntroucingServly}
           className="rounded-xl border border-zinc-800 block"
           alt="Intro Image"
+          width={600}
+          height={400}
         />
         {/* Play button overlay */}
         <div className="absolute inset-0 flex items-center justify-center bg-black/30 rounded-xl transition-opacity group-hover:bg-black/40">
