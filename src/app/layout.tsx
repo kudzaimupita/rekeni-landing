@@ -7,6 +7,7 @@ import { LinkedInInsight } from "@/components/linkedin-insight";
 import { SessionProvider } from "@/components/SessionProvider";
 import { TrackingInitializer } from "@/components/TrackingInitializer";
 import { CookieConsent } from "@/components/cookie-consent";
+import { Suspense } from "react";
 import { siteConfig } from "@/lib/config";
 import { cn, constructMetadata } from "@/lib/utils";
 import { GeistMono } from "geist/font/mono";
@@ -55,14 +56,16 @@ export default function RootLayout({
           defaultTheme="dark"
           enableSystem={false}
         >
-          <SessionProvider enabled={true}>
-            <TrackingInitializer />
-            <GlobalProtection />
-            {children}
-            <CookieConsent />
-            <ThemeToggle />
-            <TailwindIndicator />
-          </SessionProvider>
+          <Suspense fallback={null}>
+            <SessionProvider enabled={true}>
+              <TrackingInitializer />
+              <GlobalProtection />
+              {children}
+              <CookieConsent />
+              <ThemeToggle />
+              <TailwindIndicator />
+            </SessionProvider>
+          </Suspense>
         </ThemeProvider>
       </body>
     </html>
