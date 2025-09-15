@@ -413,7 +413,7 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
 
       {/* Feature Image */}
       <div className="col-span-1 md:col-span-3">
-        <img
+        <Image
           className="w-full h-[415px] "
           src={features[selectedIndex].img.src || features[selectedIndex].img}
           width={300}

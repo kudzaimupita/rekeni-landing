@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import { motion } from "framer-motion";
 import { Section } from "@/components/section";
 import { buttonVariants } from "@/components/ui/button";
@@ -40,7 +40,7 @@ const sourceOptions = [
   { value: "other", label: "Other" },
 ];
 
-export default function EarlyAccess() {
+function EarlyAccessContent() {
   const router = useRouter();
   const [formData, setFormData] = useState({
     email: "",
@@ -369,5 +369,13 @@ export default function EarlyAccess() {
         </motion.div>
       </div>
     </Section>
+  );
+}
+
+export default function EarlyAccess() {
+  return (
+    <Suspense fallback={null}>
+      <EarlyAccessContent />
+    </Suspense>
   );
 }

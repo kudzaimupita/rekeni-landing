@@ -185,7 +185,7 @@ export default function TestTracking() {
         </CardHeader>
         <CardContent>
           <p className="text-sm text-zinc-500">
-            Open your browser's Developer Tools (F12) and check the Console tab for detailed tracking logs.
+            Open your browser&apos;s Developer Tools (F12) and check the Console tab for detailed tracking logs.
             All tracking events are prefixed with emojis for easy identification:
           </p>
           <ul className="mt-2 text-sm space-y-1">

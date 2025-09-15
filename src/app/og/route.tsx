@@ -77,8 +77,10 @@ export async function GET(req: NextRequest) {
           </div>
         </div>
 
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={`${siteConfig.url}/cube.png`}
+          alt="Servly cube logo"
           width={500}
           style={{
             position: "relative",

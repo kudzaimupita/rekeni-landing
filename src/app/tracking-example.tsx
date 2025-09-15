@@ -62,9 +62,9 @@ export function ContactFormWithBackup() {
   return (
     <form ref={formRef} onSubmit={handleSubmit} id="contact-form">
       <div className="form-status">
-        {isSaving && <span>Saving...</span>}
-        {lastSaved && <span>Last saved: {lastSaved.toLocaleTimeString()}</span>}
-        {hasBackup && <span>Form data backed up</span>}
+        {isSaving() && <span>Saving...</span>}
+        {lastSaved() && <span>Last saved: {lastSaved()?.toLocaleTimeString()}</span>}
+        {hasBackup() && <span>Form data backed up</span>}
       </div>
       
       <input name="name" placeholder="Your Name" required />
@@ -120,12 +120,12 @@ export function EarlyAccessFormWithBackup() {
   return (
     <EngagementTracker sectionId="early-access-form-section">
       <form ref={formRef} className="early-access-form">
-        {hasBackup && (
+        {hasBackup() && (
           <div className="text-sm text-green-600 mb-2">
             Your form data has been saved and will be restored if you return.
           </div>
         )}
-        {isSaving && (
+        {isSaving() && (
           <div className="text-sm text-gray-500">Saving your progress...</div>
         )}
         
