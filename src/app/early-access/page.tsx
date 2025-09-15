@@ -21,6 +21,10 @@ import { BorderBeam } from "@/components/magic-ui/border-beam";
 import { AuroraText } from "@/components/aurora-text";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useFormBackup } from "@/hooks/useFormBackup";
+import { EngagementTracker } from "@/components/EngagementTracker";
+import { TrackingDebugger } from "@/components/TrackingDebugger";
 
 const ease = [0.16, 1, 0.3, 1];
 
@@ -37,6 +41,7 @@ const sourceOptions = [
 ];
 
 export default function EarlyAccess() {
+  const router = useRouter();
   const [formData, setFormData] = useState({
     email: "",
     firstName: "",
@@ -47,6 +52,16 @@ export default function EarlyAccess() {
   const [isLoading, setIsLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState("");
+
+  // Form backup hook
+  const { formRef, isSaving, lastSaved, hasBackup, markAsSubmitted, isSubmitted } = useFormBackup(
+    'early-access-waitlist',
+    {
+      autoSaveInterval: 30000,
+      debounceDelay: 2000, // Increased debounce to reduce conflicts
+      enabled: !isSuccess, // Disable when form is successfully submitted
+    }
+  );
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({
@@ -70,8 +85,9 @@ export default function EarlyAccess() {
     setError("");
 
     try {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://root.servly.app/v1";
       const response = await fetch(
-        "https://root.servly.app/v1/beta-users/join-waitlist",
+        `${apiUrl}/beta-users/join-waitlist`,
         {
           method: "POST",
           headers: {
@@ -108,6 +124,12 @@ export default function EarlyAccess() {
         company: "",
         source: "",
       });
+      // Mark form as submitted to prevent further backups
+      markAsSubmitted();
+      // Redirect to thank you page after a short delay
+      setTimeout(() => {
+        router.push("/thank-you");
+      }, 1500);
     } catch (err) {
       setError("Something went wrong. Please check your connection and try again.");
     } finally {
@@ -117,6 +139,9 @@ export default function EarlyAccess() {
 
   return (
     <Section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Tracking Debugger (only in development) */}
+      {process.env.NODE_ENV === 'development' && <TrackingDebugger />}
+      
       {/* Background image */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -163,14 +188,15 @@ export default function EarlyAccess() {
         </motion.div>
 
         {!isSuccess ? (
-          <motion.div
-            className="relative"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease }}
-          >
-            <div className="bg-zinc-900/50 backdrop-blur-lg rounded-2xl p-8 border border-zinc-800">
-              <form onSubmit={handleSubmit} className="space-y-6">
+          <EngagementTracker sectionId="early-access-form" threshold={30000}>
+            <motion.div
+              className="relative"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2, ease }}
+            >
+              <div className="bg-zinc-900/50 backdrop-blur-lg rounded-2xl p-8 border border-zinc-800">
+                <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="firstName" className="text-xs text-zinc-300 mb-2  block">
@@ -295,7 +321,8 @@ export default function EarlyAccess() {
                 borderWidth={1.5}
               />
             </div>
-          </motion.div>
+            </motion.div>
+          </EngagementTracker>
         ) : (
           <motion.div
             className="bg-zinc-900/50 backdrop-blur-lg rounded-2xl p-12 border border-zinc-800 text-center"

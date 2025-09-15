@@ -57,7 +57,7 @@ function HeroPill() {
 
 function HeroTitles() {
   return (
-    <div className="flex w-full max-w-3xl flex-col overflow-hidden sm:pt-10 pt-6 items-center lg:items-start">
+    <div className="flex w-full max-w-3xl flex-col overflow-hidden sm:pt-10 pt-0 pb-6 items-center lg:items-start">
       <motion.h1
         className="text-center lg:text-left text-5xl font-semibold leading-tighter text-foreground sm:text-6xl md:text-7xl lg:text-6xl tracking-tighter w-full"
         initial={{ filter: "blur(10px)", opacity: 0, y: 50 }}

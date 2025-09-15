@@ -450,7 +450,7 @@ export const siteConfig = {
     },
   ],
   internalBeta: {
-    cta: 'Get Exclusive Access',
+    cta: 'Early Access',
     ctaDescription: 'We are Choosing Our First 100 Users.Apply Now.'
   }
 };

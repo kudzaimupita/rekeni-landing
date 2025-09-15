@@ -20,14 +20,15 @@ export default function Home() {
       <Hero />
       <Logos />
       <Examples />
-      <UseCases />
+      {/* <UseCases /> */}
       {/* <Features /> */}
       {/* <Statistics /> */}
       {/* <Testimonials /> */}
-      <Pricing />
       {/* <Community /> */}
-      {/* <Blog /> */}
+      <Blog />
+      <Pricing />
       <CTA />
+
       <Footer />
       {/* <Pointer /> */}
     </main>

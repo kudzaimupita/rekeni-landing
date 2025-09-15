@@ -3,6 +3,10 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { GlobalProtection } from "@/components/global-protection";
 import { StructuredData } from "@/components/structured-data";
+import { LinkedInInsight } from "@/components/linkedin-insight";
+import { SessionProvider } from "@/components/SessionProvider";
+import { TrackingInitializer } from "@/components/TrackingInitializer";
+import { CookieConsent } from "@/components/cookie-consent";
 import { siteConfig } from "@/lib/config";
 import { cn, constructMetadata } from "@/lib/utils";
 import { GeistMono } from "geist/font/mono";
@@ -34,7 +38,12 @@ export default function RootLayout({
       className={`${GeistSans.variable} ${GeistMono.variable}`}
     >
       <head>
+        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <StructuredData />
+        <LinkedInInsight />
       </head>
       <body
         className={cn(
@@ -46,10 +55,14 @@ export default function RootLayout({
           defaultTheme="dark"
           enableSystem={false}
         >
-          <GlobalProtection />
-          {children}
-          <ThemeToggle />
-          <TailwindIndicator />
+          <SessionProvider enabled={true}>
+            <TrackingInitializer />
+            <GlobalProtection />
+            {children}
+            <CookieConsent />
+            <ThemeToggle />
+            <TailwindIndicator />
+          </SessionProvider>
         </ThemeProvider>
       </body>
     </html>
