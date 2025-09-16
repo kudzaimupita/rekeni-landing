@@ -21,7 +21,7 @@ const ease = [0.16, 1, 0.3, 1];
 
 function HeroPill() {
   return (
-    <div className="w-full flex justify-center lg:justify-start mb-4">
+    <div className="w-full flex justify-center lg:justify-start mb-">
       <motion.a
         href="/blog/introducing-servly"
         className="flex w-auto items-center space-x-2 rounded-full bg-zinc-800/10 px-1 py-1 ring-1 ring-zinc-900 whitespace-pre"
@@ -58,7 +58,7 @@ function HeroPill() {
 
 function HeroTitles() {
   return (
-    <div className="flex w-full max-w-3xl flex-col overflow-hidden sm:pt-10 pt-0 pb-6 items-center lg:items-start">
+    <div className="flex w-full max-w-3xl flex-col overflow-hidden sm:pt-2 pt-0 pb- items-center lg:items-start">
       <motion.h1
         className="text-center lg:text-left text-5xl font-semibold leading-tighter text-foreground sm:text-6xl md:text-7xl lg:text-6xl tracking-tighter w-full"
         initial={{ filter: "blur(10px)", opacity: 0, y: 50 }}
@@ -85,7 +85,7 @@ function HeroTitles() {
           {siteConfig.hero.titleExt}
         </motion.span>
       </motion.h1>
-      <motion.p
+      {/* <motion.p
         className="text-center lg:text-left max-w-xl leading-5 text-lg sm:text-lg md:text-xl lg:text-base text-zinc-500 text-sm mt-4 mb-2 sm:mt-4 w-full"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -96,7 +96,7 @@ function HeroTitles() {
         }}
       >
         {siteConfig.hero.description}
-      </motion.p>
+      </motion.p> */}
     </div>
   );
 }
@@ -173,7 +173,7 @@ export function Hero() {
   const [showVideoModal, setShowVideoModal] = useState(false);
   const LazySpline = lazy(() => import("@splinetool/react-spline"));
   const splineRef = useRef();
-  
+
   // Extract video ID from YouTube URL
   const videoId = "rasCV6WnyBg";
   const splineOnLoad = (splineApp: any) => {
@@ -188,17 +188,17 @@ export function Hero() {
 
         // --- Adjust Camera (for both Perspective and Orthographic) ---
         if (camera) {
-          // For Perspective cameras, moving it back makes the object smaller.
-          camera.position.z = 800; // Increased value for a more noticeable effect
+          // For Perspective cameras, moving it closer makes the object bigger.
+          camera.position.z = 600; // Decreased value to make object appear larger
 
-          // For Orthographic cameras, you adjust the 'zoom'. A smaller value zooms out.
+          // For Orthographic cameras, you adjust the 'zoom'. A larger value zooms in.
           if (camera.orthographic) {
-            camera.zoom = 0.5;
+            camera.zoom = 0.7;
           }
 
           // Reset camera's position before we move the object
           camera.position.x = 0;
-          camera.position.y = 80;
+          camera.position.y = 40; // Lower camera position to bring object down
         } else {
           console.warn("Could not find a camera to adjust.");
         }
@@ -215,10 +215,10 @@ export function Hero() {
                 obj.type !== "PerspectiveCamera" &&
                 obj.type !== "OrthographicCamera"
               ) {
-                obj.position.y += 80; // Higher
-                obj.position.x -= 45; // Move more to the left
+                obj.position.y += 30; // Move down from top (reduced from 80)
+                obj.position.x -= 30; // Move slightly to the left
                 if (obj.scale) {
-                  obj.scale.multiplyScalar(0.85); // Reduce scale by 15%
+                  obj.scale.multiplyScalar(1.15); // Increase scale by 15% to make bigger
                 }
               }
             });
@@ -230,10 +230,10 @@ export function Hero() {
             console.log("All objects from getAllObjects:", allObjects);
             allObjects.forEach((obj: any) => {
               if (obj.position && !obj.name?.includes("Camera")) {
-                obj.position.y += 100; // Higher
-                obj.position.x -= 45; // Move more to the left
+                obj.position.y += 30; // Move down from top
+                obj.position.x -= 30; // Move slightly to the left
                 if (obj.scale) {
-                  obj.scale.multiplyScalar(0.85); // Reduce scale by 15%
+                  obj.scale.multiplyScalar(1.15); // Increase scale by 15% to make bigger
                 }
               }
             });
@@ -245,10 +245,10 @@ export function Hero() {
             const obj = splineApp.findObjectByName(name);
             if (obj && obj.position) {
               console.log(`Found object by name ${name}:`, obj);
-              obj.position.y += 100; // Higher
-              obj.position.x -= 45; // Move more to the left
+              obj.position.y += 30; // Move down from top
+              obj.position.x -= 30; // Move slightly to the left
               if (obj.scale) {
-                obj.scale.multiplyScalar(0.8); // Reduce scale by 15%
+                obj.scale.multiplyScalar(1.2); // Increase scale by 20% to make bigger
               }
               // console.log(
               //   `Moved ${name} up by 130, left by 35, scaled by 0.85`
@@ -290,7 +290,7 @@ export function Hero() {
   return (
     <Section id="hero" className="relative">
       <div
-        className="relative grid grid-cols-1 lg:grid-cols-2 gap-x-8 w-full p-6 lg:p-12 border-x overflow-hidden min-h-[300px] sm:min-h-[350px] lg:min-h-[400px] select-none"
+        className="relative grid grid-cols-1 lg:grid-cols-2 gap-x-8 w-full p-6 pb-2 lg:p-12 border-x overflow-hidden min-h-[240px] sm:min-h-[320px] lg:min-h-[360px] select-none"
         onContextMenu={(e) => e.preventDefault()}
         style={{
           userSelect: "none",
@@ -345,9 +345,9 @@ export function Hero() {
                     onContextMenu={(e: any) => e.preventDefault()}
                     onWheel={(e: any) => e.preventDefault()}
                   />
-                  
+
                   {/* YouTube Video Player on top of Spline for desktop */}
-                  <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[400px] h-[225px] z-20 rounded-xl overflow-hidden shadow-2xl border border-zinc-800">
+                  <div className="absolute top-[45%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[420px] h-[236px] z-20 rounded-xl overflow-hidden shadow-2xl border border-zinc-800">
                     <iframe
                       width="100%"
                       height="100%"
@@ -359,7 +359,7 @@ export function Hero() {
                       className="w-full h-full"
                     />
                   </div>
-                  
+
                   {/* Overlay to cover Spline watermark */}
                   <div className="absolute bottom-1 right-1 w-40 h-15 bg-background z-10 rounded-lg pointer-events-none select-none" />
                 </motion.div>
@@ -373,7 +373,7 @@ export function Hero() {
           <BorderBeam />
         </div>
       </div>
-      
+
       {/* Video Modal for Mobile */}
       {showVideoModal && (
         <motion.div

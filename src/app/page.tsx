@@ -25,7 +25,7 @@ export default function Home() {
       {/* <Statistics /> */}
       {/* <Testimonials /> */}
       {/* <Community /> */}
-      <Blog />
+      {/* <Blog /> */}
       <Pricing />
       <CTA />
 
