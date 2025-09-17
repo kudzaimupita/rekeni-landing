@@ -334,6 +334,7 @@ export function Hero() {
                       width={450}
                       height={180}
                       className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700"
+                      unoptimized
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-zinc-900/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20" />
                   </motion.div>
@@ -359,6 +360,7 @@ export function Hero() {
                       width={300}
                       height={180}
                       className="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+                      unoptimized
                     />
                     <div className="absolute bottom-0 left-0 right-0 h-1/3 bg-gradient-to-t from-zinc-900/80 to-transparent" />
                   </motion.div>
@@ -384,6 +386,7 @@ export function Hero() {
                       width={150}
                       height={180}
                       className="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500"
+                      unoptimized
                     />
                   </motion.div>
                 </AnimatePresence>
@@ -439,6 +442,7 @@ export function Hero() {
                       width={150}
                       height={150}
                       className="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500"
+                      unoptimized
                     />
                   </motion.div>
                 </AnimatePresence>
@@ -464,6 +468,7 @@ export function Hero() {
                       width={300}
                       height={150}
                       className="w-full h-full object-cover opacity-75 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+                      unoptimized
                     />
                     <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-zinc-900/40" />
                   </motion.div>
@@ -490,6 +495,7 @@ export function Hero() {
                       width={450}
                       height={150}
                       className="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+                      unoptimized
                     />
                   </motion.div>
                 </AnimatePresence>

@@ -66,6 +66,7 @@ export function Showcase() {
                         className="object-cover group-hover:scale-105 transition-transform duration-700"
                         sizes="(max-width: 640px) 200px, (max-width: 1024px) 280px, 360px"
                         priority={index < 6}
+                        unoptimized
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                     </div>
@@ -128,6 +129,7 @@ export function Showcase() {
                         className="object-cover group-hover:scale-105 transition-transform duration-700"
                         sizes="(max-width: 640px) 200px, (max-width: 1024px) 280px, 360px"
                         priority={index < 6}
+                        unoptimized
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                     </div>
