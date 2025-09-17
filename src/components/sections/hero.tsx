@@ -22,7 +22,7 @@ const ease = [0.16, 1, 0.3, 1];
 
 function HeroPill() {
   return (
-    <div className="w-full flex justify-center lg:justify-start mb-4">
+    <div className="w-full flex justify-center lg:justify-start mb-6 sm:mb-8 lg:mb-6">
       <motion.a
         href="/blog/introducing-servly"
         className="flex w-auto items-center space-x-2 rounded-full bg-zinc-800/10 px-1 py-1 ring-1 ring-zinc-900 whitespace-pre"
@@ -59,7 +59,7 @@ function HeroPill() {
 
 function HeroTitles() {
   return (
-    <div className="flex w-full max-w-3xl flex-col overflow-hidden sm:pt-2 pt-4 pb- items-center lg:items-start">
+    <div className="flex w-full max-w-3xl flex-col overflow-hidden items-center lg:items-start">
       <motion.h1
         className="text-center lg:text-left text-5xl font-semibold leading-tighter text-foreground sm:text-6xl md:text-7xl lg:text-6xl tracking-tighter w-full"
         initial={{ filter: "blur(10px)", opacity: 0, y: 50 }}
@@ -87,7 +87,7 @@ function HeroTitles() {
         </motion.span>
       </motion.h1>
       <motion.p
-        className="text-center lg:text-left max-w-xl leading-5 text-lg sm:text-lg md:text-xl lg:text-base text-zinc-500 text-sm mt-4 mb-2 sm:mt-4 w-full"
+        className="text-center lg:text-left max-w-xl leading-5 text-lg sm:text-lg md:text-xl lg:text-base text-zinc-500 mt-6 sm:mt-8 lg:mt-6 w-full"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{
@@ -104,7 +104,7 @@ function HeroTitles() {
 
 function HeroCTA() {
   return (
-    <div className="relative mt-8 w-full flex flex-col items-center lg:items-start">
+    <div className="relative mt-8 sm:mt-10 lg:mt-8 w-full flex flex-col items-center lg:items-start">
       <motion.div
         className="flex w-full max-w-2xl flex-col items-center lg:items-start justify-center lg:justify-start space-y-4"
         initial={{ opacity: 0, y: 20 }}
@@ -144,8 +144,8 @@ function HeroCTA() {
 
 const HeroImage = ({ onPlayClick }: { onPlayClick: () => void }) => {
   return (
-    <div className="w-full flex justify-center lg:justify-start mb-6">
-      <div className="relative mt-8 lg:hidden rounded-xl group cursor-pointer" onClick={onPlayClick}>
+    <div className="w-full flex justify-center lg:justify-start mb-6 sm:mb-8 lg:mb-6">
+      <div className="relative mt-6 sm:mt-8 lg:hidden rounded-xl group cursor-pointer" onClick={onPlayClick}>
         <Image
           src={IntroucingServly}
           className="rounded-xl border border-zinc-800 block"
@@ -159,14 +159,16 @@ const HeroImage = ({ onPlayClick }: { onPlayClick: () => void }) => {
             <Play className="w-8 h-8 text-zinc-900 ml-1" fill="currentColor" />
           </div>
         </div>
-        {/* BorderBeam for image only on mobile/tablet - matches image exactly */}
-        <BorderBeam
-          size={60}
-          duration={8}
-          colorFrom="#ffaa40"
-          colorTo="#9c40ff"
-          borderWidth={2}
-        />
+        {/* BorderBeam for image only on desktop - hidden on mobile/tablet */}
+        <div className="hidden lg:block">
+          <BorderBeam
+            size={60}
+            duration={8}
+            colorFrom="#ffaa40"
+            colorTo="#9c40ff"
+            borderWidth={2}
+          />
+        </div>
       </div>
     </div>
   );
@@ -280,7 +282,7 @@ export function Hero() {
   return (
     <Section id="hero" className="relative">
       <div
-        className="relative grid grid-cols-1 lg:grid-cols-2 gap-x-8 w-full p-6 pb-2 lg:p-12 border-x overflow-hidden min-h-[260px] sm:min-h-[340px] lg:min-h-[380px] select-none"
+        className="relative grid grid-cols-1 lg:grid-cols-2 gap-x-8 w-full p-6 sm:p-8 lg:p-12 pb-6 sm:pb-8 lg:pb-12 border-x overflow-hidden min-h-[260px] sm:min-h-[340px] lg:min-h-[380px] select-none"
         onContextMenu={(e) => e.preventDefault()}
         style={{
           userSelect: "none",
@@ -303,12 +305,12 @@ export function Hero() {
             transition={{ duration: 1.5 }}
             className="relative w-full h-full p-4"
           >
-            <div className="relative w-full h-full grid grid-cols-6 grid-rows-5 gap-2 transition-all duration-500 overflow-hidden border border-zinc-800/30 rounded-2xl bg-zinc-950/50">
+            <div className="relative w-full h-full grid grid-cols-6 grid-rows-5 gap-2 transition-all duration-500 overflow-hidden border border-zinc-800/30 rounded-lg bg-zinc-950/50">
               {/* Top gradient fade - inside the bordered container */}
-              <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-zinc-950 via-zinc-950/80 to-transparent z-20 pointer-events-none rounded-t-2xl" />
+              <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-zinc-950 via-zinc-950/80 to-transparent z-20 pointer-events-none rounded-t-lg" />
 
               {/* Bottom gradient fade - inside the bordered container */}
-              <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-zinc-950 via-zinc-950/80 to-transparent z-20 pointer-events-none rounded-b-2xl" />
+              <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-zinc-950 via-zinc-950/80 to-transparent z-20 pointer-events-none rounded-b-lg" />
 
               {/* Top row - varied landscape images with interesting layout */}
               <div className={`${gridLayout === 0 ? 'col-span-3' : gridLayout === 1 ? 'col-span-2' : 'col-span-4'} row-span-1 relative overflow-hidden rounded-xl border border-zinc-800/50 bg-zinc-900/20 transition-all duration-700`}>
@@ -496,8 +498,10 @@ export function Hero() {
           </motion.div>
         </div>
 
-        {/* BorderBeam for animated border effect */}
-        <BorderBeam />
+        {/* BorderBeam for animated border effect - hidden on mobile */}
+        <div className="hidden lg:block">
+          <BorderBeam />
+        </div>
       </div>
 
       {/* Video Modal for Mobile */}
