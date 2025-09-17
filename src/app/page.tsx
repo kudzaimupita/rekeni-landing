@@ -9,6 +9,7 @@ import { Header } from "@/components/sections/header";
 import { Hero } from "@/components/sections/hero";
 import { Logos } from "@/components/sections/logos";
 import { Pricing } from "@/components/sections/pricing";
+import { Showcase } from "@/components/sections/showcase";
 import { Statistics } from "@/components/sections/statistics";
 import { Testimonials } from "@/components/sections/testimonials";
 import { UseCases } from "@/components/sections/use-cases";
@@ -18,6 +19,7 @@ export default function Home() {
     <main>
       <Header />
       <Hero />
+      <Showcase />
       <Logos />
       <Examples />
       {/* <UseCases /> */}
@@ -25,7 +27,7 @@ export default function Home() {
       {/* <Statistics /> */}
       {/* <Testimonials /> */}
       {/* <Community /> */}
-      <Blog />
+      {/* <Blog /> */}
       <Pricing />
       <CTA />
 

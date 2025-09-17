@@ -180,12 +180,10 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
   };
 
   const handleButtonClick = (index: number) => {
-    // Only respond to clicks if not actually dragging (min distance check)
-    if (!hasDraggedMinDistance) {
-      setSelectedIndex(index);
-      setHasAutoAdvanced(true); // Prevent auto-advance after manual click
-      setShowInteractiveHint(false);
-    }
+    // Always allow clicking to set index
+    setSelectedIndex(index);
+    setHasAutoAdvanced(true); // Prevent auto-advance after manual click
+    setShowInteractiveHint(false);
   };
 
   // Mobile detection
@@ -392,14 +390,35 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
                 ref={(el) => {
                   buttonRefs.current[index] = el;
                 }}
-                onClick={() => handleButtonClick(index)}
+                onMouseDown={(e) => {
+                  // Stop propagation to prevent container's drag from initiating
+                  e.stopPropagation();
+                }}
+                onMouseUp={(e) => {
+                  e.stopPropagation();
+                  // Handle click if we're not actively dragging
+                  if (!hasDraggedMinDistance) {
+                    handleButtonClick(index);
+                  }
+                }}
+                onTouchStart={(e) => {
+                  // Stop propagation for touch events too
+                  e.stopPropagation();
+                }}
+                onTouchEnd={(e) => {
+                  e.stopPropagation();
+                  // Handle tap if we're not actively dragging
+                  if (!hasDraggedMinDistance) {
+                    handleButtonClick(index);
+                  }
+                }}
                 className={`flex-shrink-0 w-64 md:w-full text-left p-4 mb-2 mr-2 last:mr-0 md:mr-0 rounded border border-border transition-all duration-200 ${
                   isCurrentlySelected
                     ? "bg-accent/70 border-accent/50"
                     : isNextTarget || isPrevTarget
                     ? "bg-accent/30 border-accent/30 scale-[0.98]"
                     : "hover:bg-muted/50"
-                } ${isDragging ? "pointer-events-none" : ""}`}
+                }`}
               >
                 <h3 className="font-medium tracking-tight">{option.title}</h3>
                 <p className="text-xs text-muted-foreground">
