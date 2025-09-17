@@ -159,16 +159,14 @@ const HeroImage = ({ onPlayClick }: { onPlayClick: () => void }) => {
             <Play className="w-8 h-8 text-zinc-900 ml-1" fill="currentColor" />
           </div>
         </div>
-        {/* BorderBeam for image only on desktop - hidden on mobile/tablet */}
-        <div className="hidden lg:block">
-          <BorderBeam
-            size={60}
-            duration={8}
-            colorFrom="#ffaa40"
-            colorTo="#9c40ff"
-            borderWidth={2}
-          />
-        </div>
+        {/* BorderBeam for image - visible on mobile/tablet, hidden on desktop */}
+        <BorderBeam
+          size={60}
+          duration={8}
+          colorFrom="#ffaa40"
+          colorTo="#9c40ff"
+          borderWidth={2}
+        />
       </div>
     </div>
   );
@@ -311,6 +309,7 @@ export function Hero() {
 
               {/* Bottom gradient fade - inside the bordered container */}
               <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-zinc-950 via-zinc-950/80 to-transparent z-20 pointer-events-none rounded-b-lg" />
+
 
               {/* Top row - varied landscape images with interesting layout */}
               <div className={`${gridLayout === 0 ? 'col-span-3' : gridLayout === 1 ? 'col-span-2' : 'col-span-4'} row-span-1 relative overflow-hidden rounded-xl border border-zinc-800/50 bg-zinc-900/20 transition-all duration-700`}>
