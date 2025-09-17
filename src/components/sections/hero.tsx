@@ -87,7 +87,7 @@ function HeroTitles() {
         </motion.span>
       </motion.h1>
       <motion.p
-        className="text-center lg:text-left max-w-xl leading-5 text-lg sm:text-lg md:text-xl lg:text-base text-zinc-500 mt-6 sm:mt-8 lg:mt-6 w-full"
+        className="hidden sm:block text-center lg:text-left max-w-xl leading-5 text-lg sm:text-lg md:text-xl lg:text-base text-zinc-500 mt-6 sm:mt-8 lg:mt-6 w-full"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{
