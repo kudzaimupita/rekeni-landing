@@ -389,10 +389,10 @@ export const siteConfig = {
         icon: <Icons.github className="h-5 w-5" />,
         url: "https://github.com/servlyapp",
       },
-      {
-        icon: <Icons.twitter className="h-5 w-5" />,
-        url: "https://x.com/servly_app",
-      },
+      // {
+      //   icon: <Icons.twitter className="h-5 w-5" />,
+      //   url: "https://x.com/servly_app",
+      // },
       {
         icon: <Icons.instagram className="h-5 w-5" />,
         url: "https://instagram.com/servly_app",

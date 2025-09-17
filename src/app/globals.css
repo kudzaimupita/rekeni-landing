@@ -2,6 +2,37 @@
 @plugin "@tailwindcss/typography";
 @import "tw-animate-css";
 
+@keyframes gradient-x {
+  0%, 100% {
+    background-size: 200% 200%;
+    background-position: left center;
+  }
+  50% {
+    background-size: 200% 200%;
+    background-position: right center;
+  }
+}
+
+@keyframes gridPulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.98) translateY(-2px);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0.3;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-gradient-x {
+  animation: gradient-x 3s ease infinite;
+  background-size: 200% 200%;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -277,11 +308,11 @@
   }
 
   ::-webkit-scrollbar {
-    width: 5px;
+    width: 8px;
   }
 
   ::-webkit-scrollbar:horizontal {
-    height: 5px;
+    height: 8px;
   }
 
   ::-webkit-scrollbar-corner {
@@ -289,11 +320,20 @@
   }
 
   ::-webkit-scrollbar-track {
-    background-color: transparent;
+    background-color: rgba(255, 255, 255, 0.05);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: hsl(var(--border));
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.4);
+  }
+
+  ::-webkit-scrollbar-thumb:active {
+    background: rgba(255, 255, 255, 0.5);
   }
 }
 

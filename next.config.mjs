@@ -7,7 +7,8 @@ const nextConfig = {
       { hostname: "localhost" },
       { hostname: "randomuser.me" },
       { hostname: "studio.servly.app" },
-      { hostname: "px.ads.linkedin.com" }
+      { hostname: "px.ads.linkedin.com" },
+      { hostname: "68b80a40299cc53ab137f4a1.s3.amazonaws.com" }
     ],
   },
   transpilePackages: ["geist"],
