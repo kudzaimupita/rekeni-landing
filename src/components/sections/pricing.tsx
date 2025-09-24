@@ -21,23 +21,33 @@ import {
   Archive,
   Blocks,
   Wrench,
+  Sparkles,
+  Circle,
 } from "lucide-react";
 import { useState, useEffect } from "react";
 
 // Icon mapping for features
 const featureIcons: { [key: string]: any } = {
-  users: Users,
-  applications: Layout,
-  components: Box,
-  invocations: Zap,
+  deployed: Layout,
+  views: Box,
+  controllers: Wrench,
+  team: Users,
+  resources: Plug,
   storage: Database,
-  support: Headphones,
-  api: Plug,
-  domain: Globe,
-  security: Shield,
+  api: Zap,
+  ai: Sparkles,
+  ssl: Shield,
   backups: Archive,
-  templates: Blocks,
-  management: Wrench,
+  support: Headphones,
+  domains: Globe,
+  analytics: Database,
+  rbac: Shield,
+  sso: Shield,
+  audit: Archive,
+  whiteLabel: Check,
+  sla: Shield,
+  custom: Circle,
+  check: Check,
 };
 
 // Updated pricing structure with icon types
@@ -47,71 +57,133 @@ const pricingData = [
     price: { monthly: "$0", yearly: "$0" },
     frequency: { monthly: "month", yearly: "year" },
     description:
-      "Try our visual builder risk-free. Build your first app with AI assistance.",
-    features: [
-      { text: "2 user accounts", icon: "users" },
-      { text: "1 application (10 pages)", icon: "applications" },
-      { text: "20 components", icon: "components" },
-      { text: "1,000 monthly invocations", icon: "invocations" },
-      { text: "0.5GB storage", icon: "storage" },
-      { text: "Community support", icon: "support" },
-    ],
+      "Individual developers, learning, prototypes. Build with unlimited views.",
+    features: {
+      "Core Resources": [
+        { text: "3 Apps", icon: "deployed" },
+        { text: "15 Controllers", icon: "controllers" },
+        { text: "5 Plugins", icon: "resources" },
+      ],
+      "Usage & Storage": [
+        { text: "1 GB Storage", icon: "storage" },
+        { text: "10K API Calls", icon: "api" },
+      ],
+      "Team & Support": [
+        { text: "3 Team Members", icon: "team" },
+        { text: "Community Support", icon: "support" },
+      ],
+    },
     cta: "Start Free",
   },
   {
     name: "Basic",
-    price: { monthly: "$39", yearly: "$390" },
+    price: { monthly: "$19", yearly: "$190" },
     frequency: { monthly: "month", yearly: "year" },
     description:
-      "Perfect for small teams. Multiple apps, real-time features, collaboration.",
-    features: [
-      { text: "5 user accounts", icon: "users" },
-      { text: "3 applications (20 pages each)", icon: "applications" },
-      { text: "50 components + design systems", icon: "components" },
-      { text: "10,000 monthly invocations", icon: "invocations" },
-      { text: "2GB storage", icon: "storage" },
-      { text: "Standard API integration", icon: "api" },
-      { text: "Basic task management", icon: "management" },
-    ],
+      "Small teams starting production apps with backups and marketplace.",
+    features: {
+      "Core Resources": [
+        { text: "5 Apps", icon: "deployed" },
+        { text: "75 Controllers", icon: "controllers" },
+        { text: "20 Plugins", icon: "resources" },
+      ],
+      "Usage & Storage": [
+        { text: "5 GB Storage", icon: "storage" },
+        { text: "50K API Calls", icon: "api" },
+        { text: "AI Enabled", icon: "ai" },
+      ],
+      "Security & Reliability": [
+        { text: "Automated Backups", icon: "backups" },
+      ],
+      "Team & Support": [
+        { text: "10 Team Members", icon: "team" },
+        { text: "Email Support", icon: "support" },
+      ],
+    },
     popular: true,
     cta: "Get Basic",
   },
   {
-    name: "Professional",
-    price: { monthly: "$149", yearly: "$1,490" },
+    name: "Pro",
+    price: { monthly: "$199", yearly: "$1,990" },
     frequency: { monthly: "month", yearly: "year" },
     description:
-      "Scale confidently. Custom domains, advanced components, priority support.",
-    features: [
-      { text: "10 user accounts", icon: "users" },
-      { text: "6 applications (25 pages each)", icon: "applications" },
-      { text: "100 components + 75 HTML templates", icon: "components" },
-      { text: "100,000 monthly invocations", icon: "invocations" },
-      { text: "10GB storage", icon: "storage" },
-      { text: "Custom domain & white labeling", icon: "domain" },
-      { text: "Priority support", icon: "support" },
-      { text: "Automated backups", icon: "backups" },
-    ],
-
-    cta: "Go Professional",
+      "Growing teams with multiple applications. Priority support & RBAC.",
+    features: {
+      "Core Resources": [
+        { text: "15 Apps", icon: "deployed" },
+        { text: "300 Controllers", icon: "controllers" },
+        { text: "75 Plugins", icon: "resources" },
+      ],
+      "Usage & Storage": [
+        { text: "25 GB Storage", icon: "storage" },
+        { text: "250K API Calls", icon: "api" },
+        { text: "AI Enabled", icon: "ai" },
+      ],
+      "Advanced Features": [
+        { text: "Unlimited Custom Domains", icon: "domains" },
+        { text: "Advanced Analytics", icon: "analytics" },
+        { text: "Role-Based Access Control", icon: "rbac" },
+      ],
+      "Team & Support": [
+        { text: "25 Team Members", icon: "team" },
+        { text: "Priority Support", icon: "support" },
+      ],
+    },
+    cta: "Go Pro",
   },
   {
     name: "Business",
-    price: { monthly: "$299", yearly: "$2,990" },
+    price: { monthly: "$599", yearly: "$5,990" },
     frequency: { monthly: "month", yearly: "year" },
     description:
-      "Enterprise scale. Advanced security, unlimited builds, dedicated support team.",
-    features: [
-      { text: "50 user accounts", icon: "users" },
-      { text: "30 applications (50 pages each)", icon: "applications" },
-      { text: "250 components + custom libraries", icon: "components" },
-      { text: "250,000 monthly invocations", icon: "invocations" },
-      { text: "50GB storage", icon: "storage" },
-      { text: "Full API integration", icon: "api" },
-      { text: "Priority support with SLA", icon: "support" },
-      { text: "Advanced security features", icon: "security" },
-    ],
+      "Large teams with enterprise features. SSO, audit logs, and more.",
+    features: {
+      "Core Resources": [
+        { text: "50 Apps", icon: "deployed" },
+        { text: "1,500 Controllers", icon: "controllers" },
+        { text: "300 Plugins", icon: "resources" },
+      ],
+      "Usage & Storage": [
+        { text: "100 GB Storage", icon: "storage" },
+        { text: "1M API Calls", icon: "api" },
+        { text: "AI Enabled", icon: "ai" },
+      ],
+      "Enterprise Features": [
+        { text: "SSO", icon: "sso" },
+        { text: "Audit Logs", icon: "audit" },
+      ],
+      "Team & Support": [
+        { text: "100 Team Members", icon: "team" },
+        { text: "Phone & Video Support", icon: "support" },
+      ],
+    },
     cta: "Get Business",
+  },
+  {
+    name: "Enterprise",
+    price: { monthly: "Custom", yearly: "Custom" },
+    frequency: { monthly: "", yearly: "" },
+    description:
+      "Custom requirements, dedicated support, and unlimited everything.",
+    features: {
+      "Core Resources": [
+        { text: "Unlimited", icon: "deployed" },
+      ],
+      "Usage & Storage": [
+        { text: "Custom", icon: "custom", isCustom: true },
+      ],
+      "Enterprise Features": [
+        { text: "Unlimited All", icon: "deployed" },
+        { text: "Custom Limits", icon: "custom", isCustom: true },
+      ],
+      "Team & Support": [
+        { text: "Dedicated Rep", icon: "support" },
+        { text: "Custom", icon: "resources" },
+      ],
+    },
+    enterprise: true,
+    cta: "Contact Sales",
   },
 ];
 
@@ -382,7 +454,7 @@ function PricingTier({
   tier,
   billingCycle,
 }: {
-  tier: (typeof pricingData)[0];
+  tier: (typeof pricingData)[0] & { enterprise?: boolean; popular?: boolean };
   billingCycle: "monthly" | "yearly";
 }) {
   return (
@@ -427,30 +499,209 @@ function PricingTier({
               </span>
             </motion.div>
           </div>
-          <p className="text-sm font-light text-muted-foreground">
+          <p className="text-xs font-light text-muted-foreground">
             {tier.description}
           </p>
         </CardHeader>
 
         <CardContent className="flex-grow p-4 pt-5">
-          <ul className="space-y-3">
-            {tier.features.map((feature, featureIndex) => {
-              const IconComponent = featureIcons[feature.icon] || Check;
-              return (
-                <li key={featureIndex} className="relative">
-                  <div className="flex items-center min-h-[24px]">
-                    <div className="mr-3 flex-shrink-0">
-                      <IconComponent className="size-4 text-green-500" />
-                    </div>
-                    <span className="font-medium text-xs">{feature.text}</span>
-                  </div>
-                  {featureIndex < tier.features.length - 1 && (
-                    <div className="absolute bottom-0 left-7 right-0 h-px bg-zinc-800/20 mt-3 mb-1.5" />
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+          <div className="flex flex-col">
+            {/* Core Resources - Always first */}
+            <div className="h-[140px] pb-3">
+              <h4 className="text-xs font-normal text-muted-foreground mb-2 uppercase tracking-wider">
+                Core Resources
+              </h4>
+              <ul className="space-y-2">
+                {tier.features["Core Resources"]?.map((feature, featureIndex) => {
+                  const IconComponent = featureIcons[feature.icon] || Check;
+                  return (
+                    <li key={featureIndex} className="relative">
+                      <div className="flex items-center min-h-[20px]">
+                        <div className="mr-2 flex-shrink-0 flex items-center justify-center w-3.5 h-3.5">
+                          {feature.isCustom ? (
+                            <span className="inline-block w-1.5 h-1.5 bg-zinc-400 rounded-full" />
+                          ) : (
+                            <IconComponent className="size-3.5 text-blue-400" />
+                          )}
+                        </div>
+                        <span className={cn("font-medium text-xs", feature.isCustom && "text-muted-foreground")}>{feature.text}</span>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+            <div className={cn("h-px", tier.popular ? "bg-zinc-400/20" : "bg-zinc-400/10")} />
+
+            {/* Usage & Storage - Always second */}
+            <div className="h-[130px] pt-3 pb-3">
+              <h4 className="text-xs font-normal text-muted-foreground mb-2 uppercase tracking-wider">
+                Usage & Storage
+              </h4>
+              <ul className="space-y-2">
+                {tier.features["Usage & Storage"]?.map((feature, featureIndex) => {
+                  const IconComponent = featureIcons[feature.icon] || Check;
+                  return (
+                    <li key={featureIndex} className="relative">
+                      <div className="flex items-center min-h-[20px]">
+                        <div className="mr-2 flex-shrink-0 flex items-center justify-center w-3.5 h-3.5">
+                          {feature.isCustom ? (
+                            <span className="inline-block w-1.5 h-1.5 bg-zinc-400 rounded-full" />
+                          ) : (
+                            <IconComponent className="size-3.5 text-blue-400" />
+                          )}
+                        </div>
+                        <span className={cn("font-medium text-xs", feature.isCustom && "text-muted-foreground")}>{feature.text}</span>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+            <div className={cn("h-px", tier.popular ? "bg-zinc-400/20" : "bg-zinc-400/10")} />
+
+            {/* Additional Features - Variable third section */}
+            <div className="h-[160px] pt-3 pb-3">
+              {tier.features["Security & Reliability"] && (
+                <>
+                  <h4 className="text-xs font-normal text-muted-foreground mb-2 uppercase tracking-wider">
+                    Security & Reliability
+                  </h4>
+                  <ul className="space-y-2">
+                    {tier.features["Security & Reliability"].map((feature, featureIndex) => {
+                      const IconComponent = featureIcons[feature.icon] || Check;
+                      return (
+                        <li key={featureIndex} className="relative">
+                          <div className="flex items-center min-h-[20px]">
+                            <div className="mr-2 flex-shrink-0">
+                              <IconComponent className="size-3.5 text-blue-400" />
+                            </div>
+                            <span className="font-medium text-xs">{feature.text}</span>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </>
+              )}
+              {tier.features["Advanced Features"] && (
+                <>
+                  <h4 className="text-xs font-normal text-muted-foreground mb-2 uppercase tracking-wider">
+                    Advanced Features
+                  </h4>
+                  <ul className="space-y-2">
+                    {tier.features["Advanced Features"].map((feature, featureIndex) => {
+                      const IconComponent = featureIcons[feature.icon] || Check;
+                      return (
+                        <li key={featureIndex} className="relative">
+                          <div className="flex items-center min-h-[20px]">
+                            <div className="mr-2 flex-shrink-0">
+                              <IconComponent className="size-3.5 text-blue-400" />
+                            </div>
+                            <span className="font-medium text-xs">{feature.text}</span>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </>
+              )}
+              {tier.features["Enterprise Features"] && (
+                <>
+                  <h4 className="text-xs font-normal text-muted-foreground mb-2 uppercase tracking-wider">
+                    Enterprise Features
+                  </h4>
+                  <ul className="space-y-2">
+                    {tier.features["Enterprise Features"].map((feature, featureIndex) => {
+                      const IconComponent = featureIcons[feature.icon] || Check;
+                      return (
+                        <li key={featureIndex} className="relative">
+                          <div className="flex items-center min-h-[20px]">
+                            <div className="mr-2 flex-shrink-0">
+                              <IconComponent className="size-3.5 text-blue-400" />
+                            </div>
+                            <span className="font-medium text-xs">{feature.text}</span>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </>
+              )}
+              {tier.features["Everything in Business"] && (
+                <>
+                  <h4 className="text-xs font-normal text-muted-foreground mb-2 uppercase tracking-wider">
+                    Everything in Business
+                  </h4>
+                  <ul className="space-y-2">
+                    {tier.features["Everything in Business"].map((feature, featureIndex) => {
+                      const IconComponent = featureIcons[feature.icon] || Check;
+                      return (
+                        <li key={featureIndex} className="relative">
+                          <div className="flex items-center min-h-[20px]">
+                            <div className="mr-2 flex-shrink-0">
+                              <IconComponent className="size-3.5 text-blue-400" />
+                            </div>
+                            <span className="font-medium text-xs">{feature.text}</span>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </>
+              )}
+            </div>
+            <div className={cn("h-px", tier.popular ? "bg-zinc-400/20" : "bg-zinc-400/10")} />
+
+            {/* Team & Support - Always last */}
+            <div className="h-[90px] pt-3">
+              <h4 className="text-xs font-normal text-muted-foreground mb-2 uppercase tracking-wider">
+                Team & Support
+              </h4>
+              <ul className="space-y-2">
+                {tier.features["Team & Support"]?.map((feature, featureIndex) => {
+                  const IconComponent = featureIcons[feature.icon] || Check;
+                  return (
+                    <li key={featureIndex} className="relative">
+                      <div className="flex items-center min-h-[20px]">
+                        <div className="mr-2 flex-shrink-0 flex items-center justify-center w-3.5 h-3.5">
+                          {feature.isCustom ? (
+                            <span className="inline-block w-1.5 h-1.5 bg-zinc-400 rounded-full" />
+                          ) : (
+                            <IconComponent className="size-3.5 text-blue-400" />
+                          )}
+                        </div>
+                        <span className={cn("font-medium text-xs", feature.isCustom && "text-muted-foreground")}>{feature.text}</span>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+              {tier.features["Enterprise Solutions"] && (
+                <>
+                  <div className={cn("h-px mt-3 mb-3", tier.popular ? "bg-zinc-400/20" : "bg-zinc-400/10")} />
+                  <h4 className="text-xs font-normal text-muted-foreground mb-2 uppercase tracking-wider">
+                    Enterprise Solutions
+                  </h4>
+                  <ul className="space-y-2">
+                    {tier.features["Enterprise Solutions"].map((feature, featureIndex) => {
+                      const IconComponent = featureIcons[feature.icon] || Check;
+                      return (
+                        <li key={featureIndex} className="relative">
+                          <div className="flex items-center min-h-[20px]">
+                            <div className="mr-2 flex-shrink-0">
+                              <IconComponent className="size-3.5 text-blue-400" />
+                            </div>
+                            <span className="font-medium text-xs">{feature.text}</span>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </>
+              )}
+            </div>
+          </div>
         </CardContent>
 
         <Button
@@ -459,10 +710,16 @@ function PricingTier({
             "w-full rounded-none shadow-none cursor-pointer",
             tier.popular
               ? "bg-blue-700 text-white hover:bg-gray-600"
+              : tier.enterprise
+              ? "bg-gradient-to-r from-zinc-800 to-zinc-700 text-white hover:from-zinc-700 hover:to-zinc-600"
               : "bg-muted text-foreground hover:bg-zinc-800/80"
           )}
           onClick={() => {
-            window.location.href = "/early-access";
+            if (tier.enterprise) {
+              window.location.href = "mailto:sales@servly.app?subject=Enterprise%20Plan%20Inquiry";
+            } else {
+              window.location.href = "/early-access";
+            }
           }}
         >
           {tier.cta}
@@ -499,7 +756,7 @@ export function Pricing() {
           <Tabs
             activeTab={billingCycle}
             setActiveTab={handleTabChange}
-            className="mx-auto w-full max-w-md cursor-pointer"
+            className="mx-auto w-full max-w-md cursor-pointer hidden"
           >
             {(activeTab) => (
               <TabsList>
@@ -513,7 +770,7 @@ export function Pricing() {
                     {tab.charAt(0).toUpperCase() + tab.slice(1)}
                     {tab === "yearly" && (
                       <span className="ml-2 text-xs font-medium text-green-400">
-                        (Save 25%)
+                        (2 months free)
                       </span>
                     )}
                   </TabsTrigger>
@@ -524,10 +781,15 @@ export function Pricing() {
         </div>
 
         {/* Desktop Grid */}
-        <div className="hidden lg:grid grid-cols-4">
-          {pricingData.map((tier, index) => (
+        <div className="hidden lg:grid grid-cols-5">
+          {pricingData.slice(0, 4).map((tier, index) => (
             <PricingTier key={index} tier={tier} billingCycle={billingCycle} />
           ))}
+          {/* Enterprise Plan with special styling */}
+          <div className="relative">
+            <PricingTier tier={pricingData[4]} billingCycle={billingCycle} />
+            <div className="absolute inset-0 bg-gradient-to-t from-zinc-900/5 to-transparent pointer-events-none" />
+          </div>
         </div>
 
         {/* Mobile/Tablet Carousel */}
