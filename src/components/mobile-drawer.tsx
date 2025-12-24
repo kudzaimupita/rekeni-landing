@@ -39,7 +39,7 @@ export function MobileDrawer() {
               onClick={() => window.location.replace("/")}
             />
           </Link>
-          <DrawerDescription>The world's first framework-agnostic design system platform.</DrawerDescription>
+          <DrawerDescription>The world&apos;s first framework-agnostic design system platform.</DrawerDescription>
         </DrawerHeader>
         <DrawerFooter>
           <Link

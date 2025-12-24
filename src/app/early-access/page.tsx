@@ -182,7 +182,7 @@ function EarlyAccessContent() {
             <AuroraText className="inline-block">Waitlist</AuroraText>
           </h1>
           <p className="text-base text-zinc-500 max-w-lg mx-auto">
-            Be among the first to experience the world's first framework-agnostic design system platform.
+            Be among the first to experience the world&apos;s first framework-agnostic design system platform.
             Build components once, run them everywhere.
           </p>
         </motion.div>
