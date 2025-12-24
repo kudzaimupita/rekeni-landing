@@ -1,49 +1,60 @@
 ---
 title: How Servly Works
 publishedAt: "2024-11-01"
-summary: How Servly's framework-agnostic runtime renders components natively in any framework.
+summary: Prop drilling in seconds. Generate styled components or use runtime. Your choice.
 author: "servlyapp"
 image: "/introducing.png"
 ---
 
-We're unveiling how **Servly** works differently—it doesn't just export components, it renders them natively in any framework. 🧠
+**Build visually. Ship everywhere.** Here's how Servly eliminates the frontend rewrite cycle. 🧠
 
-## The Design System Challenge
+## The Problem with Current Tools
 
-Current design system tools face critical limitations:
+- **Figma**: Creates mockups, not production components
+- **Storybook**: Documents components you've already built
+- **Component libraries**: Locked to a single framework
+- **Shadcn/UI**: Copy-paste, then maintain forever
 
-- Figma creates mockups, not production components
-- Storybook documents components you've already built
-- Component libraries are locked to a single framework
+You're always rebuilding. Always translating. Always out of sync.
 
-Servly breaks through these barriers, building components once and running them everywhere.
+## How Servly Changes Everything
 
-## How It Works
+### 1. Visual Component Builder
 
-### 1. Build Visually
+Open the Servly Builder and create components visually:
 
-Open the Servly Builder and create your component visually:
-- Drag-and-drop element placement
-- Real-time preview as you build
-- Responsive breakpoint support
-- Tailwind CSS integration
+- **Drag-and-drop** element placement
+- **Prop drilling visualization** in real-time
+- **State flow** you can actually see
+- **Responsive breakpoints** built-in
+- **Tailwind CSS** integration
 
-### 2. Publish to Registry
+**Prop drilling in seconds.** No more console.log debugging to trace where props go.
 
-Click publish to push your component to the central registry:
-- Semantic versioning (1.0.0, 1.1.0, etc.)
-- Version history with diffs
-- Rollback to any previous version
-- Organization-level sharing
+### 2. Choose Your Output
 
-### 3. Generate in Your Project
-
-Run the CLI to generate typed wrappers:
-
+**Generate Styled Components** (Static Code)
 ```bash
-npx servly init
-npx servly generate
+npx servly generate --output=static
 ```
+Get framework-specific code you own. React, Vue, Svelte—whatever you need.
+
+**Or Use Runtime** (Dynamic)
+```bash
+npx servly generate --output=runtime
+```
+< 5KB runtime that renders components on-demand. Update your registry, updates propagate everywhere.
+
+**Your workflow, your choice.**
+
+### 3. Publish to Universal Registry
+
+Click publish to push your component:
+
+- **Semantic versioning** (1.0.0, 1.1.0, etc.)
+- **Version history** with diffs
+- **Rollback** to any previous version
+- **Organization-level** sharing
 
 ### 4. Use Anywhere
 
@@ -63,29 +74,50 @@ import { Button } from './.servly';
 <Button variant="primary">Click me</Button>
 ```
 
+**Same component. Same props. Every framework.**
+
 ## The Technical Magic
 
-Behind the scenes, Servly:
+Behind the scenes:
 
-1. **Stores Universal Format**: Components are stored as a universal format—not React, not Vue, universal
-2. **Renders Natively**: Our runtime renders components natively in whatever framework you're using
-3. **Caches Locally**: Components are cached after first load for instant rendering
+1. **Universal Format**: Components stored as framework-agnostic definitions
+2. **Native Rendering**: Runtime renders natively in your framework—not iframes, not web components
+3. **Local Caching**: Components cached after first load for instant rendering
+4. **Full TypeScript**: Generated types, autocomplete, prop validation
 
 ## Framework Support
 
-| Framework | Package | Status |
-|-----------|---------|--------|
-| React | `@servlyadmin/runtime-react` | ✅ Stable |
-| Vue | `@servlyadmin/runtime-vue` | ✅ Stable |
-| Svelte | `@servlyadmin/runtime-svelte` | ✅ Stable |
-| Angular | `@servlyadmin/runtime-angular` | ✅ Stable |
-| Solid | `@servlyadmin/runtime-solid` | ✅ Stable |
+| Framework | Status | Runtime Size |
+|-----------|--------|--------------|
+| React | ✅ Stable | < 5KB |
+| Vue | ✅ Stable | < 5KB |
+| Svelte | ✅ Stable | < 5KB |
+| Angular | ✅ Stable | < 5KB |
+| Solid | ✅ Stable | < 5KB |
 
-## Performance
+## Quick Wins
 
-- Runtime is <5KB gzipped
-- Components are cached locally
-- Lazy loading by default
-- Tree-shaking friendly
+- **Prop drilling visualization**: See exactly where props flow
+- **Designer-friendly**: Drag-and-drop logic building
+- **AI-native**: Built-in context for Cursor, Copilot, Claude
+- **Framework insurance**: Switch stacks without rebuilding
+- **Version control**: Rollback any component, any time
+
+## Get Started in 5 Minutes
+
+```bash
+# 1. Install CLI
+npm install -g @servly/cli
+
+# 2. Initialize in your project
+npx servly init
+
+# 3. Generate components
+npx servly generate
+
+# 4. Import and use
+import { Button } from './.servly';
+```
 
 **One component. Every framework. Zero rebuilding.**
+

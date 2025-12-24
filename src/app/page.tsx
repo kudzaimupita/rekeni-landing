@@ -13,6 +13,7 @@ import { Showcase } from "@/components/sections/showcase";
 import { Statistics } from "@/components/sections/statistics";
 import { Testimonials } from "@/components/sections/testimonials";
 import { UseCases } from "@/components/sections/use-cases";
+import { ValueProps } from "@/components/sections/value-props";
 
 export default function Home() {
   return (
@@ -21,6 +22,7 @@ export default function Home() {
       <Hero />
       {/* <Showcase /> */}
       <Logos />
+      <ValueProps />
       <Examples />
       {/* <UseCases /> */}
       {/* <Features /> */}

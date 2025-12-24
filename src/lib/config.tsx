@@ -104,6 +104,66 @@ export const siteConfig = {
     cta: "Get Started Free",
     ctaDescription: "No credit card required.",
   },
+  // Marketing taglines and value props
+  taglines: {
+    primary: "The Design System You Can Actually Afford",
+    secondary: "Build once, evolve forever. Start with components, not compromises.",
+    alternatives: [
+      "Stop Rewriting Your Frontend",
+      "Design Systems Without the Designer Tax",
+      "Framework Divorce Insurance",
+    ],
+  },
+  valueProps: [
+    {
+      headline: "Framework Divorce Insurance",
+      description: "Switching from React to Vue? Your design system stays intact. Never rewrite your UI again.",
+    },
+    {
+      headline: "Modern by Default, Not by Refactor",
+      description: "Stay current with design trends without burning sprints on UI rewrites.",
+    },
+    {
+      headline: "No Designer? No Problem.",
+      description: "Professional-grade UI without the $120k/year designer. Set up once, scale infinitely.",
+    },
+    {
+      headline: "Setup Once, Grow Forever",
+      description: "Your components evolve with your stack, not despite it.",
+    },
+    {
+      headline: "Prop Drilling in Seconds",
+      description: "Visualize and manage component props with drag-and-drop. No more prop drilling nightmares.",
+    },
+    {
+      headline: "Generate Styled Components or Use Runtime",
+      description: "Choose your workflow—generate static code or use our lightweight runtime. Your call.",
+    },
+  ],
+  whyServly: [
+    "One component, every framework—React, Vue, Svelte, Angular, Solid",
+    "Visual prop drilling and state flow visualization",
+    "Designers can build component logic without code",
+    "Full TypeScript support with autocomplete",
+    "AI-native: works with Cursor, Copilot, and Claude",
+    "Semantic versioning and rollback",
+    "< 5KB runtime, cached locally",
+    "Never worry about framework migrations again",
+  ],
+  benefits: {
+    soloFounders: {
+      pain: "Design systems feel premature when I'm just validating",
+      solution: "Start with production-ready components. Add your design system later when it matters.",
+    },
+    smallTeams: {
+      pain: "We rewrite our frontend every 18 months",
+      solution: "Build once. We handle framework migrations.",
+    },
+    agencies: {
+      pain: "Every client project starts from scratch",
+      solution: "Your component library that works across all client stacks.",
+    },
+  },
   features: [
     {
       name: "Visual Component Builder",
