@@ -18,28 +18,28 @@ const featureOptions: FeatureOption[] = [
   {
     id: 1,
     img: AIFeature,
-    title: "Visual Builder",
-    description: "Drag and drop your UI while AI generates the backend, database schemas, and auth flows.",
+    title: "Visual Component Builder",
+    description: "Design components with a drag-and-drop interface. Real-time preview, responsive breakpoints, and Tailwind CSS support built-in.",
   },
   {
     id: 2,
     img: StyleFeature,
-    title: "Fine grain control",
+    title: "Framework Agnostic",
     description:
-      "Jump from visual to code anytime. Override AI outputs. Perfect every detail manually."
+      "One component runs in React, Vue, Svelte, Angular, and Solid. No rebuilding, no transpilation—native rendering everywhere."
   },
   {
     id: 3,
     img: BuilderFeature,
-    title: "Real-time Everything",
-    description: "WebSockets pre-configured. Build live dashboards and real-time chats without the setup."
+    title: "Universal Registry",
+    description: "Publish components with semantic versioning. Share across teams, track usage, and roll back anytime."
   },
   {
     id: 4,
     img: DatabaseFeature,
-    title: "Full Backend Tools",
+    title: "Full TypeScript Support",
     description:
-      "Design schemas, write controllers, manage APIs. Professional backend made accessible."
+      "Generate typed component wrappers with the CLI. Full autocomplete, prop validation, and AI context for modern IDEs."
   },
 ];
 

@@ -57,129 +57,95 @@ const pricingData = [
     price: { monthly: "$0", yearly: "$0" },
     frequency: { monthly: "month", yearly: "year" },
     description:
-      "Individual developers, learning, prototypes. Build with unlimited views.",
+      "Perfect for side projects, learning, and open source.",
     features: {
       "Core Resources": [
-        { text: "3 Apps", icon: "deployed" },
-        { text: "15 Controllers", icon: "controllers" },
-        { text: "5 Plugins", icon: "resources" },
+        { text: "10 Components", icon: "deployed" },
+        { text: "1,000 Renders/month", icon: "views" },
+        { text: "Public Components Only", icon: "resources" },
       ],
       "Usage & Storage": [
-        { text: "1 GB Storage", icon: "storage" },
-        { text: "10K API Calls", icon: "api" },
+        { text: "Community Support", icon: "support" },
+        { text: "1 Team Member", icon: "team" },
       ],
       "Team & Support": [
-        { text: "3 Team Members", icon: "team" },
-        { text: "Community Support", icon: "support" },
+        { text: "Basic Documentation", icon: "check" },
       ],
     },
     cta: "Start Free",
   },
   {
-    name: "Basic",
-    price: { monthly: "$19", yearly: "$190" },
+    name: "Pro",
+    price: { monthly: "$29", yearly: "$290" },
     frequency: { monthly: "month", yearly: "year" },
     description:
-      "Small teams starting production apps with backups and marketplace.",
+      "For freelancers, small teams, and startups.",
     features: {
       "Core Resources": [
-        { text: "5 Apps", icon: "deployed" },
-        { text: "75 Controllers", icon: "controllers" },
-        { text: "20 Plugins", icon: "resources" },
+        { text: "100 Components", icon: "deployed" },
+        { text: "50,000 Renders/month", icon: "views" },
+        { text: "Private Components", icon: "resources" },
       ],
       "Usage & Storage": [
-        { text: "5 GB Storage", icon: "storage" },
-        { text: "50K API Calls", icon: "api" },
-        { text: "AI Enabled", icon: "ai" },
-      ],
-      "Security & Reliability": [
-        { text: "Automated Backups", icon: "backups" },
+        { text: "5 Team Members", icon: "team" },
+        { text: "Analytics Dashboard", icon: "analytics" },
+        { text: "Custom Domains", icon: "domains" },
       ],
       "Team & Support": [
-        { text: "10 Team Members", icon: "team" },
         { text: "Email Support", icon: "support" },
       ],
     },
     popular: true,
-    cta: "Get Basic",
+    cta: "Get Pro",
   },
   {
-    name: "Pro",
-    price: { monthly: "$199", yearly: "$1,990" },
+    name: "Team",
+    price: { monthly: "$99", yearly: "$990" },
     frequency: { monthly: "month", yearly: "year" },
     description:
-      "Growing teams with multiple applications. Priority support & RBAC.",
+      "For growing teams, agencies, and mid-size companies.",
     features: {
       "Core Resources": [
-        { text: "15 Apps", icon: "deployed" },
-        { text: "300 Controllers", icon: "controllers" },
-        { text: "75 Plugins", icon: "resources" },
+        { text: "500 Components", icon: "deployed" },
+        { text: "500,000 Renders/month", icon: "views" },
+        { text: "Private Components", icon: "resources" },
       ],
       "Usage & Storage": [
-        { text: "25 GB Storage", icon: "storage" },
-        { text: "250K API Calls", icon: "api" },
-        { text: "AI Enabled", icon: "ai" },
+        { text: "20 Team Members", icon: "team" },
+        { text: "Advanced Analytics", icon: "analytics" },
       ],
       "Advanced Features": [
-        { text: "Unlimited Custom Domains", icon: "domains" },
-        { text: "Advanced Analytics", icon: "analytics" },
-        { text: "Role-Based Access Control", icon: "rbac" },
-      ],
-      "Team & Support": [
-        { text: "25 Team Members", icon: "team" },
-        { text: "Priority Support", icon: "support" },
-      ],
-    },
-    cta: "Go Pro",
-  },
-  {
-    name: "Business",
-    price: { monthly: "$599", yearly: "$5,990" },
-    frequency: { monthly: "month", yearly: "year" },
-    description:
-      "Large teams with enterprise features. SSO, audit logs, and more.",
-    features: {
-      "Core Resources": [
-        { text: "50 Apps", icon: "deployed" },
-        { text: "1,500 Controllers", icon: "controllers" },
-        { text: "300 Plugins", icon: "resources" },
-      ],
-      "Usage & Storage": [
-        { text: "100 GB Storage", icon: "storage" },
-        { text: "1M API Calls", icon: "api" },
-        { text: "AI Enabled", icon: "ai" },
-      ],
-      "Enterprise Features": [
-        { text: "SSO", icon: "sso" },
+        { text: "SSO Integration", icon: "sso" },
         { text: "Audit Logs", icon: "audit" },
       ],
       "Team & Support": [
-        { text: "100 Team Members", icon: "team" },
-        { text: "Phone & Video Support", icon: "support" },
+        { text: "Priority Support", icon: "support" },
       ],
     },
-    cta: "Get Business",
+    cta: "Get Team",
   },
   {
     name: "Enterprise",
     price: { monthly: "Custom", yearly: "Custom" },
     frequency: { monthly: "", yearly: "" },
     description:
-      "Custom requirements, dedicated support, and unlimited everything.",
+      "For large organizations and regulated industries.",
     features: {
       "Core Resources": [
-        { text: "Unlimited", icon: "deployed" },
+        { text: "Unlimited Components", icon: "deployed" },
+        { text: "Unlimited Renders", icon: "views" },
       ],
       "Usage & Storage": [
-        { text: "Custom", icon: "custom", isCustom: true },
+        { text: "Unlimited Team Members", icon: "team" },
+        { text: "Custom SLA", icon: "sla" },
       ],
       "Enterprise Features": [
-        { text: "Unlimited All", icon: "deployed" },
-        { text: "Custom Limits", icon: "custom", isCustom: true },
+        { text: "On-premise Option", icon: "ssl" },
+        { text: "Custom Integrations", icon: "resources" },
+        { text: "Training & Onboarding", icon: "support" },
       ],
       "Team & Support": [
-        { text: "Dedicated Rep", icon: "support" },
-        { text: "Custom", icon: "resources" },
+        { text: "Dedicated Support", icon: "support" },
       ],
     },
     enterprise: true,
@@ -416,15 +382,12 @@ function PricingCarousel({
       {/* Carousel Container - Constrained width */}
       <div className="w-full overflow-hidden border">
         <div
-          className={`flex ${
-            isDragging ? "cursor-grabbing select-none" : "cursor-grab"
-          } ${
-            isDragging ? "" : "transition-transform duration-500 ease-in-out"
-          }`}
+          className={`flex ${isDragging ? "cursor-grabbing select-none" : "cursor-grab"
+            } ${isDragging ? "" : "transition-transform duration-500 ease-in-out"
+            }`}
           style={{
-            transform: `translateX(calc(-${currentIndex * 80}% + ${
-              isDragging ? dragOffset : 0
-            }px))`,
+            transform: `translateX(calc(-${currentIndex * 80}% + ${isDragging ? dragOffset : 0
+              }px))`,
           }}
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
@@ -711,8 +674,8 @@ function PricingTier({
             tier.popular
               ? "bg-blue-700 text-white hover:bg-gray-600"
               : tier.enterprise
-              ? "bg-gradient-to-r from-zinc-800 to-zinc-700 text-white hover:from-zinc-700 hover:to-zinc-600"
-              : "bg-muted text-foreground hover:bg-zinc-800/80"
+                ? "bg-gradient-to-r from-zinc-800 to-zinc-700 text-white hover:from-zinc-700 hover:to-zinc-600"
+                : "bg-muted text-foreground hover:bg-zinc-800/80"
           )}
           onClick={() => {
             if (tier.enterprise) {
@@ -748,9 +711,8 @@ export function Pricing() {
             </h2>
 
             <p className="mt-6 text-md text-balance text-muted-foreground">
-              Choose an affordable plan thats packed with the best features for
-              rapid development, complex workflows, and production-grade
-              infrastructure.
+              Choose an affordable plan that scales with your design system needs.
+              Start free, upgrade as you grow.
             </p>
           </div>
           <Tabs
@@ -781,15 +743,10 @@ export function Pricing() {
         </div>
 
         {/* Desktop Grid */}
-        <div className="hidden lg:grid grid-cols-5">
-          {pricingData.slice(0, 4).map((tier, index) => (
+        <div className="hidden lg:grid grid-cols-4">
+          {pricingData.map((tier, index) => (
             <PricingTier key={index} tier={tier} billingCycle={billingCycle} />
           ))}
-          {/* Enterprise Plan with special styling */}
-          <div className="relative">
-            <PricingTier tier={pricingData[4]} billingCycle={billingCycle} />
-            <div className="absolute inset-0 bg-gradient-to-t from-zinc-900/5 to-transparent pointer-events-none" />
-          </div>
         </div>
 
         {/* Mobile/Tablet Carousel */}

@@ -17,72 +17,72 @@ export const showcaseImages = [
         id: "image1",
         url: image1,
         name: "Chronos",
-        category: "E-commerce"
+        category: "E-commerce Components"
     },
     {
         id: "image2",
         url: image2,
         name: "Timeless Elegance",
-        category: "E-commerce"
+        category: "Product Cards"
     },
     {
         id: "image3",
         url: image3,
         name: "Plant Care Tracker",
-        category: "Schedulers"
+        category: "Dashboard Components"
     },
     {
         id: "image4",
         url: image4,
         name: "Team Connect",
-        category: "Collaboration"
+        category: "Collaboration UI"
     },
     {
         id: "image5",
         url: image5,
         name: "Invoice Master",
-        category: "Finance"
+        category: "Data Tables"
     },
     {
         id: "image6",
         url: image17,
         name: "The Basement",
-        category: "CRM"
+        category: "Navigation Components"
     },
     {
         id: "image7",
         url: image18,
         name: "Nordic Brew",
-        category: "Landing"
+        category: "Hero Sections"
     },
     {
         id: "image8",
         url: image19,
         name: "Travel Memories",
-        category: "Photography Blog"
+        category: "Card Layouts"
     },
     {
         id: "image9",
         url: image20,
         name: "My Learning Progress",
-        category: "Education"
+        category: "Progress Components"
     },
     {
         id: "image10",
         url: image21,
         name: "Archiform",
-        category: "Portfolio"
+        category: "Portfolio Grids"
     },
     {
         id: "image11",
         url: image22,
         name: "Inventory Pro",
-        category: "Operations"
+        category: "Table Components"
     },
     {
         id: "image12",
         url: image23,
         name: "Support Desk",
-        category: "Customer Service"
+        category: "Form Components"
     }
 ]

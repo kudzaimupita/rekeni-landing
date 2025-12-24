@@ -1,64 +1,91 @@
 ---
-title: How Servly?
+title: How Servly Works
 publishedAt: "2024-11-01"
-summary: How Servly's AI understands what developers need and builds it—without the code.
+summary: How Servly's framework-agnostic runtime renders components natively in any framework.
 author: "servlyapp"
 image: "/introducing.png"
 ---
 
-We're unveiling how **Servly's AI** works differently—it doesn't just generate components, it understands architecture, builds complete systems, and thinks like a senior developer. 🧠
+We're unveiling how **Servly** works differently—it doesn't just export components, it renders them natively in any framework. 🧠
 
-## The AI Challenge in No-Code
+## The Design System Challenge
 
-Current AI builders face critical limitations:
+Current design system tools face critical limitations:
 
-- Generate pretty UI but can't handle backend logic
-- Create simple forms but fail at complex workflows
-- Suggest basic features but miss production requirements
+- Figma creates mockups, not production components
+- Storybook documents components you've already built
+- Component libraries are locked to a single framework
 
-Servly's AI breaks through these barriers, building full-stack applications with the complexity developers expect.
+Servly breaks through these barriers, building components once and running them everywhere.
 
-## How Our AI Thinks
+## How It Works
 
-1. **Understands Context**: Describe a "customer portal" and it knows you need auth, role management, and data isolation
-2. **Builds Complete Systems**: AI doesn't just place buttons—it creates controllers, data models, and API connections
-3. **Handles Edge Cases**: Automatic error handling, validation logic, and fallback states built in
+### 1. Build Visually
 
-## AI Capabilities That Matter
+Open the Servly Builder and create your component visually:
+- Drag-and-drop element placement
+- Real-time preview as you build
+- Responsive breakpoint support
+- Tailwind CSS integration
 
-- **Full-Stack Generation**: Describe your app, get frontend + backend + database schema instantly
-- **Business Logic Comprehension**: "If payment fails, retry 3 times then email admin"—it just works
-- **Real-time Awareness**: Mention "live updates" and WebSocket connections appear automatically
-- **Smart Data Modeling**: AI infers relationships, validations, and indexes from your description
-- **Production Thinking**: Rate limiting, caching, and security considerations built into every suggestion
+### 2. Publish to Registry
 
-## Real Examples, Real Power
+Click publish to push your component to the central registry:
+- Semantic versioning (1.0.0, 1.1.0, etc.)
+- Version history with diffs
+- Rollback to any previous version
+- Organization-level sharing
 
-> "I told Servly to build an inventory system with low-stock alerts. It created the data model, real-time dashboard, notification system, and even added predictive ordering suggestions." - Lisa Park, Operations Director
+### 3. Generate in Your Project
 
-What our AI actually builds:
+Run the CLI to generate typed wrappers:
 
-| You Say              | AI Builds                                               |
-| -------------------- | ------------------------------------------------------- |
-| "User dashboard"     | Auth system, role management, personal data views       |
-| "Booking system"     | Calendar logic, availability checks, confirmation flows |
-| "Team collaboration" | Real-time sync, permissions, activity tracking          |
-| "Payment processing" | Secure forms, webhook handlers, receipt generation      |
+```bash
+npx servly init
+npx servly generate
+```
+
+### 4. Use Anywhere
+
+Import and use like native components:
+
+```tsx
+// React
+import { Button } from './.servly';
+<Button variant="primary">Click me</Button>
+
+// Vue
+import { Button } from './.servly';
+<Button variant="primary">Click me</Button>
+
+// Svelte
+import { Button } from './.servly';
+<Button variant="primary">Click me</Button>
+```
 
 ## The Technical Magic
 
-Behind the scenes, Servly's AI:
+Behind the scenes, Servly:
 
-1. **Parses Intent**: Natural language → technical requirements
-2. **Architects Solutions**: Optimal database design and API structure
-3. **Generates Infrastructure**: Complete with error handling and scale considerations
+1. **Stores Universal Format**: Components are stored as a universal format—not React, not Vue, universal
+2. **Renders Natively**: Our runtime renders components natively in whatever framework you're using
+3. **Caches Locally**: Components are cached after first load for instant rendering
 
-## Try It Yourself
+## Framework Support
 
-See the difference AI makes:
+| Framework | Package | Status |
+|-----------|---------|--------|
+| React | `@servlyadmin/runtime-react` | ✅ Stable |
+| Vue | `@servlyadmin/runtime-vue` | ✅ Stable |
+| Svelte | `@servlyadmin/runtime-svelte` | ✅ Stable |
+| Angular | `@servlyadmin/runtime-angular` | ✅ Stable |
+| Solid | `@servlyadmin/runtime-solid` | ✅ Stable |
 
-1. Describe any complex application
-2. Watch AI build the complete system
-3. Deploy to production immediately
+## Performance
 
-**AI that builds like you think.**
+- Runtime is <5KB gzipped
+- Components are cached locally
+- Lazy loading by default
+- Tree-shaking friendly
+
+**One component. Every framework. Zero rebuilding.**

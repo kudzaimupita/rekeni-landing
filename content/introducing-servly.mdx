@@ -1,57 +1,72 @@
 ---
 title: Introducing Servly
 publishedAt: "2025-07-31"
-summary: Introducing Servly, the full-stack builder where visual meets code, AI meets control, and ideas meet production.
+summary: Introducing Servly, the world's first framework-agnostic design system platform. Build once, run anywhere.
 author: "servlyapp"
 image: "/introducing.png"
 ---
 
-We're excited to unveil **Servly**, a revolutionary full-stack platform that breaks the boundaries between no-code simplicity and professional development power. 🚀
+We're excited to unveil **Servly**, the world's first framework-agnostic design system platform. 🚀
 
-## The Challenge We're Addressing
+## The Problem We're Solving
 
-In today's development landscape, builders face an impossible choice:
+Design systems are broken. Your designers work in Figma. Your developers rebuild everything in code. React team uses one implementation. Vue team builds another. Angular? Start from scratch.
 
-- No-code tools that hit walls when you need custom logic
-- Traditional coding that takes weeks to ship simple features
-- AI tools that generate code you can't control or understand
+Every component exists in 3 places:
+- Figma (design)
+- Storybook (documentation)
+- Your codebase (implementation)
 
-Servly eliminates these trade-offs, offering a platform where visual building, AI assistance, and code control work in perfect harmony.
+They're never in sync. Updates take weeks. Consistency is a myth.
 
-## Our Mission
+**There has to be a better way.**
 
-1. **Ship at the Speed of Thought**: From idea to live app in minutes, not months
-2. **Never Hit Limits**: Start visual, go deep with code whenever you need
-3. **Build Like You Have a Team**: AI handles the boilerplate, you handle the vision
+## The Solution: Servly
+
+Servly is the first platform where your design system lives in one place and runs everywhere.
+
+```
+One Source of Truth → Every Framework → Every App
+```
+
+Build components visually. Publish to a central registry. Render in React, Vue, Svelte, Angular, or Solid with a single line of code.
+
+No Figma exports. No code handoff. No rebuilding for each framework.
+
+**Just components that work.**
 
 ## Core Capabilities
 
-- **Visual Builder with AI Brain**: Drag-and-drop UI that generates production-ready backends
-- **Real-time Everything**: WebSockets baked in—build live dashboards and collaborative apps
-- **Instant Code Access**: Switch from visual to code editor with one click
-- **Full Backend Power**: Design schemas, write controllers, manage APIs—all included
-- **Dev → Deploy Pipeline**: Local sandbox to production with built-in environments
+- **Visual Component Builder**: Drag-and-drop component creation with real-time preview
+- **Universal Registry**: Versioned component storage with semantic versioning
+- **Framework Agnostic Runtime**: Native rendering in React, Vue, Svelte, Angular, and Solid
+- **Developer CLI**: Generate typed components in your codebase with full TypeScript support
+- **AI-Native Development**: Built-in context generation for Cursor, Copilot, and Claude
 
 ## Why Servly Stands Out
 
-"Servly let us build what usually takes a dev team. We shipped our real-time analytics dashboard in two days." - Sarah Chen, Founder of DataFlow
+| Feature | Servly | Storybook | Bit | Figma |
+|---------|--------|-----------|-----|-------|
+| Visual Builder | ✅ | ❌ | ❌ | ✅ |
+| Component Registry | ✅ | ❌ | ✅ | ❌ |
+| Multi-Framework | ✅ | ❌ | ✅ | ❌ |
+| Runtime Rendering | ✅ | ❌ | ❌ | ❌ |
+| TypeScript Generation | ✅ | ❌ | ✅ | ❌ |
 
-We're not just another builder. Here's the difference:
+## Get Started in 5 Minutes
 
-| Feature            | Servly | No-Code Tools | Traditional Dev |
-| ------------------ | ------ | ------------- | --------------- |
-| Visual Building    | ✅     | ✅            | ❌              |
-| Full Code Access   | ✅     | ❌            | ✅              |
-| AI Assistance      | ✅     | ❌            | ❌              |
-| Real-time Built-in | ✅     | ❌            | ❌              |
-| Production Scale   | ✅     | ❌            | ✅              |
+1. Sign up at servly.app
+2. Open the Builder and create your first component
+3. Click "Publish" to push to the registry
+4. Run `npx servly generate` in your project
+5. Import and use your component
 
-## Start Building Today
+```tsx
+import { Button } from './.servly';
 
-Getting started with Servly is instant:
+<Button variant="primary">Click me</Button>
+```
 
-1. Sign up and open the visual builder
-2. Describe your app or drag your first component
-3. Deploy to production in minutes
+Same component. Same props. Every framework.
 
-**The vibe is real. So is the backend.**
+**Design once. Run anywhere.**

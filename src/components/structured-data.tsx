@@ -6,7 +6,7 @@ export function StructuredData() {
     "url": "https://servly.app",
     "logo": "https://servly.app/favicon.png",
     "image": "https://servly.app/og.png",
-    "description": "AI-powered visual development platform for building production-ready web applications",
+    "description": "The world's first framework-agnostic design system platform. Build UI components visually, publish to a central registry, and render them in React, Vue, Svelte, Angular, or Solid with full TypeScript support.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Web",
     "offers": {
@@ -36,8 +36,9 @@ export function StructuredData() {
       }
     },
     "sameAs": [
-      "https://twitter.com/servly",
-      "https://linkedin.com/company/servly"
+      "https://twitter.com/servly_app",
+      "https://linkedin.com/company/servlyapp",
+      "https://github.com/servlyapp"
     ]
   };
 

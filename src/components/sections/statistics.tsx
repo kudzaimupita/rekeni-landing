@@ -7,18 +7,18 @@ import Link from "next/link";
 
 const stats = [
   {
-    title: "<4 min",
-    subtitle: "Deployments",
+    title: "5+",
+    subtitle: "Frameworks Supported",
     icon: <Icons.github className="h-5 w-5" />,
   },
   {
-    title: "100+",
-    subtitle: "Components in library",
+    title: "<5KB",
+    subtitle: "Runtime Size (gzipped)",
     icon: <Icons.discord className="h-5 w-5" />,
   },
   {
-    title: "50+",
-    subtitle: "Per application",
+    title: "100%",
+    subtitle: "TypeScript Coverage",
     icon: <Icons.npm className="h-5 w-5" />,
   },
 ];

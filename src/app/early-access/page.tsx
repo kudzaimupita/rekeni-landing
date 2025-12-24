@@ -141,7 +141,7 @@ function EarlyAccessContent() {
     <Section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Tracking Debugger (only in development) */}
       {process.env.NODE_ENV === 'development' && <TrackingDebugger />}
-      
+
       {/* Background image */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -182,8 +182,8 @@ function EarlyAccessContent() {
             <AuroraText className="inline-block">Waitlist</AuroraText>
           </h1>
           <p className="text-base text-zinc-500 max-w-lg mx-auto">
-            Be among the first to experience the future of AI Web development.
-            Get early access to Servly and shape the product with us.
+            Be among the first to experience the world's first framework-agnostic design system platform.
+            Build components once, run them everywhere.
           </p>
         </motion.div>
 
@@ -197,130 +197,130 @@ function EarlyAccessContent() {
             >
               <div className="bg-zinc-900/50 backdrop-blur-lg rounded-2xl p-8 border border-zinc-800">
                 <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="firstName" className="text-xs text-zinc-300 mb-2  block">
+                        First Name
+                      </Label>
+                      <Input
+                        id="firstName"
+                        name="firstName"
+                        value={formData.firstName}
+                        onChange={handleChange}
+                        placeholder="John"
+                        required
+                        className="bg-zinc-800/50 border-zinc-700 text-xs text-zinc-100 placeholder:text-zinc-500"
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="lastName" className="text-xs text-zinc-300 mb-2  block">
+                        Last Name
+                      </Label>
+                      <Input
+                        id="lastName"
+                        name="lastName"
+                        value={formData.lastName}
+                        onChange={handleChange}
+                        placeholder="Doe"
+                        required
+                        className="bg-zinc-800/50 border-zinc-700 text-xs text-zinc-100 placeholder:text-zinc-500"
+                      />
+                    </div>
+                  </div>
+
                   <div className="space-y-2">
-                    <Label htmlFor="firstName" className="text-xs text-zinc-300 mb-2  block">
-                      First Name
+                    <Label htmlFor="email" className="text-xs text-zinc-300 mb-2  block">
+                      Email
                     </Label>
                     <Input
-                      id="firstName"
-                      name="firstName"
-                      value={formData.firstName}
+                      id="email"
+                      name="email"
+                      type="email"
+                      value={formData.email}
                       onChange={handleChange}
-                      placeholder="John"
+                      placeholder="john@example.com"
                       required
-                      className="bg-zinc-800/50 border-zinc-700 text-xs text-zinc-100 placeholder:text-zinc-500"
+                      className="bg-zinc-800/50 border-zinc-700 text-zinc-100 placeholder:text-zinc-500"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="lastName" className="text-xs text-zinc-300 mb-2  block">
-                      Last Name
+                    <Label htmlFor="company" className="text-xs text-zinc-300 mb-2  block">
+                      Company
                     </Label>
                     <Input
-                      id="lastName"
-                      name="lastName"
-                      value={formData.lastName}
+                      id="company"
+                      name="company"
+                      value={formData.company}
                       onChange={handleChange}
-                      placeholder="Doe"
+                      placeholder="Acme Inc."
                       required
-                      className="bg-zinc-800/50 border-zinc-700 text-xs text-zinc-100 placeholder:text-zinc-500"
+                      className="bg-zinc-800/50 border-zinc-700 text-zinc-100 placeholder:text-zinc-500"
                     />
                   </div>
-                </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="email" className="text-xs text-zinc-300 mb-2  block">
-                    Email
-                  </Label>
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="john@example.com"
-                    required
-                    className="bg-zinc-800/50 border-zinc-700 text-zinc-100 placeholder:text-zinc-500"
-                  />
-                </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="source" className="text-xs text-zinc-300 mb-2  block">
+                      How did you hear about us?
+                    </Label>
+                    <Select value={formData.source} onValueChange={handleSelectChange}>
+                      <SelectTrigger className="bg-zinc-800/50 border-zinc-700 text-xs text-zinc-100 focus:ring-2 focus:ring-zinc-600">
+                        <SelectValue placeholder="Select an option" />
+                      </SelectTrigger>
+                      <SelectContent className="bg-zinc-900 border-zinc-800">
+                        {sourceOptions.slice(1).map((option) => (
+                          <SelectItem
+                            key={option.value}
+                            value={option.value}
+                            className="text-zinc-100 focus:bg-zinc-800 focus:text-zinc-100"
+                          >
+                            {option.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="company" className="text-xs text-zinc-300 mb-2  block">
-                    Company
-                  </Label>
-                  <Input
-                    id="company"
-                    name="company"
-                    value={formData.company}
-                    onChange={handleChange}
-                    placeholder="Acme Inc."
-                    required
-                    className="bg-zinc-800/50 border-zinc-700 text-zinc-100 placeholder:text-zinc-500"
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="source" className="text-xs text-zinc-300 mb-2  block">
-                    How did you hear about us?
-                  </Label>
-                  <Select value={formData.source} onValueChange={handleSelectChange}>
-                    <SelectTrigger className="bg-zinc-800/50 border-zinc-700 text-xs text-zinc-100 focus:ring-2 focus:ring-zinc-600">
-                      <SelectValue placeholder="Select an option" />
-                    </SelectTrigger>
-                    <SelectContent className="bg-zinc-900 border-zinc-800">
-                      {sourceOptions.slice(1).map((option) => (
-                        <SelectItem
-                          key={option.value}
-                          value={option.value}
-                          className="text-zinc-100 focus:bg-zinc-800 focus:text-zinc-100"
-                        >
-                          {option.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                {error && (
-                  <p className="text-red-400 text-xs text-center">{error}</p>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={isLoading}
-                  className={cn(
-                    buttonVariants({ variant: "default" }),
-                    "w-full bg-white text-zinc-900 hover:bg-zinc-100 font-semibold py-3 rounded-xl flex items-center justify-center gap-2 transition-all",
-                    isLoading && "opacity-70 cursor-not-allowed"
+                  {error && (
+                    <p className="text-red-400 text-xs text-center">{error}</p>
                   )}
-                >
-                  {isLoading ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      Joining...
-                    </>
-                  ) : (
-                    <>
-                      Join Waitlist
-                      <RxArrowRight className="w-4 h-4" />
-                    </>
-                  )}
-                </button>
 
-                <p className="text-xs text-zinc-500 text-center">
-                  By joining, you agree to receive updates about Servly. You
-                  can unsubscribe at any time.
-                </p>
-              </form>
-              <BorderBeam
-                size={200}
-                duration={12}
-                colorFrom="#ffaa40"
-                colorTo="#9c40ff"
-                borderWidth={1.5}
-              />
-            </div>
+                  <button
+                    type="submit"
+                    disabled={isLoading}
+                    className={cn(
+                      buttonVariants({ variant: "default" }),
+                      "w-full bg-white text-zinc-900 hover:bg-zinc-100 font-semibold py-3 rounded-xl flex items-center justify-center gap-2 transition-all",
+                      isLoading && "opacity-70 cursor-not-allowed"
+                    )}
+                  >
+                    {isLoading ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        Joining...
+                      </>
+                    ) : (
+                      <>
+                        Join Waitlist
+                        <RxArrowRight className="w-4 h-4" />
+                      </>
+                    )}
+                  </button>
+
+                  <p className="text-xs text-zinc-500 text-center">
+                    By joining, you agree to receive updates about Servly. You
+                    can unsubscribe at any time.
+                  </p>
+                </form>
+                <BorderBeam
+                  size={200}
+                  duration={12}
+                  colorFrom="#ffaa40"
+                  colorTo="#9c40ff"
+                  borderWidth={1.5}
+                />
+              </div>
             </motion.div>
           </EngagementTracker>
         ) : (

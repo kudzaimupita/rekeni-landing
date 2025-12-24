@@ -4,44 +4,46 @@ import { Section } from "@/components/section";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import {
-  FiUsers,
-  FiBarChart2,
+  SiReact,
+  SiVuedotjs,
+  SiSvelte,
+  SiAngular,
+  SiSolid,
+  SiTypescript,
+} from "react-icons/si";
+import {
+  FiBox,
+  FiLayers,
   FiPackage,
-  FiCheckSquare,
-  FiUser,
-  FiHeadphones,
-  FiTrendingUp,
-  FiMail,
-  FiFolder,
-  FiMessageCircle,
-  FiFileText,
-  FiCreditCard
+  FiCode,
+  FiZap,
+  FiGlobe,
 } from "react-icons/fi";
 
-const companies = [
-  { icon: FiUsers, text: "CRM System" },
-  { icon: FiBarChart2, text: "Analytics" },
-  { icon: FiPackage, text: "Inventory" },
-  { icon: FiCheckSquare, text: "Project Tracker" },
-  { icon: FiUser, text: "HR Portal" },
-  { icon: FiHeadphones, text: "Support Desk" },
+const frameworks = [
+  { icon: SiReact, text: "React" },
+  { icon: SiVuedotjs, text: "Vue" },
+  { icon: SiSvelte, text: "Svelte" },
+  { icon: SiAngular, text: "Angular" },
+  { icon: SiSolid, text: "Solid" },
+  { icon: SiTypescript, text: "TypeScript" },
 ];
 
-const companies2 = [
-  { icon: FiTrendingUp, text: "Sales Pipeline" },
-  { icon: FiMail, text: "Email Tool" },
-  { icon: FiFolder, text: "File Manager" },
-  { icon: FiMessageCircle, text: "Team Chat" },
-  { icon: FiFileText, text: "Reports" },
-  { icon: FiCreditCard, text: "Billing" },
+const features = [
+  { icon: FiBox, text: "Components" },
+  { icon: FiLayers, text: "Design Tokens" },
+  { icon: FiPackage, text: "Registry" },
+  { icon: FiCode, text: "CLI Tools" },
+  { icon: FiZap, text: "Instant Updates" },
+  { icon: FiGlobe, text: "Any Framework" },
 ];
 
 export function Logos() {
-  const [currentSet, setCurrentSet] = useState(companies);
+  const [currentSet, setCurrentSet] = useState(frameworks);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentSet((prev) => (prev === companies ? companies2 : companies));
+      setCurrentSet((prev) => (prev === frameworks ? features : frameworks));
     }, 5000);
 
     return () => clearInterval(interval);
@@ -51,7 +53,7 @@ export function Logos() {
     <Section id="logos">
       <div className="border-x border-t">
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6">
-          {companies.map((_, idx) => {
+          {frameworks.map((_, idx) => {
             const item = currentSet[idx];
             const IconComponent = item.icon;
 
