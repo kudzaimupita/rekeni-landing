@@ -97,10 +97,10 @@ export const siteConfig = {
     linkedin: "https://www.linkedin.com/company/servlyapp",
   },
   hero: {
-    title: "Design once.",
-    titleExt: "Run anywhere.",
+    title: "One registry.",
+    titleExt: "Every framework.",
     description:
-      "Build components visually, publish to a universal registry, render in any framework. Full TypeScript support.",
+      "Build visually. Publish once. Render anywhere. AI-native. Full TypeScript. Semantic versioning built-in.",
     cta: "Get Started Free",
     ctaDescription: "No credit card required.",
   },

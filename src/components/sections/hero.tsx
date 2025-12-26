@@ -35,7 +35,7 @@ function HeroPill() {
           BETA
         </div>
         <p className="text-sm font-normal text-zinc-300 sm:text-base md:text-base lg:text-sm">
-          Introducing Servly
+          World's first universal component registry
         </p>
         <RxArrowRight className="w-4 h-4 mr-2" size={12} />
         {/* <svg
