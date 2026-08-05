@@ -1,11 +1,11 @@
 import { Footer } from "@/components/sections/footer";
 import { Header } from "@/components/sections/header";
 
-interface MarketingLayoutProps {
+export default function MarketingLayout({
+  children,
+}: {
   children: React.ReactNode;
-}
-
-export default async function Layout({ children }: MarketingLayoutProps) {
+}) {
   return (
     <>
       <Header />

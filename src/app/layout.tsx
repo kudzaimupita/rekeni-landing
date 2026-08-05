@@ -1,6 +1,5 @@
 import { TailwindIndicator } from "@/components/tailwind-indicator";
 import { ThemeProvider } from "@/components/theme-provider";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { GlobalProtection } from "@/components/global-protection";
 import { StructuredData } from "@/components/structured-data";
 import { LinkedInInsight } from "@/components/linkedin-insight";
@@ -20,7 +19,7 @@ export const metadata: Metadata = constructMetadata({
 });
 
 export const viewport: Viewport = {
-  colorScheme: "dark",
+  colorScheme: "light dark",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "white" },
     { media: "(prefers-color-scheme: dark)", color: "black" },
@@ -53,8 +52,9 @@ export default function RootLayout({
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="light"
           enableSystem={false}
+          disableTransitionOnChange
         >
           <Suspense fallback={null}>
             <SessionProvider enabled={true}>
@@ -62,7 +62,6 @@ export default function RootLayout({
               <GlobalProtection />
               {children}
               <CookieConsent />
-              <ThemeToggle />
               <TailwindIndicator />
             </SessionProvider>
           </Suspense>

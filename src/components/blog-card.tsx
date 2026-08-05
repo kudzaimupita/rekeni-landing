@@ -13,7 +13,7 @@ export default function BlogCard({
   return (
     <Link
       href={`/blog/${data.slug}`}
-      className="transition-colors p-4 last:border-b-0 lg:border-r last:lg:border-r-0 border-b border-border lg:border-b-0"
+      className="transition-colors px-8 py-10 block h-full border-b lg:border-b-0 lg:border-r last:lg:border-r-0 hover:bg-secondary/40"
     >
       {data.image && (
         <Image

@@ -160,7 +160,7 @@ export function Card1() {
                 <div className="h-2 w-20 rounded-full bg-slate-400/50"></div>
                 <div className="h-2 w-48 rounded-full bg-slate-400/50"></div>
                 <div className="text-xs text-neutral-500">
-                  Auto-sync UI components
+                  Live device sync
                 </div>
               </div>
             </motion.div>
@@ -168,11 +168,11 @@ export function Card1() {
         </div>
         <div className="flex flex-col gap-y-1 px-5 pb-4 items-start w-full">
           <h2 className="font-semibold tracking-tight text-lg">
-            Design Living Interfaces
+            Command Living Hardware
           </h2>
           <p className="text-sm text-muted-foreground">
-            Build dashboards that update instantly, chats that flow naturally,
-            and experiences that feel alive with websockets.
+            Dashboards that update instantly, loads that switch on demand, and
+            spaces that feel alive with live MQTT.
           </p>
         </div>
       </motion.div>
@@ -294,11 +294,11 @@ const Card2 = () => {
         </div>
         <div className="flex flex-col gap-y-1 px-5 pb-4 items-start w-full">
           <h2 className="font-semibold tracking-tight text-lg">
-            Orchestrate Complex Logic
+            Orchestrate Site Logic
           </h2>
           <p className="text-sm text-muted-foreground">
-            Wire internal workflows to external APIs with branching logic that
-            handles edge cases your competitors can&apos;t.
+            Wire sensors, relays, and meters into automations that handle edge
+            cases your competitors can&apos;t.
           </p>
         </div>
       </motion.div>
@@ -342,11 +342,11 @@ const Card3 = () => {
         </div>
         <div className="flex flex-col gap-y-1 px-5 pb-4 items-start w-full">
           <h2 className="font-semibold tracking-tight text-lg">
-            Shape Production Data
+            Shape Production Energy
           </h2>
           <p className="text-sm text-muted-foreground">
-            Model your data architecture locally, test safely in sandboxes, then
-            deploy to production with confidence.
+            Model circuits locally, validate metering in sandboxes, then deploy
+            to production with confidence.
           </p>
         </div>
       </div>

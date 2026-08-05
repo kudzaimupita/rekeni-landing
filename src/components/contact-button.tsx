@@ -14,16 +14,16 @@ export function ContactButton({ className, children }: ContactButtonProps) {
   const [copied, setCopied] = useState(false);
 
   const email = "support@servly.app";
-  const subject = "Product Inquiry - Request for Information";
-  const body = `Hi Servly Team,
+  const subject = "Product Inquiry - Rekeni Hardware";
+  const body = `Hi Rekeni Team,
 
-I hope this email finds you well. I am reaching out to inquire about your product and would appreciate more information regarding:
+I hope this email finds you well. I am reaching out to inquire about your next-generation hardware platform and would appreciate more information regarding:
 
-- Features and capabilities
-- Pricing options
-- Implementation process
+- Hardware lineup and capabilities
+- Deployment and integration options
+- Deployment / installation process
 
-I would be happy to schedule a call to discuss how your solution might fit our needs.
+I would be happy to schedule a call to discuss how Rekeni might fit our needs.
 
 Thank you for your time and I look forward to hearing from you.
 

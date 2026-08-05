@@ -1,51 +1,50 @@
 "use client";
 
-import { Icons } from "@/components/icons";
 import { MobileDrawer } from "@/components/mobile-drawer";
-import { buttonVariants } from "@/components/ui/button";
-import { easeInOutCubic } from "@/lib/animation";
-import { siteConfig } from "@/lib/config";
+import { DesktopMegaNav } from "@/components/site-mega-nav";
+import { RekeniWordmark } from "@/components/rekeni-wordmark";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
-import { AnimatePresence, motion, useAnimation } from "framer-motion";
 import Link from "next/link";
-import Image from "next/image";
-import { useEffect, useState } from "react";
+
+const navLink =
+  "text-[13px] text-muted-foreground hover:text-foreground transition-colors tracking-tight";
 
 export function Header() {
   return (
-    <header className="sticky top-0 h-[var(--header-height)] z-50 p-0 bg-background/60 backdrop-blur">
-      <div className="flex justify-between items-center container mx-auto p-2 px-6">
-        <Link
-          href="/"
-          title="servly-logo"
-          className="relative mr-6 flex items-center space-x-2 mt-2"
-        >
-          <Image
-            src="https://studio.servly.app/servly-logo-blue.svg"
-            alt="servly logo"
-            className="h-7 w-auto"
-            width={100}
-            height={28}
-            onClick={() => window.location.replace("/")}
-          />
-        </Link>
-        <div className="hidden lg:block">
-          <Link
-            href="/early-access"
-            className={cn(
-              buttonVariants({ variant: "default" }),
-              "h-8 text-white rounded-xl group tracking-tight font-medium hover:bg-zinc-800 transition-colors"
-            )}
-            style={{ pointerEvents: "auto" }}
-          >
-            {siteConfig.cta}
+    <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border">
+      <div className="relative">
+        <div className="flex justify-between items-center container mx-auto h-[var(--header-height)] px-6 gap-4">
+          <Link href="/" title="rekeni" className="flex items-center shrink-0">
+            <RekeniWordmark />
           </Link>
-        </div>
-        <div className="mt-2 cursor-pointer block lg:hidden">
-          <MobileDrawer />
+
+          <DesktopMegaNav />
+
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
+            <ThemeToggle />
+            <Link
+              href="/early-access"
+              className={cn(navLink, "hidden xl:inline-flex")}
+            >
+              Open Dashboard
+            </Link>
+            <Link
+              href="/early-access"
+              className={cn(
+                "text-[13px] h-8 px-4 inline-flex items-center rounded-full bg-foreground text-background hover:opacity-90 transition-opacity font-medium"
+              )}
+            >
+              Talk to us
+            </Link>
+          </div>
+
+          <div className="lg:hidden ml-auto flex items-center gap-2">
+            <ThemeToggle />
+            <MobileDrawer />
+          </div>
         </div>
       </div>
-      <hr className="absolute w-full bottom-0" />
     </header>
   );
 }

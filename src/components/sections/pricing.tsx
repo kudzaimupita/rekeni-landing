@@ -208,7 +208,7 @@ const TabsTrigger = ({
       {isActive && (
         <motion.div
           layoutId="active-tab"
-          className="absolute inset-0 rounded-full bg-zinc-900 text-zinc-500 cursor-pointer"
+          className="absolute inset-0 rounded-full bg-foreground cursor-pointer"
           transition={{
             duration: 0.2,
             type: "spring",
@@ -221,7 +221,7 @@ const TabsTrigger = ({
       <span
         className={cn(
           "relative block text-sm font-medium duration-200 ",
-          isActive ? "delay-100 text-zinc-200" : ""
+          isActive ? "delay-100 text-background" : "text-muted-foreground"
         )}
       >
         {children}
@@ -424,7 +424,7 @@ function PricingTier({
     <div
       className={cn(
         "outline-focus transition-transform-background relative z-10 box-border grid h-full w-full overflow-hidden text-foreground motion-reduce:transition-none lg:border-r border-t last:border-r-0",
-        tier.popular ? "bg-zinc-300/5" : "text-zinc-500"
+        tier.popular ? "bg-secondary/40" : ""
       )}
     >
       <div className="flex flex-col h-full">
@@ -436,7 +436,7 @@ function PricingTier({
             {tier.popular && (
               <Badge
                 variant="secondary"
-                className="bg-zinc-300 text-primary-foreground hover:bg-secondary-foreground"
+                className="bg-foreground text-background hover:opacity-90"
               >
                 Most Popular
               </Badge>
@@ -482,12 +482,12 @@ function PricingTier({
                       <div className="flex items-center min-h-[20px]">
                         <div className="mr-2 flex-shrink-0 flex items-center justify-center w-3.5 h-3.5">
                           {feature.isCustom ? (
-                            <span className="inline-block w-1.5 h-1.5 bg-zinc-400 rounded-full" />
+                            <span className="inline-block w-1.5 h-1.5 bg-muted-foreground/50 rounded-full" />
                           ) : (
                             <IconComponent className="size-3.5 text-blue-400" />
                           )}
                         </div>
-                        <span className={cn("font-medium text-xs", feature.isCustom && "text-muted-foreground")}>{feature.text}</span>
+                        <span className={cn("font-medium text-xs text-foreground", feature.isCustom && "text-muted-foreground")}>{feature.text}</span>
                       </div>
                     </li>
                   );
@@ -509,12 +509,12 @@ function PricingTier({
                       <div className="flex items-center min-h-[20px]">
                         <div className="mr-2 flex-shrink-0 flex items-center justify-center w-3.5 h-3.5">
                           {feature.isCustom ? (
-                            <span className="inline-block w-1.5 h-1.5 bg-zinc-400 rounded-full" />
+                            <span className="inline-block w-1.5 h-1.5 bg-muted-foreground/50 rounded-full" />
                           ) : (
                             <IconComponent className="size-3.5 text-blue-400" />
                           )}
                         </div>
-                        <span className={cn("font-medium text-xs", feature.isCustom && "text-muted-foreground")}>{feature.text}</span>
+                        <span className={cn("font-medium text-xs text-foreground", feature.isCustom && "text-muted-foreground")}>{feature.text}</span>
                       </div>
                     </li>
                   );
@@ -539,7 +539,7 @@ function PricingTier({
                             <div className="mr-2 flex-shrink-0">
                               <IconComponent className="size-3.5 text-blue-400" />
                             </div>
-                            <span className="font-medium text-xs">{feature.text}</span>
+                            <span className="font-medium text-xs text-foreground">{feature.text}</span>
                           </div>
                         </li>
                       );
@@ -561,7 +561,7 @@ function PricingTier({
                             <div className="mr-2 flex-shrink-0">
                               <IconComponent className="size-3.5 text-blue-400" />
                             </div>
-                            <span className="font-medium text-xs">{feature.text}</span>
+                            <span className="font-medium text-xs text-foreground">{feature.text}</span>
                           </div>
                         </li>
                       );
@@ -583,7 +583,7 @@ function PricingTier({
                             <div className="mr-2 flex-shrink-0">
                               <IconComponent className="size-3.5 text-blue-400" />
                             </div>
-                            <span className="font-medium text-xs">{feature.text}</span>
+                            <span className="font-medium text-xs text-foreground">{feature.text}</span>
                           </div>
                         </li>
                       );
@@ -605,7 +605,7 @@ function PricingTier({
                             <div className="mr-2 flex-shrink-0">
                               <IconComponent className="size-3.5 text-blue-400" />
                             </div>
-                            <span className="font-medium text-xs">{feature.text}</span>
+                            <span className="font-medium text-xs text-foreground">{feature.text}</span>
                           </div>
                         </li>
                       );
@@ -629,12 +629,12 @@ function PricingTier({
                       <div className="flex items-center min-h-[20px]">
                         <div className="mr-2 flex-shrink-0 flex items-center justify-center w-3.5 h-3.5">
                           {feature.isCustom ? (
-                            <span className="inline-block w-1.5 h-1.5 bg-zinc-400 rounded-full" />
+                            <span className="inline-block w-1.5 h-1.5 bg-muted-foreground/50 rounded-full" />
                           ) : (
                             <IconComponent className="size-3.5 text-blue-400" />
                           )}
                         </div>
-                        <span className={cn("font-medium text-xs", feature.isCustom && "text-muted-foreground")}>{feature.text}</span>
+                        <span className={cn("font-medium text-xs text-foreground", feature.isCustom && "text-muted-foreground")}>{feature.text}</span>
                       </div>
                     </li>
                   );
@@ -655,7 +655,7 @@ function PricingTier({
                             <div className="mr-2 flex-shrink-0">
                               <IconComponent className="size-3.5 text-blue-400" />
                             </div>
-                            <span className="font-medium text-xs">{feature.text}</span>
+                            <span className="font-medium text-xs text-foreground">{feature.text}</span>
                           </div>
                         </li>
                       );
@@ -672,10 +672,10 @@ function PricingTier({
           className={cn(
             "w-full rounded-none shadow-none cursor-pointer",
             tier.popular
-              ? "bg-blue-700 text-white hover:bg-gray-600"
+              ? "bg-foreground text-background hover:opacity-90"
               : tier.enterprise
-                ? "bg-gradient-to-r from-zinc-800 to-zinc-700 text-white hover:from-zinc-700 hover:to-zinc-600"
-                : "bg-muted text-foreground hover:bg-zinc-800/80"
+                ? "bg-foreground text-background hover:opacity-90"
+                : "bg-secondary text-foreground hover:bg-accent"
           )}
           onClick={() => {
             if (tier.enterprise) {
@@ -711,7 +711,7 @@ export function Pricing() {
             </h2>
 
             <p className="mt-6 text-md text-balance text-muted-foreground">
-              Choose an affordable plan that scales with your design system needs.
+              Plans that scale from a first site to a full hardware fleet.
               Start free, upgrade as you grow.
             </p>
           </div>

@@ -1,27 +1,14 @@
-import { Icons } from "@/components/icons";
+import { RekeniWordmark } from "@/components/rekeni-wordmark";
 import { BorderText } from "@/components/ui/border-number";
 import { ContactButton } from "@/components/contact-button";
 import { siteConfig } from "@/lib/config";
-import Image from "next/image";
 
 export function Footer() {
   return (
-    <footer className="flex flex-col gap-y-5 rounded-xl p-5  container max-w-[var(--container-max-width)] mx-auto">
+    <footer id="about" className="flex flex-col gap-y-5 rounded-xl p-5  container max-w-[var(--container-max-width)] mx-auto">
       <div className="flex items-center justify-between">
-        {/* xxx */}
         <div className="flex items-center gap-x-2">
-          {/* <Icons.logo className="h-5 w-5" /> */}
-          <Image
-            src="https://studio.servly.app/servly-logo-blue.svg"
-            alt="servly logo"
-            className="h-5 w-auto"
-            width={80}
-            height={20}
-          />
-
-          {/* <h2 className="text-lg font-bold text-foreground">
-            {siteConfig.name}
-          </h2> */}
+          <RekeniWordmark className="text-sm text-foreground" />
         </div>
 
         <div className="flex gap-x-2">
@@ -58,7 +45,7 @@ export function Footer() {
         </div>
       </div>
       <BorderText
-        text={siteConfig.footer.brandText}
+        text={siteConfig.footer.brandText || siteConfig.name.toUpperCase()}
         className="text-[clamp(3rem,15vw,10rem)] overflow-hidden font-mono tracking-tighter font-medium"
       />
     </footer>

@@ -1,10 +1,12 @@
 import Author from "@/components/blog-author";
+import { PageShell } from "@/components/page-header";
 import { CTA } from "@/components/sections/cta";
 import { getPost } from "@/lib/blog";
 import { siteConfig } from "@/lib/config";
 import { formatDate } from "@/lib/utils";
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
@@ -12,8 +14,8 @@ export async function generateMetadata(props: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata | undefined> {
   const params = await props.params;
-  let post = await getPost(params.slug);
-  let {
+  const post = await getPost(params.slug);
+  const {
     title,
     publishedAt: publishedTime,
     summary: description,
@@ -29,11 +31,7 @@ export async function generateMetadata(props: {
       type: "article",
       publishedTime,
       url: `${siteConfig.url}/blog/${post.slug}`,
-      images: [
-        {
-          url: image,
-        },
-      ],
+      images: [{ url: image }],
     },
     twitter: {
       card: "summary_large_image",
@@ -44,17 +42,15 @@ export async function generateMetadata(props: {
   };
 }
 
-export default async function Page(props: {
+export default async function BlogPostPage(props: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const params = await props.params;
   const post = await getPost(params.slug);
-  if (!post) {
-    notFound();
-  }
+  if (!post) notFound();
+
   return (
-    <section id="blog">
+    <>
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -70,58 +66,60 @@ export default async function Page(props: {
               ? `${siteConfig.url}${post.metadata.image}`
               : `${siteConfig.url}/blog/${post.slug}/opengraph-image`,
             url: `${siteConfig.url}/blog/${post.slug}`,
-            author: {
-              "@type": "Person",
-              name: siteConfig.name,
-            },
+            author: { "@type": "Person", name: siteConfig.name },
           }),
         }}
       />
-      <div className="mx-auto w-full max-w-[800px] px-4 sm:px-6 lg:px-8 space-y-4 my-12">
-        <Suspense
-          fallback={
-            <div className="mb-8 w-full h-64 bg-muted animate-pulse rounded-xl"></div>
-          }
-        >
-          {post.metadata.image && (
-            <div className="mb-8">
-              <Image
-                width={1920}
-                height={1080}
-                src={post.metadata.image}
-                alt={post.metadata.title}
-                className="w-full h-auto rounded-xl border"
-              />
-            </div>
-          )}
-        </Suspense>
-        <div className="flex flex-col">
-          <h1 className="title font-medium text-3xl tracking-tighter">
+      <PageShell>
+        <div className="border-x border-t px-6 sm:px-10 lg:px-16 py-8">
+          <Link
+            href="/blog"
+            className="text-[13px] text-muted-foreground hover:text-foreground transition-colors"
+          >
+            ← All posts
+          </Link>
+        </div>
+        <article className="border-x border-b px-6 sm:px-10 lg:px-16 py-10 max-w-3xl mx-auto">
+          <Suspense
+            fallback={
+              <div className="mb-8 w-full h-64 bg-muted animate-pulse rounded-xl" />
+            }
+          >
+            {post.metadata.image ? (
+              <div className="mb-8">
+                <Image
+                  width={1920}
+                  height={1080}
+                  src={post.metadata.image}
+                  alt={post.metadata.title}
+                  className="w-full h-auto rounded-xl border border-border"
+                />
+              </div>
+            ) : null}
+          </Suspense>
+          <time
+            dateTime={post.metadata.publishedAt}
+            className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground"
+          >
+            {formatDate(post.metadata.publishedAt)}
+          </time>
+          <h1 className="mt-4 text-3xl sm:text-4xl font-semibold tracking-tight text-foreground leading-[1.15]">
             {post.metadata.title}
           </h1>
-        </div>
-        <div className="flex justify-between items-center text-sm">
-          <Suspense fallback={<p className="h-5" />}>
-            <div className="flex items-center space-x-2">
-              <time dateTime={post.metadata.publishedAt} className="text-sm">
-                {formatDate(post.metadata.publishedAt)}
-              </time>
-            </div>
-          </Suspense>
-        </div>
-        <div className="flex items-center space-x-2">
-          <Author
-            twitterUsername={post.metadata.author}
-            name={post.metadata.author}
-            image={"/author.jpg"}
+          <div className="mt-6 flex items-center">
+            <Author
+              twitterUsername={post.metadata.author}
+              name={post.metadata.author}
+              image="/author.jpg"
+            />
+          </div>
+          <div
+            className="prose dark:prose-invert mt-10 max-w-none"
+            dangerouslySetInnerHTML={{ __html: post.source }}
           />
-        </div>
-        <article
-          className="prose dark:prose-invert mx-auto max-w-full"
-          dangerouslySetInnerHTML={{ __html: post.source }}
-        ></article>
-      </div>
+        </article>
+      </PageShell>
       <CTA />
-    </section>
+    </>
   );
 }

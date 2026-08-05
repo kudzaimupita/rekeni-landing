@@ -7,18 +7,18 @@ import Link from "next/link";
 
 const stats = [
   {
-    title: "5+",
-    subtitle: "Frameworks Supported",
+    title: "ms",
+    subtitle: "Live device control",
     icon: <Icons.github className="h-5 w-5" />,
   },
   {
-    title: "<5KB",
-    subtitle: "Runtime Size (gzipped)",
+    title: "1",
+    subtitle: "Portal for every site",
     icon: <Icons.discord className="h-5 w-5" />,
   },
   {
-    title: "100%",
-    subtitle: "TypeScript Coverage",
+    title: "24/7",
+    subtitle: "Cloud + edge uptime",
     icon: <Icons.npm className="h-5 w-5" />,
   },
 ];

@@ -4,38 +4,30 @@ import { Section } from "@/components/section";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import {
-  SiReact,
-  SiVuedotjs,
-  SiSvelte,
-  SiAngular,
-  SiSolid,
-  SiTypescript,
-} from "react-icons/si";
-import {
-  FiBox,
-  FiLayers,
-  FiPackage,
-  FiCode,
+  FiCpu,
   FiZap,
-  FiGlobe,
+  FiRadio,
+  FiCloud,
+  FiShield,
+  FiHome,
 } from "react-icons/fi";
 
 const frameworks = [
-  { icon: SiReact, text: "React" },
-  { icon: SiVuedotjs, text: "Vue" },
-  { icon: SiSvelte, text: "Svelte" },
-  { icon: SiAngular, text: "Angular" },
-  { icon: SiSolid, text: "Solid" },
-  { icon: SiTypescript, text: "TypeScript" },
+  { icon: FiZap, text: "Smart Relays" },
+  { icon: FiCpu, text: "Edge Firmware" },
+  { icon: FiRadio, text: "Hubs & Gateways" },
+  { icon: FiCloud, text: "Cloud Portal" },
+  { icon: FiShield, text: "Secure Access" },
+  { icon: FiHome, text: "Multi-Site" },
 ];
 
 const features = [
-  { icon: FiBox, text: "Components" },
-  { icon: FiLayers, text: "Design Tokens" },
-  { icon: FiPackage, text: "Registry" },
-  { icon: FiCode, text: "CLI Tools" },
-  { icon: FiZap, text: "Instant Updates" },
-  { icon: FiGlobe, text: "Any Framework" },
+  { icon: FiZap, text: "Load Control" },
+  { icon: FiCpu, text: "Energy Metering" },
+  { icon: FiRadio, text: "Live MQTT" },
+  { icon: FiCloud, text: "Remote Actions" },
+  { icon: FiShield, text: "Workspaces" },
+  { icon: FiHome, text: "Any Building" },
 ];
 
 export function Logos() {
@@ -73,7 +65,7 @@ export function Logos() {
                       ease: "easeInOut",
                       delay: Math.random() * 0.5,
                     }}
-                    className="flex flex-row items-center gap-2 opacity-60 hover:opacity-100 transition-opacity duration-200 text-slate-300"
+                    className="flex flex-row items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-200"
                   >
                     <IconComponent className="h-5 w-5" />
                     <span className="text-sm font-medium text-center">{item.text}</span>

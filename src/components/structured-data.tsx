@@ -2,11 +2,11 @@ export function StructuredData() {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "Servly",
+    "name": "Rekeni",
     "url": "https://servly.app",
     "logo": "https://servly.app/favicon.png",
     "image": "https://servly.app/og.png",
-    "description": "The world's first framework-agnostic design system platform. Build UI components visually, publish to a central registry, and render them in React, Vue, Svelte, Angular, or Solid with full TypeScript support.",
+    "description": "Next-generation hardware for smart spaces. Relays, meters, hubs, and sensors controlled from one cloud portal with live MQTT, energy insights, and secure remote access.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Web",
     "offers": {
@@ -16,7 +16,7 @@ export function StructuredData() {
     },
     "author": {
       "@type": "Organization",
-      "name": "Servly",
+      "name": "Rekeni",
       "url": "https://servly.app",
       "logo": {
         "@type": "ImageObject",
@@ -27,8 +27,7 @@ export function StructuredData() {
     },
     "publisher": {
       "@type": "Organization",
-      "name": "Servly",
-      "logo": {
+      "name": "Rekeni",      "logo": {
         "@type": "ImageObject",
         "url": "https://servly.app/favicon.png",
         "width": 512,

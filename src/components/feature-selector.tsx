@@ -326,7 +326,7 @@ export const FeatureSelector: React.FC<FeatureSelectorProps> = ({
         {/* Interactive Hint */}
         {showInteractiveHint && (
           <div
-            className="absolute -top-8 left-4 md:hidden z-10 bg-slate-700/90 text-slate-100 text-xs px-3 py-1.5 rounded-lg shadow-lg cursor-pointer select-none backdrop-blur-sm border border-slate-600/50 transition-all duration-300"
+            className="absolute -top-8 left-4 md:hidden z-10 bg-secondary text-foreground text-xs px-3 py-1.5 rounded-lg shadow-lg cursor-pointer select-none border border-border transition-all duration-300"
             onClick={() => setShowInteractiveHint(false)}
             style={{
               animation: "pulse-subtle 2.5s ease-in-out infinite",

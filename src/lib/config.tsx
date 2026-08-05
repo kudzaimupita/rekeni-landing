@@ -1,92 +1,30 @@
 import { Icons } from "@/components/icons";
 import {
-  BrainIcon,
-  CodeIcon,
-  GlobeIcon,
-  PlugIcon,
-  UsersIcon,
   ZapIcon,
-  BoxIcon,
-  LayersIcon,
-  WrenchIcon,
-  SparklesIcon,
-  DatabaseIcon,
   ShieldIcon,
+  CpuIcon,
+  RadioIcon,
+  GaugeIcon,
+  CloudIcon,
 } from "lucide-react";
 
 export const BLUR_FADE_DELAY = 0.15;
 
 export const siteConfig = {
-  name: "Servly",
-  description: "The world's first framework-agnostic design system platform. Build UI components visually with prop drilling visualization, drag-and-drop flow builders for designers to create component logic and manage external props. Publish to a central registry and render in React, Vue, Svelte, Angular, or Solid with full TypeScript support. Design once. Run anywhere. No Figma. No code handoff. Just ship.",
-  cta: "Get Started Free",
+  name: "Rekeni",
+  description:
+    "Hardware for every system — automotive, access, security, energy, and industrial. Design, connect, and operate any device from one platform.",
+  cta: "Talk to us",
   url: process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
-  // keywords: [
-  //   "Servly",
-  //   "AI web app builder",
-  //   "Figma for apps",
-  //   "Visual programming",
-  //   "Full-stack automation",
-  //   "No-code",
-  //   "Low-code",
-  //   "Manual coding",
-  //   "AI code generation",
-  //   "Database designer",
-  //   "Auth system",
-  //   "Controller builder",
-  //   "App builder",
-  //   "Prompt to code",
-  //   "Manual override",
-  // ],
   keywords: [
-    // Primary Keywords
-    "design system platform",
-    "framework agnostic components",
-    "visual component builder",
-    "component registry",
-    "design system tools",
-
-    // Framework Keywords
-    "react component library",
-    "vue component library",
-    "svelte components",
-    "angular components",
-    "solid components",
-
-    // Feature Keywords
-    "design tokens",
-    "ui component builder",
-    "design to code",
-    "figma alternative",
-    "storybook alternative",
-
-    // Long-tail Keywords
-    "how to build a design system",
-    "design system for multiple frameworks",
-    "share components between react and vue",
-    "visual ui builder for developers",
-    "design system management platform",
-
-    // Brand Keywords
-    "Servly",
-    "Servly app",
-    "Servly platform",
-    "Servly components",
-    "Servly design system",
-
-    // Comparison Keywords
-    "Servly vs Figma",
-    "Servly vs Storybook",
-    "Servly vs Bit",
-    "framework agnostic design system",
-    "universal component library",
-
-    // Use Case Keywords
-    "design system for startups",
-    "enterprise design system",
-    "agency component library",
-    "white label components",
-    "micro frontend components",
+    "Rekeni",
+    "hardware platform",
+    "automotive IoT",
+    "access control",
+    "security systems",
+    "energy hardware",
+    "industrial IoT",
+    "embedded hardware",
   ],
   links: {
     email: "support@servly.app",
@@ -97,122 +35,109 @@ export const siteConfig = {
     linkedin: "https://www.linkedin.com/company/servlyapp",
   },
   hero: {
-    title: "One registry.",
-    titleExt: "Every framework.",
+    title: "Hardware for every system.",
+    titleExt: "",
     description:
-      "Build visually. Publish once. Render anywhere. AI-native. Full TypeScript. Semantic versioning built-in.",
-    cta: "Get Started Free",
-    ctaDescription: "No credit card required.",
+      "From boards to fleets — automotive, access, security, energy, and whatever you ship next.",
+    cta: "Talk to us",
+    ctaDescription: "Open the dashboard when you're ready.",
   },
-  // Marketing taglines and value props
   taglines: {
-    primary: "The Design System You Can Actually Afford",
-    secondary: "Build once, evolve forever. Start with components, not compromises.",
+    primary: "Hardware for every system.",
+    secondary:
+      "Automotive, access, security, energy, industrial — one stack from board to cloud.",
     alternatives: [
-      "Stop Rewriting Your Frontend",
-      "Design Systems Without the Designer Tax",
-      "Framework Divorce Insurance",
+      "Build any device.",
+      "From silicon to fleet.",
     ],
   },
   valueProps: [
     {
-      headline: "Framework Divorce Insurance",
-      description: "Switching from React to Vue? Your design system stays intact. Never rewrite your UI again.",
+      headline: "Automotive",
+      description: "Vehicle systems, fleets, and edge control that stay online.",
     },
     {
-      headline: "Modern by Default, Not by Refactor",
-      description: "Stay current with design trends without burning sprints on UI rewrites.",
+      headline: "Access & security",
+      description: "Gates, credentials, cameras — one control plane.",
     },
     {
-      headline: "No Designer? No Problem.",
-      description: "Professional-grade UI without the $120k/year designer. Set up once, scale infinitely.",
-    },
-    {
-      headline: "Setup Once, Grow Forever",
-      description: "Your components evolve with your stack, not despite it.",
-    },
-    {
-      headline: "Prop Drilling in Seconds",
-      description: "Visualize and manage component props with drag-and-drop. No more prop drilling nightmares.",
-    },
-    {
-      headline: "Generate Styled Components or Use Runtime",
-      description: "Choose your workflow—generate static code or use our lightweight runtime. Your call.",
+      headline: "Energy & industrial",
+      description: "Meters, loads, and plant hardware on the same stack.",
     },
   ],
   whyServly: [
-    "One component, every framework—React, Vue, Svelte, Angular, Solid",
-    "Visual prop drilling and state flow visualization",
-    "Designers can build component logic without code",
-    "Full TypeScript support with autocomplete",
-    "AI-native: works with Cursor, Copilot, and Claude",
-    "Semantic versioning and rollback",
-    "< 5KB runtime, cached locally",
-    "Never worry about framework migrations again",
+    "Smart relays, meters, hubs, and sensors in one line",
+    "Cloud portal with live device state and history",
+    "Outbound MQTT / WSS—devices dial out, not in",
+    "Energy monitoring and per-circuit control",
+    "Multi-site workspaces for homes and buildings",
+    "Fast provisioning: hotspot → WiFi → online",
+    "Hardware + software designed as one product",
+    "Built for the next generation of connected spaces",
   ],
   benefits: {
     soloFounders: {
-      pain: "Design systems feel premature when I'm just validating",
-      solution: "Start with production-ready components. Add your design system later when it matters.",
+      pain: "Smart hardware stacks feel fragmented and brittle",
+      solution:
+        "Start with production-ready devices and a portal that already talks to them.",
     },
     smallTeams: {
-      pain: "We rewrite our frontend every 18 months",
-      solution: "Build once. We handle framework migrations.",
+      pain: "Every site means a custom install nightmare",
+      solution: "Same hardware, same cloud, repeatable provisioning.",
     },
     agencies: {
-      pain: "Every client project starts from scratch",
-      solution: "Your component library that works across all client stacks.",
+      pain: "Clients want IoT without owning five vendor portals",
+      solution: "One Rekeni workspace across homes, offices, and buildings.",
     },
   },
   features: [
     {
-      name: "Visual Component Builder",
+      name: "Smart Relays & Loads",
       description:
-        "Design components with drag-and-drop. Visualize prop drilling, state flow, and component relationships in real-time.",
-      icon: <BrainIcon className="h-6 w-6" />,
+        "Single- and dual-channel relays for gates, geysers, pumps, and lights—control any circuit from the portal.",
+      icon: <ZapIcon className="h-6 w-6" />,
     },
     {
-      name: "Flow Builder for Designers",
+      name: "Energy Intelligence",
       description:
-        "Designers can create component logic visually. Drag and drop props, connect state, and build interactions without code.",
-      icon: <BoxIcon className="h-6 w-6" />,
+        "CT clamps, smart meters, and breakers with live metering so you see every watt and act on it.",
+      icon: <GaugeIcon className="h-6 w-6" />,
     },
     {
-      name: "Framework Agnostic Runtime",
+      name: "Hubs & Gateways",
       description:
-        "Render Servly components in any major framework. One component, every framework—React, Vue, Svelte, Angular, Solid.",
-      icon: <LayersIcon className="h-6 w-6" />,
+        "Central hubs that bridge WiFi, Zigbee, and Ethernet—your site's nerve center.",
+      icon: <RadioIcon className="h-6 w-6" />,
     },
     {
-      name: "Developer CLI",
+      name: "Cloud Control Plane",
       description:
-        "Generate typed component wrappers directly in your codebase. Full TypeScript support with autocomplete.",
-      icon: <WrenchIcon className="h-6 w-6" />,
+        "One dashboard for devices, sites, and teams. History, live state, and remote actions in seconds.",
+      icon: <CloudIcon className="h-6 w-6" />,
     },
     {
-      name: "AI-Native Development",
+      name: "Edge Firmware",
       description:
-        "Built-in AI context generation for modern development workflows. Works with Cursor, Copilot, and Claude.",
-      icon: <SparklesIcon className="h-6 w-6" />,
+        "Purpose-built firmware that provisions fast, reconnects resiliently, and speaks modern MQTT.",
+      icon: <CpuIcon className="h-6 w-6" />,
     },
     {
-      name: "Component Analytics",
+      name: "Secure Workspaces",
       description:
-        "Track component usage, performance, and errors across all deployments with detailed metrics.",
-      icon: <DatabaseIcon className="h-6 w-6" />,
+        "Invite your team, isolate sites, and keep access tight with roles and recovery-aware accounts.",
+      icon: <ShieldIcon className="h-6 w-6" />,
     },
   ],
   pricing: [
     {
-      name: "Free",
+      name: "Starter",
       price: { monthly: "$0", yearly: "$0" },
       frequency: { monthly: "month", yearly: "year" },
-      description:
-        "Perfect for side projects, learning, and open source.",
+      description: "Perfect for a first site and early hardware tests.",
       features: [
-        "10 components",
-        "1,000 renders/month",
-        "Public components only",
+        "1 site / workspace",
+        "Up to 5 devices",
+        "Live device status",
         "Community support",
         "1 team member",
       ],
@@ -222,16 +147,15 @@ export const siteConfig = {
       name: "Pro",
       price: { monthly: "$29", yearly: "$290" },
       frequency: { monthly: "month", yearly: "year" },
-      description:
-        "For freelancers, small teams, and startups.",
+      description: "For homes, workshops, and small buildings.",
       features: [
-        "100 components",
-        "50,000 renders/month",
-        "Private components",
+        "5 sites",
+        "Up to 50 devices",
+        "Energy history & alerts",
         "Email support",
         "5 team members",
-        "Analytics dashboard",
-        "Custom domains",
+        "Remote control & schedules",
+        "Priority firmware updates",
       ],
       popular: true,
       cta: "Get Pro",
@@ -240,15 +164,14 @@ export const siteConfig = {
       name: "Team",
       price: { monthly: "$99", yearly: "$990" },
       frequency: { monthly: "month", yearly: "year" },
-      description:
-        "For growing teams, agencies, and mid-size companies.",
+      description: "For integrators and multi-site operators.",
       features: [
-        "500 components",
-        "500,000 renders/month",
-        "Private components",
+        "25 sites",
+        "Up to 500 devices",
+        "Fleet provisioning",
         "Priority support",
         "20 team members",
-        "Advanced analytics",
+        "Advanced energy analytics",
         "SSO integration",
         "Audit logs",
       ],
@@ -258,18 +181,15 @@ export const siteConfig = {
       name: "Enterprise",
       price: { monthly: "Custom", yearly: "Custom" },
       frequency: { monthly: "", yearly: "" },
-      description:
-        "For large organizations and regulated industries.",
+      description: "For campuses, utilities, and regulated deployments.",
       features: [
-        "Unlimited components",
-        "Unlimited renders",
-        "Private components",
+        "Unlimited sites & devices",
         "Dedicated support",
-        "Unlimited team members",
         "Custom SLA",
-        "On-premise option",
+        "On-prem / private broker",
         "Custom integrations",
         "Training & onboarding",
+        "Hardware volume programs",
       ],
       enterprise: true,
       cta: "Contact Sales",
@@ -281,10 +201,6 @@ export const siteConfig = {
         icon: <Icons.github className="h-5 w-5" />,
         url: "https://github.com/servlyapp",
       },
-      // {
-      //   icon: <Icons.twitter className="h-5 w-5" />,
-      //   url: "https://x.com/servly_app",
-      // },
       {
         icon: <Icons.instagram className="h-5 w-5" />,
         url: "https://instagram.com/servly_app",
@@ -295,56 +211,59 @@ export const siteConfig = {
       },
     ],
     links: [
-      // { text: "Pricing", url: "#pricing" },
-      // { text: "Docs", url: "#docs" },
-      { text: "Our Studio", url: "https://studio.servly.app" },
+      { text: "Products", url: "/products" },
+      { text: "Solutions", url: "/solutions" },
+      { text: "Platform", url: "/platform" },
+      { text: "Docs", url: "/docs" },
+      { text: "About", url: "/about" },
+      { text: "Support", url: "/support" },
       { text: "Legal", url: "https://legal.servly.app/terms" },
       {
         text: "Contact",
-        url: `https://mail.google.com/mail/?view=cm&fs=1&to=support@servly.app&su=Product%20Inquiry%20-%20Request%20for%20Information&body=Hi%20Servly%20Team%2C%0A%0AI%20hope%20this%20email%20finds%20you%20well.%20I%20am%20reaching%20out%20to%20inquire%20about%20your%20product%20and%20would%20appreciate%20more%20information%20regarding%3A%0A%0A-%20Features%20and%20capabilities%0A-%20Pricing%20options%0A-%20Implementation%20process%0A%0AI%20would%20be%20happy%20to%20schedule%20a%20call%20to%20discuss%20how%20your%20solution%20might%20fit%20our%20needs.%0A%0AThank%20you%20for%20your%20time%20and%20I%20look%20forward%20to%20hearing%20from%20you.%0A%0ABest%20regards`,
+        url: `https://mail.google.com/mail/?view=cm&fs=1&to=support@servly.app&su=Product%20Inquiry%20-%20Rekeni%20Hardware&body=Hi%20Rekeni%20Team%2C%0A%0AI%20am%20reaching%20out%20to%20learn%20more%20about%20your%20next-generation%20hardware%20platform.%0A%0AThank%20you%2C`,
       },
     ],
-    bottomText: "© Servly. All rights reserved.",
+    bottomText: "© Rekeni. All rights reserved.",
     brandText: "",
   },
   testimonials: [
     {
       id: 1,
-      text: "Servly cut our component development time by 60%. The visual builder is intuitive and the TypeScript support is excellent.",
+      text: "We swapped three vendor apps for Rekeni. Relays and meters came online in minutes and energy data finally matched reality.",
       name: "Sarah Chen",
-      company: "Frontend Lead at TechCorp",
+      company: "Facilities Lead at TechCorp",
       image:
         "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&auto=format&fit=crop&q=60",
     },
     {
       id: 2,
-      text: "We use Servly to maintain our design system across 12 different applications. It's been a game-changer for consistency.",
+      text: "Provisioning across twelve sites used to take days. With Rekeni hardware, our team repeats the same flow every time.",
       name: "Marcus Johnson",
-      company: "Design Systems Engineer at FinanceApp",
+      company: "Integrations Engineer at BuildCo",
       image:
         "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500&auto=format&fit=crop&q=60",
     },
     {
       id: 3,
-      text: "The AI context generation is brilliant. Our team uses Cursor and having component docs auto-generated saves hours.",
+      text: "The cloud control plane is sharp—live state, remote switching, and history without babysitting the LAN.",
       name: "Emily Rodriguez",
-      company: "Senior Developer at StartupXYZ",
+      company: "Product Lead at HomeOS",
       image:
         "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&auto=format&fit=crop&q=60",
     },
     {
       id: 4,
-      text: "We eliminated 3 separate component libraries and unified on Servly. Our design system is finally consistent.",
+      text: "We unified breakers, plugs, and sensors under one workspace. Our design system for buildings finally has a hardware spine.",
       name: "Jordan Lee",
-      company: "Design Systems Lead, Fortune 500",
+      company: "Ops Lead, Fortune 500 Campus",
       image:
         "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=500&auto=format&fit=crop&q=60",
     },
   ],
   internalBeta: {
-    cta: 'Get Started Free',
-    ctaDescription: 'No credit card required. Build your first component in minutes.'
-  }
+    cta: "Talk to us",
+    ctaDescription: "Open the dashboard when you're ready.",
+  },
 };
 
 export type SiteConfig = typeof siteConfig;

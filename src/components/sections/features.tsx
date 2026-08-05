@@ -1,45 +1,72 @@
-import { Section } from "@/components/section";
-import { siteConfig } from "@/lib/config";
+import { products } from "@/lib/products";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 
 export function Features() {
-  const services = siteConfig.features;
   return (
-    <Section id="features" title="Features">
-      <div className="border-x border-t">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-          {services.map(({ name, description, icon: Icon }, index) => (
-            <div
-              key={index}
-              className={cn(
-                "flex flex-col gap-y-2 items-center justify-center py-8 px-4 border-b transition-colors hover:bg-secondary/20",
-                "last:border-b-0",
-                "md:[&:nth-child(2n+1)]:border-r md:[&:nth-child(n+5)]:border-b-0",
-                "lg:[&:nth-child(3n)]:border-r-0 lg:[&:nth-child(n+4)]:border-b-0 lg:border-r"
-              )}
-            >
-              <div className="flex flex-col gap-y-2 items-center">
-                <div className="bg-gradient-to-b from-primary to-primary/80 p-2 rounded-xl text-white transition-colors group-hover:from-secondary group-hover:to-secondary/80">
-                  {Icon}
-                </div>
-                <h2 className="text-xl font-medium text-card-foreground text-center text-balance">
-                  {name}
-                </h2>
-              </div>
-              <p className="text-sm text-muted-foreground text-balance text-center max-w-md mx-auto">
-                {description}
-              </p>
-              <Link
-                href="#"
-                className="text-sm text-primary hover:underline underline-offset-4 transition-colors hover:text-secondary-foreground"
+    <section className="relative">
+      <div className="relative mx-auto container max-w-[var(--container-max-width)]">
+        <div className="border-x border-t px-6 sm:px-10 lg:px-16 py-16 sm:py-20 text-center">
+          <p className="text-[11px] uppercase tracking-[0.28em] text-muted-foreground font-medium">
+            Hardware
+          </p>
+          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight text-foreground leading-[1.1]">
+            Production devices.
+            <br className="hidden sm:block" />
+            Same platform.
+          </h2>
+          <p className="mt-4 text-[15px] text-muted-foreground max-w-md mx-auto leading-relaxed">
+            Relays, sensors, vision, and energy — designed to provision the same
+            way and speak the same control plane.
+          </p>
+        </div>
+
+        <div className="border-x border-t">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+            {products.map((product, index) => (
+              <li
+                key={product.name}
+                className={cn(
+                  "group flex flex-col min-h-[220px] px-7 py-8 border-b text-left transition-colors hover:bg-secondary/40",
+                  "sm:odd:border-r",
+                  "lg:border-r lg:[&:nth-child(3n)]:border-r-0",
+                  index >= 6 && "lg:border-b-0"
+                )}
               >
-                Learn more &gt;
-              </Link>
-            </div>
-          ))}
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-[10px] uppercase tracking-[0.2em] font-medium text-muted-foreground">
+                    {product.category}
+                  </span>
+                  <span className="text-[10px] uppercase tracking-[0.16em] font-medium text-muted-foreground">
+                    {product.availability}
+                  </span>
+                </div>
+
+                <h3 className="mt-4 text-[17px] font-semibold tracking-tight text-foreground">
+                  {product.name}
+                </h3>
+
+                <p className="mt-2.5 text-[13.5px] text-muted-foreground leading-relaxed flex-1">
+                  {product.description}
+                </p>
+
+                <p className="mt-5 text-[11px] text-muted-foreground/80 tracking-wide">
+                  {product.specs}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="border-x border-t border-b px-6 py-8 flex justify-center">
+          <Link
+            href="/early-access"
+            className="text-[15px] text-muted-foreground hover:text-foreground transition-colors"
+          >
+            Talk to us about custom SKUs <span aria-hidden>→</span>
+          </Link>
         </div>
       </div>
-    </Section>
+    </section>
   );
 }

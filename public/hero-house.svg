@@ -1,0 +1,283 @@
+<svg id="rekeni-hero-house" viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <filter id="rekeni-house-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur in="SourceGraphic" stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                <filter id="rekeni-house-glow-lg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+
+            <!-- Ground line only -->
+            <path d="M20 430 L500 430" stroke="#e0e0e0" stroke-width="0.5" class="ground-line"/>
+
+            <!-- Sun (static, visible in light mode) -->
+            <g class="hero-sun" transform="translate(430, 45)">
+                <circle cx="0" cy="0" r="14" fill="#ffc844"/>
+                <circle cx="0" cy="0" r="14" fill="none" stroke="#ffc844" stroke-width="1" opacity="0.3">
+                    <animate attributeName="r" values="14;20;14" dur="3s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" values="0.3;0;0.3" dur="3s" repeatCount="indefinite"/>
+                </circle>
+                <path d="M0 -18v4" stroke="#ffc844" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+                <path d="M0 14v4" stroke="#ffc844" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+                <path d="M-18 0h4" stroke="#ffc844" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+                <path d="M14 0h4" stroke="#ffc844" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+                <path d="M-12.7 -12.7l2.8 2.8" stroke="#ffc844" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+                <path d="M9.9 9.9l2.8 2.8" stroke="#ffc844" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+                <path d="M-12.7 12.7l2.8-2.8" stroke="#ffc844" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+                <path d="M9.9 -9.9l2.8-2.8" stroke="#ffc844" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+            </g>
+
+            <!-- Moon (static position, fades in at night) -->
+            <g class="hero-moon" transform="translate(420, 50)">
+                <path d="M8 -8A9 9 0 1 0 8 8 7 7 0 0 1 8-8z" fill="#e8e8ed"/>
+                <circle cx="-3" cy="-4" r="1" fill="#ccc" opacity="0.4"/>
+                <circle cx="3" cy="2" r="1.5" fill="#ccc" opacity="0.3"/>
+                <!-- Stars near moon -->
+                <circle cx="-25" cy="-10" r="1" fill="#fff" opacity="0.6"/>
+                <circle cx="25" cy="-15" r="0.8" fill="#fff" opacity="0.5"/>
+                <circle cx="-15" cy="15" r="0.7" fill="#fff" opacity="0.4"/>
+                <circle cx="35" cy="5" r="0.9" fill="#fff" opacity="0.5"/>
+                <circle cx="-35" cy="5" r="0.6" fill="#fff" opacity="0.3"/>
+            </g>
+
+            <!-- ===== BUILDING ===== -->
+            <g class="building">
+                <path d="M180 430 L180 200 L260 155 L340 200 L340 430 Z" fill="#f8f8f8" stroke="#1d1d1f" stroke-width="1"/>
+                <path d="M165 200 L260 145 L355 200 L340 200 L260 155 L180 200 Z" fill="#eee" stroke="#1d1d1f" stroke-width="1"/>
+                <!-- Windows -->
+                <rect x="200" y="225" width="28" height="32" rx="2" fill="#b8dff0" stroke="#999" stroke-width="0.3"/>
+                <rect x="246" y="225" width="28" height="32" rx="2" fill="#b8dff0" stroke="#999" stroke-width="0.3"/>
+                <rect x="292" y="225" width="28" height="32" rx="2" fill="#b8dff0" stroke="#999" stroke-width="0.3"/>
+                <rect x="200" y="280" width="28" height="32" rx="2" fill="#b8dff0" stroke="#999" stroke-width="0.3"/>
+                <rect x="246" y="280" width="28" height="32" rx="2" fill="#b8dff0" stroke="#999" stroke-width="0.3"/>
+                <rect x="292" y="280" width="28" height="32" rx="2" fill="#b8dff0" stroke="#999" stroke-width="0.3"/>
+                <rect x="200" y="340" width="28" height="32" rx="2" fill="#b8dff0" stroke="#999" stroke-width="0.3"/>
+                <rect x="292" y="340" width="28" height="32" rx="2" fill="#b8dff0" stroke="#999" stroke-width="0.3"/>
+                <!-- Door -->
+                <rect x="240" y="378" width="40" height="52" rx="3" fill="#1d1d1f"/>
+                <circle cx="273" cy="406" r="2.5" fill="#888"/>
+            </g>
+
+            <!-- ===== AI HUB ===== -->
+            <g class="ai-hub">
+                <circle cx="260" cy="100" r="22" stroke="#1d1d1f" stroke-width="1" fill="none"/>
+                <circle cx="260" cy="100" r="14" stroke="#30d158" stroke-width="1" fill="none"/>
+                <circle cx="260" cy="100" r="5" fill="#30d158">
+                    <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="260" cy="100" r="5" stroke="#30d158" stroke-width="0.5" fill="none" opacity="0.6">
+                    <animate attributeName="r" values="5;22;5" dur="2.5s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" values="0.6;0;0.6" dur="2.5s" repeatCount="indefinite"/>
+                </circle>
+                <text x="242" y="72" font-size="8" fill="#1d1d1f" font-family="-apple-system, sans-serif" font-weight="700" letter-spacing="1">AI BRAIN</text>
+                <path d="M260 122 L260 145" stroke="#30d158" stroke-width="0.8" stroke-dasharray="3 5">
+                    <animate attributeName="stroke-dashoffset" values="0;-16" dur="1.5s" repeatCount="indefinite"/>
+                </path>
+            </g>
+
+            <!-- ===== CAMERAS ===== -->
+            <g class="camera-left">
+                <rect x="160" y="190" width="16" height="10" rx="3" stroke="#1d1d1f" stroke-width="0.8"/>
+                <circle cx="168" cy="195" r="3" stroke="#1d1d1f" stroke-width="0.6"/>
+                <circle cx="168" cy="195" r="1.5" fill="#30d158"><animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/></circle>
+                <path d="M160 193 L148 188" stroke="#888" stroke-width="0.5"/>
+                <path d="M148 188 L110 168 L110 210 Z" fill="#30d158" opacity="0.04"><animate attributeName="opacity" values="0.03;0.08;0.03" dur="3s" repeatCount="indefinite"/></path>
+            </g>
+            <g class="camera-right">
+                <rect x="344" y="190" width="16" height="10" rx="3" stroke="#1d1d1f" stroke-width="0.8"/>
+                <circle cx="352" cy="195" r="3" stroke="#1d1d1f" stroke-width="0.6"/>
+                <circle cx="352" cy="195" r="1.5" fill="#30d158"><animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite" begin="1s"/></circle>
+                <path d="M360 193 L372 188" stroke="#888" stroke-width="0.5"/>
+                <path d="M372 188 L410 168 L410 210 Z" fill="#30d158" opacity="0.04"><animate attributeName="opacity" values="0.03;0.08;0.03" dur="3s" repeatCount="indefinite" begin="1.5s"/></path>
+            </g>
+            <!-- Data lines to hub -->
+            <path d="M245 108 C210 130 180 160 168 190" stroke="#30d158" stroke-width="0.5" opacity="0.3" stroke-dasharray="2 6"><animate attributeName="stroke-dashoffset" values="0;-16" dur="3s" repeatCount="indefinite"/></path>
+            <path d="M275 108 C310 130 340 160 352 190" stroke="#30d158" stroke-width="0.5" opacity="0.3" stroke-dasharray="2 6"><animate attributeName="stroke-dashoffset" values="0;-16" dur="3s" repeatCount="indefinite" begin="1s"/></path>
+
+            <!-- ===== GATE + FENCE ===== -->
+            <g class="gate-area">
+                <path d="M50 430 L50 405 L105 405 L105 430" stroke="#888" stroke-width="0.7"/>
+                <path d="M55 405 L55 430 M65 405 L65 430 M75 405 L75 430 M85 405 L85 430 M95 405 L95 430" stroke="#888" stroke-width="0.3"/>
+                <!-- Gate post + boom -->
+                <rect x="103" y="400" width="5" height="30" rx="1" fill="#555"/>
+                <g class="gate-arm-g">
+                    <path d="M108 407 L145 407" stroke="#d63030" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M108 407 L145 407" stroke="white" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+                </g>
+                <circle cx="105" cy="403" r="2.5" fill="#30d158"><animate attributeName="opacity" values="1;0.4;1" dur="1.8s" repeatCount="indefinite"/></circle>
+            </g>
+
+            <!-- ===== CAR APPROACHING (animated) ===== -->
+            <g class="car-anim">
+                <g>
+                    <path d="M25 418 C27 412 33 408 40 408 L60 408 C64 408 67 410 68 414 L70 418" stroke="#1d1d1f" stroke-width="0.8"/>
+                    <path d="M23 418 L72 418 L72 423 L23 423 Z" stroke="#1d1d1f" stroke-width="0.7" fill="#e8e8ed"/>
+                    <circle cx="33" cy="425" r="3.5" stroke="#1d1d1f" stroke-width="0.6" fill="#666"/>
+                    <circle cx="62" cy="425" r="3.5" stroke="#1d1d1f" stroke-width="0.6" fill="#666"/>
+                    <!-- Headlights -->
+                    <circle cx="70" cy="419" r="1.5" fill="#ffc844" opacity="0.7"/>
+                    <!-- Plate glow -->
+                    <rect x="38" y="419" width="18" height="3.5" rx="1" stroke="#30d158" stroke-width="0.5" fill="#30d158" opacity="0.15">
+                        <animate attributeName="opacity" values="0.1;0.4;0.1" dur="1.2s" repeatCount="indefinite"/>
+                    </rect>
+                </g>
+                <animateTransform attributeName="transform" type="translate" values="0,0;12,0;12,0;0,0" dur="8s" repeatCount="indefinite"/>
+            </g>
+            <!-- ANPR label -->
+            <g>
+                <rect x="35" y="390" width="44" height="16" rx="8" fill="#1d1d1f"/>
+                <circle cx="47" cy="398" r="2.5" fill="#30d158"><animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/></circle>
+                <text x="53" y="401.5" font-size="7" fill="white" font-family="-apple-system, sans-serif" font-weight="500">ANPR</text>
+            </g>
+
+            <!-- ===== KIDS PLAYING ===== -->
+            <g class="kids">
+                <!-- Kid 1 running -->
+                <g>
+                    <circle cx="370" cy="406" r="5" stroke="#1d1d1f" stroke-width="0.7" fill="none"/>
+                    <path d="M370 411 L370 421 M370 415 L366 419 M370 415 L374 418 M370 421 L367 429 M370 421 L373 429" stroke="#1d1d1f" stroke-width="0.7" stroke-linecap="round"/>
+                    <animateTransform attributeName="transform" type="translate" values="0,0;3,-1;0,0;-2,0;0,0" dur="1.5s" repeatCount="indefinite"/>
+                </g>
+                <!-- Kid 2 with ball -->
+                <g>
+                    <circle cx="390" cy="408" r="4.5" stroke="#1d1d1f" stroke-width="0.7" fill="none"/>
+                    <path d="M390 412.5 L390 422 M390 416 L386 420 M390 416 L394 419 M390 422 L387 429 M390 422 L393 429" stroke="#1d1d1f" stroke-width="0.7" stroke-linecap="round"/>
+                    <!-- Ball bouncing -->
+                    <circle cx="398" cy="427" r="3" stroke="#30d158" stroke-width="0.6" fill="none">
+                        <animate attributeName="cy" values="427;422;427" dur="1s" repeatCount="indefinite"/>
+                    </circle>
+                </g>
+                <!-- Dog running -->
+                <g>
+                    <ellipse cx="410" cy="425" rx="7" ry="4" stroke="#888" stroke-width="0.5" fill="none"/>
+                    <circle cx="416" cy="422" r="3" stroke="#888" stroke-width="0.5" fill="none"/>
+                    <path d="M415 420 L414 417 M417 420 L418 417" stroke="#888" stroke-width="0.4"/>
+                    <path d="M403 425 L399 423" stroke="#888" stroke-width="0.4" stroke-linecap="round">
+                        <animate attributeName="d" values="M403 425 L399 423;M403 425 L399 426;M403 425 L399 423" dur="0.5s" repeatCount="indefinite"/>
+                    </path>
+                    <animateTransform attributeName="transform" type="translate" values="0,0;4,0;0,0;-2,0;0,0" dur="2s" repeatCount="indefinite"/>
+                </g>
+            </g>
+
+            <!-- ===== PERSON JOGGING on path ===== -->
+            <g class="jogger">
+                <circle cx="450" cy="410" r="5" stroke="#1d1d1f" stroke-width="0.7" fill="none"/>
+                <path d="M450 415 L450 425 M450 419 L446 423 M450 419 L454 422 M450 425 L447 432 M450 425 L453 432" stroke="#1d1d1f" stroke-width="0.7" stroke-linecap="round"/>
+                <animateTransform attributeName="transform" type="translate" values="0,0;-8,0;-16,0;-8,0;0,0" dur="6s" repeatCount="indefinite"/>
+            </g>
+
+            <!-- ===== DELIVERY PERSON ===== -->
+            <g class="delivery">
+                <circle cx="155" cy="408" r="5" stroke="#1d1d1f" stroke-width="0.7" fill="none"/>
+                <path d="M155 413 L155 423 M155 417 L151 421 M155 417 L159 420 M155 423 L152 430 M155 423 L158 430" stroke="#1d1d1f" stroke-width="0.7" stroke-linecap="round"/>
+                <!-- Package -->
+                <rect x="160" y="414" width="8" height="7" rx="1" stroke="#1d1d1f" stroke-width="0.6" fill="#ffc844" opacity="0.3"/>
+                <path d="M162 414 L162 421 M160 417 L168 417" stroke="#1d1d1f" stroke-width="0.3"/>
+            </g>
+            <!-- Delivery badge -->
+            <g>
+                <rect x="138" y="438" width="50" height="14" rx="7" fill="#1d1d1f"/>
+                <text x="144" y="448" font-size="6.5" fill="#30d158" font-family="-apple-system, sans-serif">DELIVERY</text>
+                <circle cx="181" cy="445" r="2" fill="#ffc844"><animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/></circle>
+            </g>
+
+            <!-- ===== PERSON AT DOOR (face scan) ===== -->
+            <g class="face-scan">
+                <circle cx="260" cy="376" r="5" stroke="#1d1d1f" stroke-width="0.7" fill="none"/>
+                <path d="M260 381 L260 389" stroke="#1d1d1f" stroke-width="0.7" stroke-linecap="round"/>
+                <!-- Scan bracket -->
+                <rect x="252" y="368" width="16" height="16" rx="2" stroke="#30d158" stroke-width="0.7" fill="none" stroke-dasharray="3 2">
+                    <animate attributeName="stroke-dashoffset" values="0;-10" dur="1.5s" repeatCount="indefinite"/>
+                </rect>
+            </g>
+
+            <!-- ===== SMART LOCK ===== -->
+            <g class="smart-lock">
+                <circle cx="273" cy="406" r="5" stroke="#30d158" stroke-width="0.6" fill="none"/>
+                <path d="M273 402 L273 399" stroke="#30d158" stroke-width="0.8" stroke-linecap="round"/>
+                <circle cx="273" cy="406" r="2" fill="#30d158" opacity="0.6"><animate attributeName="opacity" values="0.6;0.2;0.6" dur="2s" repeatCount="indefinite"/></circle>
+            </g>
+
+            <!-- ===== SPRINKLERS ===== -->
+            <g class="sprinklers" opacity="0.5">
+                <path d="M430 430 L430 426" stroke="#888" stroke-width="0.5"/>
+                <path d="M430 426 C425 420 427 418 430 416 C433 418 435 420 430 426" stroke="#4da6ff" stroke-width="0.4" fill="none" opacity="0.5">
+                    <animate attributeName="opacity" values="0.3;0.7;0.3" dur="2s" repeatCount="indefinite"/>
+                </path>
+                <path d="M430 426 C424 418 426 414 430 411 C434 414 436 418 430 426" stroke="#4da6ff" stroke-width="0.3" fill="none" opacity="0.3">
+                    <animate attributeName="opacity" values="0.2;0.5;0.2" dur="2s" repeatCount="indefinite" begin="0.5s"/>
+                </path>
+            </g>
+
+            <!-- ===== SOLAR PANELS on roof ===== -->
+            <g class="solar">
+                <rect x="195" y="172" width="18" height="12" rx="1" fill="#2c5282" stroke="#1d1d1f" stroke-width="0.4" opacity="0.7"/>
+                <rect x="215" y="167" width="18" height="12" rx="1" fill="#2c5282" stroke="#1d1d1f" stroke-width="0.4" opacity="0.7"/>
+                <rect x="235" y="164" width="18" height="12" rx="1" fill="#2c5282" stroke="#1d1d1f" stroke-width="0.4" opacity="0.7"/>
+                <path d="M195 178 L213 178 M215 173 L233 173 M235 170 L253 170" stroke="#4da6ff" stroke-width="0.3" opacity="0.4"/>
+            </g>
+
+            <!-- ===== ENERGY METER ===== -->
+            <g>
+                <rect x="348" y="380" width="42" height="22" rx="5" fill="white" stroke="#e0e0e0" stroke-width="0.5"/>
+                <path d="M356 390 L354 394 L358 394 L356 398" stroke="#30d158" stroke-width="0.8" stroke-linecap="round"/>
+                <rect x="362" y="389" width="20" height="4" rx="2" fill="#e8e8ed"/>
+                <rect x="362" y="389" width="14" height="4" rx="2" fill="#30d158" opacity="0.6">
+                    <animate attributeName="width" values="14;18;10;14" dur="4s" repeatCount="indefinite"/>
+                </rect>
+            </g>
+
+            <!-- ===== PIR SENSOR ===== -->
+            <g>
+                <rect x="170" y="295" width="6" height="10" rx="3" stroke="#1d1d1f" stroke-width="0.5"/>
+                <path d="M170 298 C164 294 163 300 165 304" stroke="#30d158" stroke-width="0.4" opacity="0.5" stroke-dasharray="2 2"/>
+                <path d="M168 295 C160 290 158 299 161 306" stroke="#30d158" stroke-width="0.3" opacity="0.3" stroke-dasharray="2 2"/>
+            </g>
+
+            <!-- ===== TREES ===== -->
+            <g stroke="#86868b" stroke-width="0.6" opacity="0.35" fill="none" stroke-linecap="round">
+                <path d="M470 430 L470 380 C470 374 469 368 468 363"/>
+                <path d="M473 430 L473 382 C473 375 472 369 471 364"/>
+                <path d="M469 385 C462 378 456 374 450 370"/>
+                <path d="M472 380 C478 373 483 368 489 365"/>
+                <path d="M468 370 C462 363 457 357 452 352"/>
+                <path d="M471 368 C477 360 482 354 487 350"/>
+                <path d="M469 363 C466 355 465 348 466 342"/>
+                <path d="M471 363 C474 354 475 347 474 341"/>
+            </g>
+            <g stroke="#86868b" stroke-width="0.5" opacity="0.25" fill="none" stroke-linecap="round">
+                <path d="M30 430 L30 390 C30 384 29 378 28 374"/>
+                <path d="M33 430 L33 392 C33 385 32 379 31 375"/>
+                <path d="M29 395 C24 388 19 384 15 382"/>
+                <path d="M32 390 C37 384 42 380 46 378"/>
+                <path d="M29 380 C25 373 22 368 20 364"/>
+                <path d="M31 378 C35 371 38 366 40 362"/>
+            </g>
+
+            <!-- ===== WIFI ===== -->
+            <g opacity="0.4">
+                <path d="M260 150 C256 146 256 142 260 139" stroke="#30d158" stroke-width="0.5"/>
+                <path d="M260 150 C264 146 264 142 260 139" stroke="#30d158" stroke-width="0.5"/>
+                <path d="M260 148 C253 143 253 136 260 133" stroke="#30d158" stroke-width="0.35"/>
+                <path d="M260 148 C267 143 267 136 260 133" stroke="#30d158" stroke-width="0.35"/>
+            </g>
+
+            <!-- ===== INTERCOM at gate ===== -->
+            <g>
+                <rect x="108" y="408" width="10" height="14" rx="2" fill="white" stroke="#1d1d1f" stroke-width="0.5"/>
+                <circle cx="113" cy="413" r="2" stroke="#888" stroke-width="0.4"/>
+                <rect x="110" y="417" width="6" height="3" rx="0.5" fill="#888" opacity="0.3"/>
+                <circle cx="113" cy="413" r="0.8" fill="#30d158"><animate attributeName="opacity" values="1;0;1" dur="3s" repeatCount="indefinite"/></circle>
+            </g>
+
+
+            <!-- ===== WINDOW GLOW (visible at night) ===== -->
+            <g class="window-glow">
+                <rect x="200" y="225" width="28" height="32" rx="2" fill="#ffc844" opacity="0.6"/>
+                <rect x="246" y="225" width="28" height="32" rx="2" fill="#ffc844" opacity="0.5"/>
+                <rect x="292" y="225" width="28" height="32" rx="2" fill="#ffc844" opacity="0.6"/>
+                <rect x="200" y="280" width="28" height="32" rx="2" fill="#ffc844" opacity="0.5"/>
+                <rect x="246" y="280" width="28" height="32" rx="2" fill="#ffc844" opacity="0.6"/>
+                <rect x="292" y="280" width="28" height="32" rx="2" fill="#ffc844" opacity="0.5"/>
+                <rect x="200" y="340" width="28" height="32" rx="2" fill="#ffc844" opacity="0.6"/>
+                <rect x="292" y="340" width="28" height="32" rx="2" fill="#ffc844" opacity="0.5"/>
+            </g>
+
+        </svg>

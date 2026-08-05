@@ -1,74 +1,45 @@
 "use client";
 
-import { Section } from "@/components/section";
 import { siteConfig } from "@/lib/config";
-import { motion } from "framer-motion";
-import {
-    ShieldCheck,
-    Sparkles,
-    UserX,
-    Rocket,
-    GitBranch,
-    Layers,
-} from "lucide-react";
-
-const icons = [
-    <ShieldCheck key="shield" className="h-5 w-5" />,
-    <Sparkles key="sparkles" className="h-5 w-5" />,
-    <UserX key="userx" className="h-5 w-5" />,
-    <Rocket key="rocket" className="h-5 w-5" />,
-    <GitBranch key="git" className="h-5 w-5" />,
-    <Layers key="layers" className="h-5 w-5" />,
-];
+import { cn } from "@/lib/utils";
 
 export function ValueProps() {
-    const valueProps = siteConfig.valueProps;
+  // Keep three — enterprise calm, not a feature wall
+  const props = siteConfig.valueProps.slice(0, 3);
 
-    return (
-        <Section id="why-servly" title="Why Servly?">
-            <div className="border-x border-t">
-                {/* Tagline header */}
-                <div className="border-b p-8 text-center">
-                    <motion.p
-                        initial={{ opacity: 0, y: 10 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5 }}
-                        viewport={{ once: true }}
-                        className="text-base text-muted-foreground max-w-2xl mx-auto"
-                    >
-                        {siteConfig.taglines.secondary}
-                    </motion.p>
-                </div>
+  return (
+    <section className="relative">
+      <div className="relative mx-auto container max-w-[var(--container-max-width)]">
+        <div className="border-x border-t px-6 sm:px-10 lg:px-16 py-16 sm:py-20 text-center">
+          <p className="text-[11px] uppercase tracking-[0.28em] text-muted-foreground font-medium">
+            Solutions
+          </p>
+          <h2 className="mt-4 text-3xl sm:text-4xl font-semibold tracking-tight text-foreground leading-[1.1]">
+            One platform. Any vertical.
+          </h2>
+        </div>
 
-                {/* Value props grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-                    {valueProps.map((prop, index) => (
-                        <motion.div
-                            key={index}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.4, delay: index * 0.1 }}
-                            viewport={{ once: true }}
-                            className={`
-                flex flex-col gap-y-3 p-6 border-b transition-colors hover:bg-secondary/20
-                md:[&:nth-child(odd)]:border-r
-                lg:border-r lg:[&:nth-child(3n)]:border-r-0
-                lg:[&:nth-child(n+4)]:border-b-0
-              `}
-                        >
-                            <div className="bg-gradient-to-b from-primary to-primary/80 p-2 rounded-xl text-white w-fit">
-                                {icons[index]}
-                            </div>
-                            <h3 className="text-lg font-medium text-card-foreground">
-                                {prop.headline}
-                            </h3>
-                            <p className="text-sm text-muted-foreground leading-relaxed">
-                                {prop.description}
-                            </p>
-                        </motion.div>
-                    ))}
-                </div>
-            </div>
-        </Section>
-    );
+        <div className="border-x border-t border-b">
+          <div className="grid grid-cols-1 md:grid-cols-3">
+            {props.map((prop, index) => (
+              <div
+                key={prop.headline}
+                className={cn(
+                  "px-8 py-12 text-left border-b md:border-b-0 md:border-r last:border-r-0 last:border-b-0",
+                  index === 2 && "md:border-r-0"
+                )}
+              >
+                <h3 className="text-[17px] font-medium tracking-tight text-foreground">
+                  {prop.headline}
+                </h3>
+                <p className="mt-3 text-[15px] text-muted-foreground leading-relaxed max-w-xs">
+                  {prop.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
