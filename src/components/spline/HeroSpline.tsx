@@ -39,6 +39,16 @@ function writeObjectText(
   }
 }
 
+function cleanHeroScene(app: Application) {
+  app.setBackgroundColor("transparent");
+
+  for (const obj of app.getAllObjects()) {
+    if (obj.name === "Floor") {
+      obj.hide();
+    }
+  }
+}
+
 function tryRuntimeTextOverride(app: Application) {
   const stale =
     /splinehack|#spline|^R4X$|^TRACKING\.\.\.$|^Initiating emotional response$/i;
@@ -108,8 +118,13 @@ export function HeroSpline({ className = "" }: { className?: string }) {
     };
   }, [replacements]);
 
+  const onLoad = (app: Application) => {
+    cleanHeroScene(app);
+    tryRuntimeTextOverride(app);
+  };
+
   return (
-    <div className={`relative w-full h-full bg-transparent ${className}`}>
+    <div className={`relative w-full h-full overflow-hidden bg-transparent ${className}`}>
       {!sceneUrl ? (
         <div className="absolute inset-0 flex items-center justify-center bg-transparent">
           <div className="size-8 rounded-full border-2 border-border border-t-emerald-500/80 animate-spin" />
@@ -124,7 +139,8 @@ export function HeroSpline({ className = "" }: { className?: string }) {
         >
           <Spline
             scene={sceneUrl}
-            onLoad={tryRuntimeTextOverride}
+            onLoad={onLoad}
+            className="size-full !bg-transparent [&>div]:size-full [&>div]:!bg-transparent [&_canvas]:block [&_canvas]:size-full [&_canvas]:!bg-transparent"
             style={{
               width: "100%",
               height: "100%",

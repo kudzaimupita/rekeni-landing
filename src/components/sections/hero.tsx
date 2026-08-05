@@ -26,19 +26,19 @@ export function Hero() {
   return (
     <section id="hero" className="relative">
       <div className="relative mx-auto container max-w-[var(--container-max-width)]">
-        <div className="relative overflow-hidden border-x border-border bg-white">
-          <DunesBackground className="z-0 opacity-90" />
+        <div className="relative overflow-hidden border-x border-border bg-background">
+          <DunesBackground className="z-0 opacity-90 dark:opacity-55" />
 
-          {/* Soft wash so copy stays readable over the dunes */}
+          {/* Text-side wash only — right / 3D column stays clean */}
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-white via-white/85 to-white/25 lg:to-transparent"
+            className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-full lg:w-[52%] bg-gradient-to-r from-background via-background/88 to-transparent"
           />
 
           <div className="relative z-[2] grid grid-cols-1 lg:grid-cols-2 min-h-[min(82vh,760px)]">
             <div className="flex flex-col justify-center items-start text-left px-6 sm:px-10 lg:px-14 py-16 sm:py-20 lg:py-24 max-w-xl">
               <motion.div
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-white/70 backdrop-blur-sm pl-1.5 pr-3 py-1 mb-5"
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-background/75 dark:bg-background/60 backdrop-blur-sm pl-1.5 pr-3 py-1 mb-5"
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, ease }}
